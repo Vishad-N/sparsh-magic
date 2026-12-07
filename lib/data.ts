@@ -54,6 +54,15 @@ export type NavLink = { href: string; label: string; children?: NavLink[] };
 
 export const navLinks: NavLink[] = [
   { href: '/framework', label: 'Framework' },
+  {
+    href: '/solutions/pbtaas',
+    label: 'Solutions',
+    children: [
+      { href: '/solutions/pbtaas', label: 'PBTaaS' },
+      { href: '/solutions/virtual-chro', label: 'Virtual CHRO' },
+      { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
+    ],
+  },
   { href: '/industries', label: 'Industries' },
   { href: '/results', label: 'Results' },
   {
@@ -77,6 +86,9 @@ export const footerGroups = [
     title: 'System',
     links: [
       { href: '/framework', label: 'MAP49 Framework' },
+      { href: '/solutions/pbtaas', label: 'PBTaaS' },
+      { href: '/solutions/virtual-chro', label: 'Virtual CHRO' },
+      { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
       { href: '/results', label: 'Results' },
       { href: '/industries', label: 'Industries' },
       { href: '/aura', label: 'AURA Scan' },

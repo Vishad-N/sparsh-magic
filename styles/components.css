@@ -377,7 +377,7 @@
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .phero{padding:56px 0 88px}
 }
-@media (min-width:1040px){
+@media (min-width:1140px){
   .nav-links,.nav-cta{display:inline-flex}
   .burger,.mnav{display:none}
 }

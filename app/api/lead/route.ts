@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 /**
- * Receives AURA Scan, contact and career submissions.
+ * Receives AURA Scan, contact, career, product trial and trial-feedback submissions.
  *
  * Delivery: if LEAD_WEBHOOK_URL is set (a Formspree endpoint such as
  * https://formspree.io/f/xxxxxxxx, or Zapier, Make, a CRM…), the validated
@@ -9,7 +9,7 @@ import { NextResponse } from 'next/server';
  * it is written to the server log so nothing is lost during development.
  */
 
-const TYPES = new Set(['aura', 'contact', 'career']);
+const TYPES = new Set(['aura', 'contact', 'career', 'trial', 'feedback']);
 const str = (v: unknown, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: Request) {
@@ -33,6 +33,8 @@ export async function POST(req: Request) {
   if (name.length < 2) errors.push('name');
   if (!/^[+\d][\d\s-]{7,15}$/.test(phone)) errors.push('phone');
   if (email && !/^\S+@\S+\.\S+$/.test(email)) errors.push('email');
+  const rating = str(body.rating, 1);
+  if (type === 'feedback' && !/^[1-5]$/.test(rating)) errors.push('rating');
   if (errors.length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const lead = {
@@ -43,6 +45,9 @@ export async function POST(req: Request) {
     business: str(body.business, 120),
     city: str(body.city, 80),
     role: str(body.role, 80),
+    product: str(body.product, 40) || undefined,
+    plan: str(body.plan, 20) || undefined,
+    rating: type === 'feedback' ? rating : undefined,
     message: str(body.message, 4000),
     profile: type === 'aura' ? body.profile : undefined,
     answers: type === 'aura' ? body.answers : undefined,
@@ -61,7 +66,7 @@ export async function POST(req: Request) {
       profile: lead.profile === undefined ? undefined : JSON.stringify(lead.profile),
       answers: lead.answers === undefined ? undefined : JSON.stringify(lead.answers),
       scores: lead.scores === undefined ? undefined : JSON.stringify(lead.scores),
-      _subject: `New ${type.toUpperCase()} lead: ${name}${lead.business ? ` (${lead.business})` : ''}`,
+      _subject: `New ${lead.product ? `${lead.product} ` : ''}${type.toUpperCase()} lead: ${name}${lead.business ? ` (${lead.business})` : ''}`,
     };
     try {
       const res = await fetch(hook, {

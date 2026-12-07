@@ -1,0 +1,22 @@
+-- One row per Razorpay order. Amounts are in paise.
+CREATE TABLE IF NOT EXISTS payment_orders (
+  order_id        text PRIMARY KEY,
+  product         text        NOT NULL,
+  plan            text        NOT NULL,
+  account         text        NOT NULL,
+  amount          integer     NOT NULL CHECK (amount > 0),
+  currency        text        NOT NULL,
+  status          text        NOT NULL DEFAULT 'created'
+                  CHECK (status IN ('created', 'authorized', 'paid', 'failed', 'refunded')),
+  payment_id      text,
+  amount_refunded integer     NOT NULL DEFAULT 0,
+  name            text        NOT NULL,
+  email           text        NOT NULL,
+  phone           text        NOT NULL,
+  business        text        NOT NULL DEFAULT '',
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  paid_at         timestamptz,
+  notified_at     timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS payment_orders_email ON payment_orders (lower(email), product);
