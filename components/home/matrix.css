@@ -1,0 +1,82 @@
+/* Hallmark · custom (by request: graphic matrix) · genre modern-minimal · signature: a person climbing the chosen pillar */
+.mx{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px}
+.mx .low{--c:var(--red)}.mx .mid{--c:var(--amber)}.mx .high{--c:var(--green)}
+.mx svg path,.mx svg circle{vector-effect:non-scaling-stroke}
+
+.mx-board{padding:20px}
+.mx-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.mx-bar p{display:flex;flex-wrap:wrap;gap:4px 16px}
+.mx-bar span{white-space:nowrap}
+.mx-bar i{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:4px;background:var(--c)}
+
+.mx-row{display:grid;grid-template-columns:minmax(0,136px) repeat(7,minmax(0,1fr));gap:8px;align-items:center}
+.mx-row>span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);transition:color .2s ease}
+.mx-row>span svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mx-row[data-on="true"]>span{color:var(--ink);font-weight:600}
+
+.mx-stairs{align-items:end;height:56px;margin:12px 0 8px}
+.mx-stairs>span{align-self:end}
+.mx-stairs i{height:calc(var(--h) * 100%);border-radius:6px 6px 2px 2px;background:var(--c);opacity:.2;transform-origin:bottom;transition:opacity .3s ease,transform .3s var(--ease)}
+.mx-stairs i[data-on="true"]{opacity:1}
+
+.mx-grid{display:grid;gap:8px}
+.mx-grid button{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s ease}
+/* the liquid: each level fills the tile a seventh higher */
+.mx-grid button::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) 32%,var(--solid));transform-origin:bottom;transform:scaleY(var(--h));transition:transform .4s var(--ease),background-color .3s ease}
+.mx-grid button b{font:600 13px var(--font)}
+.mx-grid button svg{width:30px;height:34px;fill:var(--solid);animation:mx-hop .5s var(--ease)}
+@keyframes mx-hop{from{transform:translate(-12px,6px);opacity:0}}
+.mx-grid button:hover{transform:translateY(-3px)}
+.mx-grid button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* the path already climbed on the chosen pillar */
+.mx-grid button[data-trail="true"]{color:var(--solid)}
+.mx-grid button[data-trail="true"]::before,.mx-grid button[aria-pressed="true"]::before{transform:none;background:var(--c);transition-delay:calc(var(--i) * 45ms)}
+.mx-grid button[data-trail="true"].low,.mx-grid button[data-trail="true"].high{color:var(--solid)}
+.mx-grid button[data-trail="true"].mid{color:var(--ink)}
+.mx-grid button[aria-pressed="true"]{transform:scale(1.12);z-index:1;box-shadow:0 0 0 3px var(--solid),0 12px 24px -8px var(--ink)}
+.mx-grid[data-sample="true"] button[data-here="false"]:not([aria-pressed="true"],[data-trail="true"])::before{transform:scaleY(0)}
+.mx-grid[data-sample="true"] button[data-here="true"]::before{transform:none}
+
+.mx-detail{padding:24px}
+.mx-head{display:flex;align-items:center;gap:12px}
+.mx-head p{font-size:13px;font-weight:600;color:var(--muted)}
+.mx-detail h3{font-size:24px;line-height:1.2}
+.mx-badge{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,var(--solid));transition:background-color .3s ease}
+.mx-badge svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mx-detail .mx-text{margin-top:12px;min-height:3em}
+
+.mx-scene{display:block;width:100%;max-width:340px;margin:8px auto 0;overflow:visible}
+.mx-scene .founder{fill:var(--ink)}
+.mx-scene .founder .halo{fill:var(--line)}
+.mx-scene .member{fill:var(--muted);transition:fill .4s ease}
+.mx-scene .halo{fill:var(--line);transition:fill .4s ease}
+.mx-scene .push{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 6;animation:mx-flow .8s linear 6;transition:opacity .4s ease}
+@keyframes mx-flow{to{stroke-dashoffset:-12}}
+.mx-scene [data-owns="true"] .push{opacity:.12}
+.mx-scene [data-owns="true"] .member{fill:var(--green-ink)}
+.mx-scene [data-owns="true"] .halo{fill:color-mix(in srgb,var(--green) 22%,var(--solid))}
+.mx-scene .tick{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;transition:opacity .3s ease}
+.mx-scene [data-owns="false"] .tick{opacity:0}
+.mx-scene .peer{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;transition:opacity .4s ease}
+.mx-scene .peer[data-on="false"]{opacity:0}
+.mx-key{margin-top:12px!important;text-align:center;font-size:12px;color:var(--muted)}
+
+.mx-play{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:12px;border-radius:12px;background:var(--ink);color:var(--solid);font:600 13px var(--font)}
+.mx-play svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.mx-play:active{opacity:.8}
+.mx-play:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mx-detail dl{margin-top:8px}
+.mx-detail dt{margin-top:12px;font-size:12px;color:var(--muted)}
+.mx-detail dd{font-size:14px}
+
+@media (max-width:639px){
+  .mx-board{padding:12px}
+  .mx-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .mx-row>span{grid-column:1/-1;margin-top:8px}
+  .mx-stairs>span{display:none}
+  .mx-grid{gap:4px}
+  .mx-grid button{height:44px;border-radius:8px}
+  .mx-grid button svg{width:24px;height:28px}
+}
+@media (min-width:980px){.mx{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+@media (prefers-reduced-motion:reduce){.mx *,.mx *::before{transition:none!important;animation:none!important}}

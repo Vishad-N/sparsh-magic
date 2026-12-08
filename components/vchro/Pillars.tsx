@@ -50,8 +50,14 @@ export default function Pillars() {
               ))}
             </span>
           </div>
-          {/* keyed so each view replays its animation */}
-          <PillarView key={p.id} id={p.id} />
+          <div className="vc-views">
+            {vchroPillars.map((x, i) => (
+              <div key={x.id} data-on={active === i} aria-hidden={active !== i}>
+                {/* keyed so a scene replays each time it comes forward */}
+                <PillarView key={String(active === i)} id={x.id} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -1,0 +1,61 @@
+/* Hallmark · custom (by request: glassmorphism) · genre modern-minimal · component: living control panel */
+@import '../../styles/home-tokens.css';
+
+.cp{
+  --tone:var(--hm-amber);--tone-ink:var(--hm-red-ink);--ease:cubic-bezier(.25,1,.5,1);
+  position:relative;isolation:isolate;margin:0;padding:24px;border-radius:24px;color:var(--hm-ink);
+  font-family:var(--font-home),system-ui,sans-serif;
+  background:var(--hm-glass);border:1px solid var(--hm-edge);
+  box-shadow:inset 0 1px 0 var(--hm-edge),inset 0 -24px 48px -32px var(--hm-shadow),0 0 0 1px var(--hm-line),0 32px 64px -32px var(--hm-shadow);
+  -webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cp{background:var(--hm-solid)}}
+.cp[data-mode="map49"]{--tone:var(--hm-green);--tone-ink:var(--hm-green-ink)}
+
+/* the soft light that confirms the better state: two slow pulses, then steady */
+.cp::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;box-shadow:0 0 48px 4px var(--hm-glow);opacity:0;transition:opacity .8s var(--ease)}
+.cp[data-mode="map49"]::after{opacity:.7;animation:cp-pulse 2.8s ease-in-out .6s 2}
+@keyframes cp-pulse{50%{opacity:1}}
+
+.cp-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.cp-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:var(--hm-line)}
+.cp-switch::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:8px;background:var(--tone-ink);transition:transform .4s var(--ease),background-color .6s ease}
+.cp[data-mode="map49"] .cp-switch::before{transform:translateX(100%)}
+.cp-switch button{position:relative;min-height:40px;padding:0 16px;border-radius:8px;font:600 13px/1 var(--font-home),system-ui,sans-serif;color:var(--hm-ink);transition:color .3s ease}
+.cp-switch button[aria-pressed="true"]{color:var(--hm-solid)}
+.cp-switch button:active{opacity:.7}
+.cp-switch button:focus-visible{outline:2px solid var(--hm-ink);outline-offset:2px}
+
+.cp-kpi{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding-bottom:12px;border-bottom:1px solid var(--hm-line);color:var(--hm-muted)}
+.cp-kpi b{min-width:2ch;text-align:right;font-size:64px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--tone-ink);transition:color .6s ease}
+
+.cp-gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;text-align:center}
+.cp-gauge svg{display:block;width:100%;max-width:152px;margin:0 auto;overflow:visible;fill:none;stroke-linecap:round}
+.cp-gauge .track{stroke:var(--hm-line);stroke-width:10}
+.cp-gauge .fill{stroke:var(--tone);stroke-width:10;stroke-dasharray:100 100;transition:stroke .6s ease}
+.cp-gauge .needle{stroke:var(--hm-ink);stroke-width:3}
+.cp-gauge .hub{fill:var(--hm-ink)}
+.cp-gauge b{display:block;margin-top:8px;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cp-gauge span,.cp-spark>span{display:block;font-size:13px;color:var(--hm-muted)}
+
+.cp-spark{margin-top:12px}
+.cp-spark svg{display:block;width:100%;height:48px;margin-top:4px;fill:none;stroke:var(--tone);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s ease}
+.cp-spark path{stroke-dasharray:1;animation:cp-draw 1.2s var(--ease)}
+@keyframes cp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cp .cp-note{margin:4px 0 0;font-size:12px;color:var(--hm-muted)}
+
+.cp .cp-micro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--hm-line)}
+.cp-micro dt{font-size:12px;color:var(--hm-muted)}
+.cp-micro dd{display:grid;margin:4px 0 0}
+.cp-micro dd span{grid-area:1/1;align-self:center;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.cp-micro .off{font-size:14px;color:var(--hm-muted)}
+.cp-micro .on{font-size:24px;font-weight:600;color:var(--hm-green-ink)}
+.js .cp[data-mode="chaos"] .on{opacity:0;transform:translateY(8px)}
+/* without scripts the panel stays on Chaos, so the MAP49 values have no place */
+html:not(.js) .cp-micro .on{display:none}
+.cp[data-mode="map49"] .off{opacity:0}
+.cp[data-mode="map49"] .on{opacity:1;transform:none;transition-delay:.45s}
+.cp[data-mode="map49"] .cp-micro>div+div .on{transition-delay:.6s}
+
+@media (max-width:420px){.cp{padding:16px}}
+@media (prefers-reduced-motion:reduce){.cp,.cp *,.cp::before,.cp::after,.cp-switch::before{transition:none!important;animation:none!important}}

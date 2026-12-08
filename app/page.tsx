@@ -1,315 +1,315 @@
+import { Inter } from 'next/font/google';
 import Link from 'next/link';
-import Backdrop from '@/components/Backdrop';
 import Button from '@/components/Button';
-import { bd } from '@/lib/backdrops';
 import CountUp from '@/components/CountUp';
-import Divider from '@/components/Divider';
-import HeroPanel from '@/components/HeroPanel';
-import HeroPattern from '@/components/HeroPattern';
 import Icon from '@/components/Icon';
-import PillarExplorer from '@/components/PillarExplorer';
-import TrustedBy from '@/components/TrustedBy';
-import { CtaBand, FounderStats, Num, IconTile, PainList, Portrait, ResultsGrid, SectionHead, Steps, Ticker } from '@/components/Blocks';
-import { caseStudies, founder, industries, stats } from '@/lib/data';
-import { pillarItems } from '@/lib/explorer';
+import Floors from '@/components/home/Floors';
+import HeroLines from '@/components/home/HeroLines';
+import HeroStage from '@/components/home/HeroStage';
+import Matrix from '@/components/home/Matrix';
+import { clients } from '@/lib/clients';
+import { caseStudies, founder, howSteps, stats, waLink } from '@/lib/data';
+import '@/styles/home.css';
 
-const PAINS = [
-  { title: 'Daily chasing', body: 'You ask once. Nothing happens. You ask again. You start to feel like the only one who cares about deadlines.', cost: 'Costs: 4+ founder hours / day' },
-  { title: 'Instructions for everything', body: 'Nothing moves without a direct order. The day you step away, the business quietly stops.', cost: 'Costs: no holidays, no scale' },
-  { title: 'Problems, never solutions', body: 'People bring you issues, not options. Every fire lands on your desk because ownership was never designed.', cost: 'Costs: decision fatigue' },
-  { title: 'Good people leave', body: 'Top performers carry the weak ones until they burn out and resign. Hiring more only adds cost.', cost: 'Costs: rising manpower bill' },
-];
+const inter = Inter({ subsets: ['latin'], variable: '--font-home', display: 'swap' });
 
-const BENEFITS = [
-  { icon: 'pulse' as const, title: 'Plug-and-play system', text: 'So simple a 10-year-old could follow it. Ready from week one.' },
-  { icon: 'people' as const, title: 'Talent retention', text: 'Clear growth paths keep your best people, with 12% higher productivity.' },
-  { icon: 'clock' as const, title: 'Time back for you', text: 'Hours a day returned to strategy, sales and family.' },
-  { icon: 'chart' as const, title: 'Every effort measured', text: 'Real-time tracking delivers 37% higher salary ROI.' },
+const CTA = 'Start free 5-min AURA Scan';
+
+const CHASE = [
+  ['09:12', 'Dispatch for Sharma order gone?', false],
+  ['10:47', 'Sir, checking', true],
+  ['11:30', 'Please share today’s sales update', false],
+  ['16:02', 'Reminder again: stock count by 5', false],
+  ['18:55', 'Who is handling the complaint??', false],
+] as const;
+
+const CALM = [
+  ['09:10', 'Dispatch: Sharma order out'],
+  ['09:30', 'Huddle done, run by Priya'],
+  ['10:00', 'One-page monitor updated'],
+  ['14:20', 'Complaint closed by its owner'],
+  ['17:00', 'Stock count posted'],
+] as const;
+
+const STEP_DATA = [
+  { icon: 'chart' as const, fact: 'Shows where accountability leaks' },
+  { icon: 'people' as const, fact: '49 checkpoints, every role plotted' },
+  { icon: 'pulse' as const, fact: 'Owners, scorecards and rhythms go live' },
+  { icon: 'clock' as const, fact: 'You review one page' },
 ];
 
 export default function Home() {
   const star = caseStudies[0];
+  const logos = (list: typeof clients) =>
+    list.map((c) => (
+      <li key={c.file}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/brand/clients/${c.file}.webp`} width={c.w} height={c.h} alt={c.name} loading="lazy" decoding="async" />
+      </li>
+    ));
+
   return (
-    <>
-      {/* ============ HERO ============ */}
-      <section className="hero">
-        <HeroPattern />
-        <div className="wrap hero-grid">
+    <div className={`hm ${inter.variable}`}>
+      {/* hero */}
+      <section className="hm-hero">
+        <HeroLines />
+        <div className="hm-wrap hm-hero-grid">
           <div>
-            <span className="badge rv">
-              <b>MAP49</b> Matrix of Accountability &amp; Productivity
-            </span>
-            <h1 className="rv" style={{ ['--rd' as string]: '.08s' }}>
-              Fix lazy team culture. <span className="mark">Forever.</span>
-            </h1>
-            <p className="hero-sub rv" style={{ ['--rd' as string]: '.16s' }}>
-              Stop <span className="strike">chasing your team</span> every morning. MAP49 installs a self-driven operating system in your MSME, so work
-              moves without you and profit shows up on the P&amp;L.
-            </p>
-            <div className="btn-row rv" style={{ ['--rd' as string]: '.24s' }}>
-              <Button href="/aura" variant="lime" arrow>
-                Get Founder Freedom
+            <h1>Stop chasing your team. Start measuring profit.</h1>
+            <p className="hm-sub">MAP49 gives every result one owner, one number, one rhythm.</p>
+            <div className="hm-actions">
+              <Button href="/aura" variant="lime">
+                {CTA}
               </Button>
-              <Button href="/framework" variant="ghost">
-                See the 49-point matrix
-              </Button>
+              <a className="hm-link" href="#matrix">
+                Explore the matrix
+              </a>
             </div>
-            <div className="proof rv" style={{ ['--rd' as string]: '.32s' }}>
-              <div>
-                <b>
-                  <CountUp to={stats.profit} />
-                  <em>%</em>
-                </b>
-                <span>average profit increase</span>
-              </div>
-              <div>
-                <b>
-                  <Num value={stats.cost} />
-                  <em>%</em>
-                </b>
-                <span>annual cost reduction</span>
-              </div>
-              <div>
-                <b>
-                  <CountUp to={stats.msmes} />
-                  <em>+</em>
-                </b>
-                <span>MSMEs transformed</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="panel-shell rv" style={{ ['--rd' as string]: '.2s' }}>
-            <div className="float-chip a" aria-hidden="true">
-              <span className="dot">✓</span>
-              <div>
-                <b>0</b> follow-ups today
-                <br />
-                <small>Team self-reported 9:42 AM</small>
-              </div>
-            </div>
-            <div className="float-chip b" aria-hidden="true">
-              <span className="dot" style={{ background: 'var(--teal)', color: 'var(--paper)' }}>
-                ↑
-              </span>
-              <div>
-                <b>+21%</b>
-                <br />
-                <small>Profit, same headcount</small>
-              </div>
-            </div>
-            <HeroPanel />
-          </div>
-        </div>
-      </section>
-
-      <Ticker />
-
-      {/* ============ TRUSTED BY ============ */}
-      <TrustedBy />
-
-      {/* ============ PROBLEM ============ */}
-      <section className="sec">
-        <Backdrop items={bd.home.problem} />
-        <div className="wrap">
-          <SectionHead
-            eyebrow="The stuck pattern"
-            title={
-              <>
-                You built a business.
-                <br />
-                It became a <span className="purple">babysitting job.</span>
-              </>
-            }
-            lead="Your team isn’t lazy by nature. It runs on the only system it has: you. Every instruction, every reminder, every decision routes through the founder’s phone."
-          />
-          <div className="prob-grid">
-            <div className="chat" aria-label="Example of a founder’s daily follow-up messages">
-              <div className="chat-h">
-                <span className="ava">You</span>
-                <div>
-                  <b>Team · Operations</b>
-                  <small>Typical Tuesday, 9:10 AM onwards</small>
-                </div>
-              </div>
-              <div className="msgs">
-                <div className="msg">
-                  Dispatch for Sharma order gone?<small>09:12</small>
-                </div>
-                <div className="msg reply">
-                  Sir, checking…<small>10:47</small>
-                </div>
-                <div className="msg">
-                  Please share today’s sales update.<small>11:30</small>
-                </div>
-                <div className="msg">
-                  Reminder again: stock count by 5.<small>16:02</small>
-                </div>
-                <div className="msg">
-                  Who is handling the complaint??<small>18:55</small>
-                </div>
-              </div>
-              <div className="counter-chip">
-                Hours you spend chasing, every day <b>4+ hrs</b>
-              </div>
-            </div>
-            <PainList items={PAINS} />
-          </div>
-        </div>
-      </section>
-
-      {/* ============ FRAMEWORK ============ */}
-      <section className="sec paper">
-        <Backdrop items={bd.home.framework} />
-        <Divider variant="grid" className="dv-top" />
-        <div className="wrap">
-          <SectionHead
-            eyebrow="The MAP49 Framework"
-            title={
-              <>
-                7 pillars × 7 levels.
-                <br />
-                <span className="purple">49 checkpoints</span> that run your team.
-              </>
-            }
-            lead="MAP49 maps every role against seven accountability pillars, then moves each one up seven maturity levels, from founder-dependent to fully self-driven. Pick a pillar to see it on the matrix."
-          />
-          <div className="sec-body rv">
-            <PillarExplorer items={pillarItems()} auto id="home-px" stickyView />
-          </div>
-          <p className="rv" style={{ marginTop: 28 }}>
-            <Link className="text-link" href="/framework">
-              Explore the full framework →
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ============ RESULTS ============ */}
-      <section className="sec dark">
-        <Backdrop items={bd.home.results} tone="dark" />
-        <div className="wrap">
-          <SectionHead
-            eyebrow="Results on the P&L"
-            title={
-              <>
-                Systems, not slogans.
-                <br />
-                Numbers, not motivation.
-              </>
-            }
-            lead="MAP49 is plug-and-play. It goes in on top of the team you already have, and it’s measured the way a founder measures: cost, profit and time back."
-          />
-          <ResultsGrid />
-          <div className="benefits">
-            {BENEFITS.map((b, i) => (
-              <div key={b.title} className="benefit rv" style={{ ['--rd' as string]: `${i * 0.05}s` }}>
-                <span className="ic" aria-hidden="true">
-                  <Icon name={b.icon} size={20} />
+            <div className="hm-trust">
+              <p>
+                <b>Trusted by {stats.msmes}+ Indian MSMEs</b>
+                <span>
+                  <strong>{stats.profit}%</strong> average profit increase
                 </span>
-                <div>
-                  <b>{b.title}</b>
-                  <span>{b.text}</span>
-                </div>
-              </div>
-            ))}
+              </p>
+              <ul>{logos(clients.slice(0, 5))}</ul>
+            </div>
           </div>
-          <div className="split-row">
-            <p className="note">Figures are Sparsh Magic’s reported client averages. Individual results depend on implementation.</p>
-            <Link className="text-link" href="/results">
-              See transformation stories →
-            </Link>
+          <HeroStage />
+        </div>
+      </section>
+
+      {/* problem */}
+      <section className="hm-sec" aria-labelledby="stuck-h">
+        <div className="hm-wrap">
+          <h2 id="stuck-h">The business runs on your phone</h2>
+          <div className="hm-two">
+            <div className="hm-glass hm-day chaos">
+              <h3>Today</h3>
+              <ul>
+                {CHASE.map(([time, text, reply], i) => (
+                  <li key={time} className={reply ? 'reply rv' : 'rv'} style={{ ['--rd' as string]: `${i * 0.12}s` }}>
+                    <time>{time}</time>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+              <p className="hm-cost">
+                <b>
+                  <CountUp to={4} />+
+                </b>
+                founder hours a day spent chasing
+              </p>
+            </div>
+            <div className="hm-glass hm-day calm">
+              <h3>Self-driven</h3>
+              <ul>
+                {CALM.map(([time, text], i) => (
+                  <li key={time} className="rv" style={{ ['--rd' as string]: `${i * 0.12}s` }}>
+                    <time>{time}</time>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+              <p className="hm-cost">
+                <b>
+                  1
+                </b>
+                page you review
+              </p>
+            </div>
+          </div>
+          <div className="hm-glass hm-hours rv">
+            <h3>Founder hours spent chasing, per day</h3>
+            <p>
+              <span>Today</span>
+              <i className="bad" style={{ ['--v' as string]: 1 }} />
+              <b>4+ hrs</b>
+            </p>
+            <p>
+              <span>With MAP49</span>
+              <i className="good" style={{ ['--v' as string]: 0 }} />
+              <b>One page</b>
+            </p>
+            <small>With MAP49 you review one page; time returned depends on implementation</small>
           </div>
         </div>
       </section>
 
-      {/* ============ HOW IT WORKS ============ */}
-      <section className="sec">
-        <Backdrop items={bd.home.how} />
-        <div className="wrap">
-          <SectionHead
-            eyebrow="How it works"
-            title={
-              <>
-                From chaos to control
-                <br />
-                in four moves.
-              </>
-            }
-          />
-          <Steps />
-        </div>
-      </section>
-
-      <Divider variant="trail" />
-
-      {/* ============ INDUSTRIES ============ */}
-      <section className="sec" style={{ paddingTop: 56 }}>
-        <div className="wrap">
-          <SectionHead
-            eyebrow="Industries"
-            title={
-              <>
-                One system.
-                <br />
-                Tuned to how <span className="purple">your floor</span> works.
-              </>
-            }
-          />
-          <div className="ind-grid">
-            {industries
-              .filter((i) => i.primary)
-              .map((ind, i) => (
-                <Link key={ind.slug} href={`/industries/${ind.slug}`} className="ind rv" style={{ ['--rd' as string]: `${i * 0.06}s` }}>
-                  <div>
-                    <IconTile name={ind.icon} />
-                    <h3>{ind.title}</h3>
-                    <p>{ind.card}</p>
-                  </div>
-                  <span className="k">{ind.kpis.slice(0, 3).join(' · ')}</span>
-                </Link>
-              ))}
-          </div>
-          <p className="rv" style={{ marginTop: 28 }}>
-            <Link className="text-link" href="/industries">
-              All industries we work with →
+      {/* framework */}
+      <section className="hm-sec" id="matrix" aria-labelledby="matrix-h">
+        <div className="hm-wrap">
+          <h2 id="matrix-h">7 pillars, 7 levels, 49 checkpoints</h2>
+          <p className="hm-lead">Pick any square to see what it asks of your team</p>
+          <Matrix />
+          <p className="hm-more">
+            <Link className="hm-link" href="/framework">
+              Read the full framework
             </Link>
           </p>
         </div>
       </section>
 
-      {/* ============ FOUNDER ============ */}
-      <section className="sec paper">
-        <Divider variant="cells" className="dv-top" />
-        <div className="wrap founder">
-          <Portrait />
-          <div>
-            <SectionHead
-              eyebrow="The founder"
-              title={
-                <>
-                  A practitioner,
-                  <br />
-                  not a motivational speaker.
-                </>
-              }
-              lead={`${founder.name} has spent ${stats.years} years inside real Indian businesses, diagnosing why teams underperform and fixing it with systems. MAP49 is the distilled result of 342+ MSME transformations and 32,000+ team members analysed.`}
-            />
-            <FounderStats />
-            <blockquote className="quote rv" style={{ ['--rd' as string]: '.24s' }}>
-              “{star.quote}”<cite>{star.person}, {star.personRole}</cite>
-            </blockquote>
-            <div className="btn-row rv">
-              <Button href="/about" variant="ghost" size="sm">
-                Read Rupak’s story
-              </Button>
+      {/* results */}
+      <section className="hm-sec" aria-labelledby="results-h">
+        <div className="hm-wrap">
+          <h2 id="results-h">What changes on the P&amp;L</h2>
+          <div className="hm-results">
+            <div className="hm-glass hm-metric wide rv">
+              <b>
+                +<CountUp to={stats.profit} />%
+              </b>
+              <span>Average profit increase</span>
+              <svg viewBox="0 0 400 120" role="img" aria-label="Profit index rising from 100 to 121">
+                <path className="grid" d="M0 30H400M0 70H400M0 110H400" />
+                <path className="area" d="M0 100C80 98 120 86 180 74S300 42 400 18V120H0z" />
+                <path className="line" pathLength={1} d="M0 100C80 98 120 86 180 74S300 42 400 18" />
+              </svg>
+              <p className="hm-axis">
+                <span>Before: index 100</span>
+                <span>After: 121</span>
+              </p>
+            </div>
+            <div className="hm-glass hm-metric rv">
+              <b>{stats.cost}%</b>
+              <span>Annual cost reduction</span>
+              <div className="hm-bars" role="img" aria-label="Cost index falling from 100 to between 85 and 91">
+                <i style={{ ['--v' as string]: 1 }}>
+                  <em>100</em>
+                </i>
+                <i className="good" style={{ ['--v' as string]: 0.91 }}>
+                  <em>91</em>
+                </i>
+                <i className="good" style={{ ['--v' as string]: 0.85 }}>
+                  <em>85</em>
+                </i>
+              </div>
+              <p className="hm-axis">
+                <span>Before</span>
+                <span>After, range</span>
+              </p>
+            </div>
+            <div className="hm-glass hm-metric rv">
+              <b>
+                <CountUp to={stats.productivity} />%
+              </b>
+              <span>Higher productivity</span>
+            </div>
+            <div className="hm-glass hm-metric rv">
+              <b>
+                <CountUp to={stats.salaryRoi} />%
+              </b>
+              <span>Higher salary ROI</span>
             </div>
           </div>
+          <p className="hm-note">Figures are Sparsh Magic’s reported client averages. Individual results depend on implementation.</p>
         </div>
       </section>
 
-      <div style={{ paddingTop: 88 }} />
-      <CtaBand />
-    </>
+      {/* how it works */}
+      <section className="hm-sec" aria-labelledby="how-h">
+        <div className="hm-wrap">
+          <h2 id="how-h">From scan to self-driven</h2>
+          <ol className="hm-steps">
+            {howSteps.map((s, i) => (
+              <li key={s.n} className="hm-glass rv" style={{ ['--rd' as string]: `${i * 0.1}s` }}>
+                <span className="hm-ic" aria-hidden="true">
+                  <Icon name={STEP_DATA[i].icon} size={20} />
+                </span>
+                <p className="hm-when">{s.when}</p>
+                <h3>{s.title}</h3>
+                <p>{STEP_DATA[i].fact}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* industries */}
+      <section className="hm-sec" aria-labelledby="ind-h">
+        <div className="hm-wrap">
+          <h2 id="ind-h">Your floor, on one scorecard</h2>
+          <Floors />
+          <p className="hm-note">Example figures, not client data</p>
+          <p className="hm-more">
+            <Link className="hm-link" href="/industries">
+              All industries
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* founder and proof */}
+      <section className="hm-sec" aria-labelledby="founder-h">
+        <div className="hm-wrap">
+          <h2 id="founder-h">Built by a practitioner</h2>
+          <div className="hm-proof">
+            <div className="hm-glass hm-founder rv">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/rupak-aich.jpg" alt={founder.name} width={160} height={160} loading="lazy" />
+              <div>
+                <h3>{founder.name}</h3>
+                <p>{founder.role.replace(' · ', ', ')}</p>
+                <dl>
+                  <div>
+                    <dd>{stats.years}</dd>
+                    <dt>years inside businesses</dt>
+                  </div>
+                  <div>
+                    <dd>{stats.msmes}+</dd>
+                    <dt>founders and MSMEs</dt>
+                  </div>
+                  <div>
+                    <dd>32,000+</dd>
+                    <dt>team members analysed</dt>
+                  </div>
+                </dl>
+                <Link className="hm-link" href="/about">
+                  Read Rupak’s story
+                </Link>
+              </div>
+            </div>
+            <blockquote className="hm-glass hm-quote rv">
+              <b>{star.metric}</b>
+              <span>{star.metricLabel}</span>
+              <p>“{star.quote}”</p>
+              <cite>
+                {star.person}, {star.personRole}
+              </cite>
+            </blockquote>
+          </div>
+          <ul className="hm-logos" aria-label="Client logos">
+            {logos(clients)}
+          </ul>
+        </div>
+      </section>
+
+      {/* final call */}
+      <section className="hm-sec hm-final" aria-labelledby="aura-h">
+        <div className="hm-wrap">
+          <div className="hm-glass hm-cta">
+            <h2 id="aura-h">Find your first accountability leak</h2>
+            <ul>
+              {[
+                ['clock', 'Five minutes'],
+                ['rupee', 'Free'],
+                ['chart', 'Shows where to start'],
+              ].map(([icon, text]) => (
+                <li key={text}>
+                  <Icon name={icon as 'clock'} size={20} />
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <Button href="/aura" variant="lime">
+              {CTA}
+            </Button>
+            <a className="hm-link" href={waLink('I would like to know more about MAP49')} target="_blank" rel="noopener noreferrer">
+              Or ask us on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

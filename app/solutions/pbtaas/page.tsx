@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Button from '@/components/Button';
-import HeroBackdrop from '@/components/pbtaas/HeroBackdrop';
-import HeroScene from '@/components/pbtaas/HeroScene';
+import PbtDashboard from '@/components/pbtaas/PbtDashboard';
+import PbtHero from '@/components/pbtaas/PbtHero';
 import Plans from '@/components/pbtaas/Plans';
 import ShiftCards from '@/components/pbtaas/ShiftCards';
-import { PaperPlane, pillarScenes } from '@/components/pbtaas/art';
-import PbtForm from '@/components/pbtaas/PbtForm';
+import RequestSection from '@/components/pbtaas/RequestSection';
 import ProblemSolver from '@/components/pbtaas/ProblemSolver';
 import FieldGuide from '@/components/pbtaas/FieldGuide';
 import { industries } from '@/lib/data';
@@ -32,29 +29,12 @@ const byRole = pbtaasRoles.map((r) => ({ ...r, problems: r.problems.map((title) 
 export default function PbtaasPage() {
   return (
     <>
-      <section className="pbt-hero pbt-deep">
-        <HeroBackdrop />
-        <div className="wrap pbt-hero-grid">
-          <div>
-            <h1>PBTaaS: your business, minus the bottleneck</h1>
-            <p className="pbt-sub">Hand decisions to your team and still see the whole business.</p>
-            <div className="btn-row">
-              <Button href="#start" variant="lime">
-                Start free trial
-              </Button>
-              <Button href="#plans" variant="ghost">
-                See plans
-              </Button>
-            </div>
-            <ul className="pbt-features" aria-label="What PBTaaS builds">
-              {pbtaasPillars.map((p) => (
-                <li key={p.id} style={{ ['--tint' as string]: `var(--p-${p.tint})` }}>
-                  <a href={`#${p.id}`}>{p.benefit}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <HeroScene />
+      <PbtHero lines={byIndustry.map((i) => ({ name: i.name, href: i.href }))} />
+
+      <section className="pbt-sec pb-console">
+        <div className="wrap">
+          <h2>See your desk clear</h2>
+          <PbtDashboard />
         </div>
       </section>
 
@@ -62,7 +42,7 @@ export default function PbtaasPage() {
         <div className="wrap">
           <h2>Your problem, and how PBTaaS solves it</h2>
           <p className="pbt-lead">Tap the one that sounds like you.</p>
-          <ProblemSolver pillars={pbtaasPillars} art={pillarScenes.map((Art, i) => <Art key={i} />)} />
+          <ProblemSolver pillars={pbtaasPillars} />
         </div>
       </section>
 
@@ -76,26 +56,14 @@ export default function PbtaasPage() {
       <section className="pbt-sec pbt-band">
         <div className="wrap">
           <h2>Six habits we help you swap</h2>
-          <p className="pbt-lead">Tap a card to untangle it.</p>
+          <p className="pbt-lead">Tap a card to see the swap.</p>
           <ShiftCards shifts={pbtaasShifts} product="PBTaaS" />
         </div>
       </section>
 
-      <Plans product="pbtaas" plans={pbtaasPlans} />
+      <Plans product="pbtaas" plans={pbtaasPlans} plain />
 
-      <section className="pbt-sec pbt-deep" id="start">
-        <div className="wrap pbt-form-grid">
-          <div>
-            <h2>Request your free trial</h2>
-            <p className="pbt-lead">Leave your details and our team will set it up with you.</p>
-            <p className="pbt-lead">
-              Finished your trial? <Link href={`${pbtaasPath}/feedback`}>Share your feedback</Link>
-            </p>
-            <PaperPlane />
-          </div>
-          <PbtForm kind="trial" product="PBTaaS" plans={pbtaasPlans} />
-        </div>
-      </section>
+      <RequestSection product="PBTaaS" plans={pbtaasPlans} feedbackHref={`${pbtaasPath}/feedback`} />
     </>
   );
 }

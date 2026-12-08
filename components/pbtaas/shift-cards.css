@@ -1,0 +1,47 @@
+/* Hallmark · custom (by request: SaaS product views) · genre modern-minimal · colours and focus ring from pbtaas-saas.css */
+.hb{max-width:1100px;margin:24px auto 0}
+.hb-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px}
+.hb-bar>div{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--pb-bg);box-shadow:inset 0 0 0 1px var(--pb-line)}
+.hb-bar button{min-height:44px;padding:0 20px;border-radius:99px;font:600 14px var(--p-font);color:var(--pb-muted);transition:background-color .25s ease,color .25s ease}
+.hb-bar button[aria-pressed="true"]{background:var(--pb-deep);color:var(--pb-solid)}
+.hb-bar p{margin:0;font-size:14px;color:var(--pb-muted);font-variant-numeric:tabular-nums}
+
+.hb ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin:24px 0 0;padding:0;list-style:none}
+.hb li{display:grid}
+.hb li>button{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:12px 12px 16px;border-radius:20px;text-align:left;font-family:var(--p-font);color:var(--pb-ink);background:var(--pb-solid);box-shadow:inset 0 0 0 1px var(--pb-line),0 24px 40px -32px var(--pb-shadow);transition:transform .25s var(--pb-ease),box-shadow .25s ease}
+.hb li>button:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.hb li>button:hover{transform:translateY(-4px)}}
+.hb li>button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--pb-brand),0 24px 40px -24px var(--pb-shadow)}
+.hb svg{display:block;width:100%;height:auto;max-height:128px;border-radius:12px;background:color-mix(in srgb,var(--p-coral) 10%,var(--pb-bg));transition:background-color .5s ease}
+.hb [aria-pressed="true"] svg{background:color-mix(in srgb,var(--pb-mint) 18%,var(--pb-bg))}
+.hb-today,.hb-after{display:grid;padding:0 8px}
+.hb-today>span,.hb-after>span{font-size:12px;color:var(--pb-muted)}
+.hb-today s{font-size:16px;font-weight:600;text-decoration-color:transparent;transition:color .3s ease,text-decoration-color .3s ease}
+.hb [aria-pressed="true"] .hb-today s{color:var(--pb-muted);font-weight:400;text-decoration-color:currentColor}
+.hb-after{padding-right:60px;opacity:.35;transform:translateY(4px);transition:opacity .3s ease,transform .3s var(--pb-ease)}
+.hb [aria-pressed="true"] .hb-after{opacity:1;transform:none}
+.hb-after>span{color:var(--pb-brand);font-weight:600}
+.hb-after b{font-size:15px;line-height:1.4}
+/* closed: the answer is replaced by blank lines so it still has to be tapped */
+.hb [aria-pressed="false"] .hb-after b{color:transparent;border-radius:6px;background:linear-gradient(var(--pb-line),var(--pb-line)) left 4px/100% 10px no-repeat,linear-gradient(var(--pb-line),var(--pb-line)) left 25px/60% 10px no-repeat}
+.hb-switch{position:absolute;right:20px;bottom:20px;width:40px;height:24px;padding:4px;border-radius:99px;background:var(--pb-line);transition:background-color .3s ease}
+.hb-switch i{display:block;width:16px;height:16px;border-radius:50%;background:var(--pb-solid);transition:transform .3s var(--pb-ease)}
+.hb [aria-pressed="true"] .hb-switch{background:var(--pb-brand)}
+.hb [aria-pressed="true"] .hb-switch i{transform:translateX(16px)}
+
+.hb-m{transform:var(--a);transition:transform .7s var(--pb-ease) calc(var(--i) * 80ms),opacity .35s ease calc(var(--i) * 80ms)}
+.hb [aria-pressed="true"] .hb-m{transform:var(--b)}
+.hb-m[data-only="after"],.hb [aria-pressed="true"] .hb-m[data-only="today"]{opacity:0}
+.hb [aria-pressed="true"] .hb-m[data-only="after"]{opacity:1}
+.hb-paper{fill:var(--pb-solid);stroke:var(--pb-line);stroke-width:1.5;filter:drop-shadow(0 3px 5px var(--pb-shadow))}
+.hb-deep{fill:var(--pb-deep)}
+.hb-brand{fill:var(--pb-brand)}
+.hb-mint{fill:var(--pb-mint)}
+.hb-warn{fill:var(--p-coral)}
+.hb-link,.hb-line,.hb-stroke,.hb-alarm,.hb-trend{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hb-link{stroke:var(--pb-line);stroke-width:2}
+.hb-line{stroke:var(--pb-line);stroke-width:5}
+.hb-stroke{stroke:var(--pb-deep);stroke-width:2}
+.hb-alarm{stroke:var(--p-coral);stroke-width:3}
+.hb-trend{stroke:var(--pb-brand);stroke-width:3}
+@media (prefers-reduced-motion:reduce){.hb *{transition:none}}

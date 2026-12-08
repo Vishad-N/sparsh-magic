@@ -2,14 +2,28 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { vchroShifts } from '@/lib/vchro';
+import './shifts.css';
 
-/** The client's before/after rows as a worklist that resolves one row at a time. */
+/* one icon per row, in the order of the client's rows: HODs, feedback, payroll, cost, talent */
+const ICONS = [
+  'M12 5a3.5 3.5 0 100 7 3.5 3.5 0 100-7M5 20c1-4 4-5 7-5s6 1 7 5M18 4l2 2 3-3',
+  'M4 5h16v11H10l-5 4v-4H4zM8 10h8',
+  'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4',
+  'M4 20V4M4 20h16M8 15l4-4 3 2 5-6',
+  'M4 20h5v-5h5v-5h6M16 6l4-2v5',
+];
+
+/**
+ * The client's before/after rows. Each starts as something being chased and
+ * resolves into something tracked, one at a time, until the visitor takes over.
+ */
 export default function Shifts() {
-  const [done, setDone] = useState(0);
+  const [tracked, setTracked] = useState<boolean[]>(() => vchroShifts.map(() => false));
   const [touched, setTouched] = useState(false);
   const [seen, setSeen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const total = vchroShifts.length;
+  const done = tracked.filter(Boolean).length;
 
   useEffect(() => {
     if (!root.current) return;
@@ -20,13 +34,22 @@ export default function Shifts() {
 
   useEffect(() => {
     if (!seen || touched || done >= total || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setTimeout(() => setDone(done + 1), done === 0 ? 1200 : 800);
+    const t = setTimeout(() => setTracked((v) => v.map((on, i) => on || i === v.indexOf(false))), done === 0 ? 1000 : 750);
     return () => clearTimeout(t);
   }, [seen, touched, done, total]);
 
+  const flip = (row: number) => {
+    setTouched(true);
+    setTracked((v) => v.map((on, i) => (i === row ? !on : on)));
+  };
+
   return (
-    <div className="vc-window vc-list" ref={root}>
-      <div className="vc-bar">
+    <div className="sh" ref={root}>
+      <div className="sh-head">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" />
+          <circle className="arc" cx="24" cy="24" r="20" pathLength={100} strokeDasharray={`${(done / total) * 100} 100`} transform="rotate(-90 24 24)" />
+        </svg>
         <b aria-live="polite">
           {done} of {total} now tracked
         </b>
@@ -34,22 +57,37 @@ export default function Shifts() {
           type="button"
           onClick={() => {
             setTouched(true);
-            setDone(done === total ? 0 : total);
+            setTracked(vchroShifts.map(() => done !== total));
           }}
         >
-          {done === total ? 'Show today' : 'Show all with Virtual CHRO'}
+          {done === total ? 'Show today' : 'Track all five'}
         </button>
       </div>
+      <div className="sh-cols" aria-hidden="true">
+        <span>Chasing today</span>
+        <span>Tracking with Virtual CHRO</span>
+      </div>
       <ul>
-        {vchroShifts.map((s, i) => {
-          const on = i < done;
-          return (
-            <li key={s.today} data-on={on}>
-              <em>{on ? 'Tracked' : 'Today'}</em>
-              <p key={String(on)}>{on ? s.after : s.today}</p>
-            </li>
-          );
-        })}
+        {vchroShifts.map((s, i) => (
+          <li key={s.today} data-on={tracked[i]}>
+            <p className="sh-old">
+              <span>Today: </span>
+              {s.today}
+            </p>
+            <button type="button" aria-pressed={tracked[i]} aria-label={`Track change ${i + 1}`} onClick={() => flip(i)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={ICONS[i]} />
+              </svg>
+            </button>
+            <p className="sh-new">
+              <span>With Virtual CHRO: </span>
+              {s.after}
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" pathLength={1} />
+              </svg>
+            </p>
+          </li>
+        ))}
       </ul>
     </div>
   );

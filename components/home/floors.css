@@ -1,0 +1,62 @@
+/* Hallmark · custom (by request: open scorecards with 2D loaders) · genre modern-minimal · signature: a loader drawn from each trade */
+.hm .fls{--ease:cubic-bezier(.23,1,.32,1);display:grid;grid-template-columns:minmax(0,1fr);gap:56px 64px;margin-top:40px}
+.fls .good{--c:var(--green)}.fls .mid{--c:var(--amber)}.fls .bad{--c:var(--red)}
+
+.fl{min-width:0;padding-top:20px;border-top:2px solid var(--line)}
+.fl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fl h3{font-size:24px}
+.fl h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s ease}
+.fl h3 a:hover{text-decoration-color:var(--green)}
+.fl-head p{margin-top:4px;font-size:14px;color:var(--muted)}
+.fl-head button{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--ink)}
+.fl-head button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.fl-head button:hover svg{transform:rotate(60deg)}
+.fl-head button:active{opacity:.6}
+.fl :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.fl-stage{display:grid;margin-top:20px}
+.fl-stage>*{grid-area:1/1;min-width:0}
+
+/* loader */
+.fl-loader{display:grid;place-content:center;justify-items:center;gap:8px;visibility:hidden;font-size:13px;color:var(--muted)}
+.fl[data-phase="loading"] .fl-loader{visibility:visible}
+.fl-loader svg{width:120px;height:120px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fl-loader .soft{stroke:var(--line)}
+.fl-loader .orbit{stroke:var(--green-ink);transform-origin:60px 60px;animation:fl-turn 1.1s cubic-bezier(.6,.1,.4,.9) infinite}
+.fl-loader .spin{animation:fl-turn 2.2s linear infinite}
+.fl-loader .spin.back{stroke:var(--green-ink);animation:fl-turn 1.4s linear infinite reverse}
+.fl-loader .drop{stroke:var(--green-ink);animation:fl-drop 1.1s ease-in calc(var(--i) * .22s) infinite both}
+.fl-loader .lift{animation:fl-lift 1.1s ease-in-out infinite}
+@keyframes fl-turn{to{transform:rotate(360deg)}}
+@keyframes fl-drop{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}85%,100%{transform:translateY(54px);opacity:0}}
+@keyframes fl-lift{0%,100%{transform:translateY(22px)}50%{transform:translateY(-14px)}}
+
+/* figures */
+.fl-stage dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fl-stage dl>div{display:flex;flex-direction:column;align-items:flex-start;transition:opacity .5s var(--ease) calc(var(--i) * .14s),transform .5s var(--ease) calc(var(--i) * .14s)}
+.js .fl:is([data-phase="wait"],[data-phase="loading"]) dl>div{opacity:0;transform:translateY(12px);transition:none}
+.fl dt{min-height:2.8em;font-size:13px;font-weight:600;line-height:1.4}
+.fl dd.chart{width:100%;max-width:112px;margin-top:8px}
+.fl dd.chart svg{display:block;width:100%;aspect-ratio:1;overflow:visible;fill:var(--c)}
+.fl dd.value{margin-top:12px;font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.fl dd.note{font-size:12px;color:var(--muted)}
+.fl dd.status{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 14%,var(--solid))}
+
+.fl .chart .track{fill:none;stroke:var(--line);stroke-width:10}
+.fl .chart .arc{fill:none;stroke:var(--c);stroke-width:10;stroke-linecap:round}
+.fl .chart .hand{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fl .chart .target{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4}
+.fl .chart .pop{fill:var(--line)}
+.fl .chart .pop.on{fill:var(--c)}
+.fl[data-phase="done"] .grow{transform-origin:50% 76px;animation:fl-grow .7s var(--ease) calc(var(--i) * 90ms + .2s) both}
+.fl[data-phase="done"] .arc{animation:fl-sweep 1s var(--ease) .3s both}
+.fl[data-phase="done"] .pop{animation:fl-pop .4s var(--ease) calc(var(--i) * 25ms + .3s) both}
+@keyframes fl-grow{from{transform:scaleY(0)}}
+@keyframes fl-sweep{from{stroke-dashoffset:60}}
+@keyframes fl-pop{from{opacity:0}}
+
+@media (max-width:480px){
+  .fl-stage dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){.hm .fls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.fls *{transition:none!important;animation:none!important}}

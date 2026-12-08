@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import SolveView from './SolveViews';
+import './solve.css';
 
 type Pillar = { id: string; tint: string; benefit: string; name: string; challenge: string; outcome: string; measures: string[] };
 
 /** Pick an owner problem; see how the product answers it and what gets measured. */
-export default function ProblemSolver({ pillars, art }: { pillars: Pillar[]; art: ReactNode[] }) {
+export default function ProblemSolver({ pillars }: { pillars: Pillar[] }) {
   const [active, setActive] = useState(pillars[0].id);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -38,20 +40,20 @@ export default function ProblemSolver({ pillars, art }: { pillars: Pillar[]; art
         {pillars.map((p) => (
           <li key={p.id} id={p.id} style={{ ['--tint' as string]: `var(--p-${p.tint})` }}>
             <button type="button" aria-pressed={active === p.id} onClick={() => pick(p.id)}>
-              {p.challenge}
+              <b>{p.benefit}</b>
+              <span>{p.challenge}</span>
             </button>
           </li>
         ))}
       </ul>
 
       <div className="pbt-answers" ref={stage} aria-live="polite">
-        {pillars.map((p, i) => {
-          return (
+        {pillars.map((p) => (
             <article key={p.id} className="pbt-answer" hidden={active !== p.id} style={{ ['--tint' as string]: `var(--p-${p.tint})` }}>
               <h3>{p.benefit}</h3>
               <p className="pbt-name">{p.name}</p>
               <p className="pbt-outcome">{p.outcome}</p>
-              {art[i]}
+              <SolveView id={p.id} />
               <h4>What we measure</h4>
               <ul className="pbt-measures">
                 {p.measures.map((m) => (
@@ -59,8 +61,7 @@ export default function ProblemSolver({ pillars, art }: { pillars: Pillar[]; art
                 ))}
               </ul>
             </article>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

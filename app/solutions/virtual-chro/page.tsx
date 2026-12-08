@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Button from '@/components/Button';
-import PbtForm from '@/components/pbtaas/PbtForm';
+import RequestSection from '@/components/pbtaas/RequestSection';
 import Plans from '@/components/pbtaas/Plans';
 import PeopleBoard from '@/components/vchro/PeopleBoard';
 import Pillars from '@/components/vchro/Pillars';
+import ScrollTilt from '@/components/vchro/ScrollTilt';
 import PlanetBackdrop from '@/components/vchro/PlanetBackdrop';
 import Shifts from '@/components/vchro/Shifts';
 import { vchroPath, vchroPlans } from '@/lib/vchro';
@@ -32,7 +32,9 @@ export default function VirtualChroPage() {
               See plans
             </Button>
           </div>
-          <PeopleBoard />
+          <ScrollTilt>
+            <PeopleBoard />
+          </ScrollTilt>
         </div>
       </section>
 
@@ -52,18 +54,7 @@ export default function VirtualChroPage() {
 
       <Plans product="virtual-chro" plans={vchroPlans} plain />
 
-      <section className="pbt-sec pbt-deep" id="start">
-        <div className="wrap pbt-form-grid">
-          <div>
-            <h2>Request your free trial</h2>
-            <p className="pbt-lead">Leave your details and our team will set it up with you.</p>
-            <p className="pbt-lead">
-              Finished your trial? <Link href={`${vchroPath}/feedback`}>Share your feedback</Link>
-            </p>
-          </div>
-          <PbtForm kind="trial" product="Virtual CHRO" plans={vchroPlans} />
-        </div>
-      </section>
+      <RequestSection product="Virtual CHRO" plans={vchroPlans} feedbackHref={`${vchroPath}/feedback`} />
     </>
   );
 }

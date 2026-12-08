@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Button from '@/components/Button';
+import Benefits from '@/components/hiring/Benefits';
 import BeforeAfter from '@/components/hiring/BeforeAfter';
 import Dashboard from '@/components/hiring/Dashboard';
+import HeroDashboard from '@/components/hiring/HeroDashboard';
 import Journey from '@/components/hiring/Journey';
-import Pipeline from '@/components/hiring/Pipeline';
-import WaveField from '@/components/hiring/WaveField';
 import PbtForm from '@/components/pbtaas/PbtForm';
 import Plans from '@/components/pbtaas/Plans';
-import { hiringBenefits, hiringDashboard, hiringPath, hiringPlans } from '@/lib/hiring';
+import { hiringDashboard, hiringPath, hiringPlans } from '@/lib/hiring';
 
 export const metadata: Metadata = {
   title: 'E-Recruiter: PRO-fit hiring intelligence',
@@ -21,11 +21,12 @@ const ticker = hiringDashboard.flatMap((d) => d.measures.slice(0, 3));
 export default function HiringPage() {
   return (
     <>
-      <section className="hi-hero pbt-deep">
-        <WaveField />
+      <section className="hi-hero">
         <div className="wrap hi-hero-in">
           <p className="hi-product">E-Recruiter: PRO-fit Hiring Intelligence</p>
-          <h1>Hire the right candidate for the right role, with clarity and confidence</h1>
+          <h1>
+            Hire the right candidate for the right role, <span>with clarity and confidence</span>
+          </h1>
           <p className="pbt-sub">From CV screening to evidence-based hiring decisions.</p>
           <div className="btn-row">
             <Button href="#start" variant="lime">
@@ -35,7 +36,21 @@ export default function HiringPage() {
               See how it works
             </Button>
           </div>
-          <Pipeline />
+          <div className="hi-frame">
+            <p className="hi-float one" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c1-4 4-6 8-6s7 2 8 6" />
+              </svg>
+              Role profile approved
+            </p>
+            <p className="hi-float two" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              Scorecard complete
+            </p>
+            <HeroDashboard />
+          </div>
         </div>
       </section>
 
@@ -50,20 +65,7 @@ export default function HiringPage() {
       <section className="pbt-sec">
         <div className="wrap">
           <h2>Four things your hiring gains</h2>
-          <ul className="hi-bento">
-            {hiringBenefits.map((b) => (
-              <li key={b.id} className={`b-${b.id}`}>
-                <div className="hi-mini" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <h3>{b.title}</h3>
-                <p>{b.body}</p>
-              </li>
-            ))}
-          </ul>
+          <Benefits />
         </div>
       </section>
 
@@ -82,7 +84,7 @@ export default function HiringPage() {
         </div>
       </section>
 
-      <section className="pbt-sec pbt-band">
+      <section className="pbt-sec pbt-band" id="changes">
         <div className="wrap">
           <h2>What changes in your hiring</h2>
           <BeforeAfter />
@@ -91,7 +93,7 @@ export default function HiringPage() {
 
       <Plans product="hiring-intelligence" plans={hiringPlans} plain />
 
-      <section className="pbt-sec pbt-deep" id="start">
+      <section className="pbt-sec" id="start">
         <div className="wrap pbt-form-grid">
           <div>
             <h2>Request your free trial</h2>

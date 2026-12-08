@@ -1,0 +1,60 @@
+/* Hallmark · custom (by request: illustrated pillar scenes) · genre modern-minimal · one scene per people problem */
+:root{--vs-rose:#E4558A;--vs-violet:#7B5BD6;--vs-leaf:#6FCF7C;--vs-amber:#F2A93B}
+.vv{padding:20px;background:radial-gradient(70% 60% at 80% 10%,color-mix(in srgb,var(--vs-rose) 10%,transparent),transparent),radial-gradient(70% 60% at 10% 90%,color-mix(in srgb,var(--vs-rose) 10%,transparent),transparent)}
+.vs{display:block;width:100%;height:auto;overflow:visible}
+.vs text{font-family:inherit;fill:var(--p-ink);text-anchor:middle}
+.vs text.b{font-size:18px;font-weight:600}
+.vs text.s{font-size:17px;font-weight:500}
+.vs text.start{text-anchor:start}
+.vs text.light{fill:var(--p-on-deep)}
+.vs text.muted{fill:var(--p-muted);font-size:14px}
+.vs .card{fill:var(--p-surface);stroke:var(--p-line);filter:drop-shadow(0 10px 14px var(--p-shadow))}
+.vs .card.dark{fill:var(--p-deep);stroke:var(--p-deep)}
+.vs .face{fill:var(--p-surface)}
+.vs .track,.vs .ring,.vs .orbit,.vs .grid,.vs .wire,.vs .pulse,.vs .line,.vs .i,.vs .bigtick{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vs .track{stroke:var(--p-line);stroke-width:7}
+.vs .ring{stroke-width:7}
+.vs .orbit{stroke:var(--p-brand);opacity:.35;stroke-width:2;transform-origin:260px 178px;animation:vs-spin 40s linear infinite}
+.vs .sweep{opacity:.14;transform-origin:260px 178px;animation:vs-spin 6s linear infinite}
+.vs .grid{stroke:var(--p-line);stroke-dasharray:2 8}
+.vs .wire{stroke:var(--p-line);stroke-width:2.5}
+.vs .pulse{stroke:var(--p-brand);stroke-width:4;stroke-dasharray:8 120;opacity:0;animation:vs-run 2.6s cubic-bezier(.45,0,.55,1) calc(var(--d) + .7s) infinite}
+.vs .line{stroke:var(--p-on-deep-muted);stroke-width:4}
+.vs .line.main{stroke-width:6}
+.vs .area{opacity:.12;animation:vs-fade 1.2s ease 1s backwards}
+.vs .end{fill:var(--p-on-deep-muted)}
+.vs .i{stroke:var(--p-deep);stroke-width:2.4}
+.vs .i.brand{stroke:var(--p-brand);stroke-width:2}
+.vs .bigtick{stroke:var(--p-surface);stroke-width:11}
+.vs .shield{filter:drop-shadow(0 16px 18px color-mix(in srgb,var(--p-brand) 45%,transparent))}
+.vs .pill{fill:var(--p-surface);stroke:var(--p-line)}
+.vs .pill.wait{fill:var(--p-wait);stroke:var(--p-wait)}
+.vs .pill.good{fill:var(--p-action);stroke:var(--p-action)}
+.vs .chip{fill:color-mix(in srgb,var(--p-brand) 12%,var(--p-surface))}
+.vs .rail{fill:var(--p-line)}
+.vs .fill{transform-box:fill-box;transform-origin:left;animation:vs-grow .9s var(--vc-ease) var(--d) backwards}
+.vs .gapbox{fill:var(--p-surface);stroke:var(--p-brand);stroke-width:2;stroke-dasharray:6 6}
+.vs .halo{opacity:.2;transform-box:fill-box;transform-origin:center;animation:vs-breathe 2.4s ease-in-out infinite alternate}
+.vs .beat{transform-box:fill-box;transform-origin:center;animation:vs-breathe 1.2s ease-in-out infinite alternate}
+.vs .in{animation:vs-in .7s var(--vc-ease) var(--d) backwards}
+.vs .draw{stroke-dasharray:1;animation:vs-draw .8s var(--vc-ease) calc(var(--d) + .2s) backwards}
+.vs .line.draw.slow{animation-duration:1.8s}
+.vs .i.draw{stroke-dasharray:30;animation:vs-tick .5s var(--vc-ease) calc(var(--d) + .4s) backwards}
+.vs .draw-ring{animation:vs-ring 1.4s var(--vc-ease) .4s backwards}
+@keyframes vs-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes vs-fade{from{opacity:0}}
+@keyframes vs-draw{from{stroke-dashoffset:1}}
+@keyframes vs-tick{from{stroke-dashoffset:30}}
+@keyframes vs-ring{from{stroke-dashoffset:100;opacity:0}}
+@keyframes vs-run{0%{stroke-dashoffset:8;opacity:0}15%,80%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes vs-spin{to{transform:rotate(360deg)}}
+@keyframes vs-grow{from{transform:scaleX(0)}}
+@keyframes vs-breathe{to{transform:scale(1.15)}}
+
+/* the pinned screen holds all five and cross-fades between them */
+.vc-views{display:grid}
+.vc-views>div{grid-area:1/1;min-width:0}
+.js .vc-views>div{opacity:0;transform:translateY(12px) scale(.98);visibility:hidden;transition:opacity .45s var(--vc-ease),transform .45s var(--vc-ease),visibility 0s .45s}
+.js .vc-views>div[data-on="true"]{opacity:1;transform:none;visibility:visible;transition:opacity .55s var(--vc-ease) .08s,transform .55s var(--vc-ease) .08s}
+@media (max-width:639px){.vv{padding:12px 8px}}
+@media (prefers-reduced-motion:reduce){.vs *,.vc-views>div{animation:none!important;transition:none!important}.vs .pulse{display:none}}

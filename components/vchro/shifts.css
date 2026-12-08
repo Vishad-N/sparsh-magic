@@ -1,0 +1,45 @@
+/* From chasing to tracking: a loose note on the left settles into a tracked record on the right */
+.sh{--ease:cubic-bezier(.23,1,.32,1);max-width:1100px;margin:32px auto 0}
+.sh svg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sh-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;border-radius:34px;color:var(--p-on-deep);background:var(--p-deep)}
+.sh-head>svg{width:44px;height:44px;stroke-width:6;stroke:color-mix(in srgb,var(--p-on-deep) 18%,transparent)}
+.sh-head .arc{stroke:var(--p-action);transition:stroke-dasharray .6s var(--ease)}
+.sh-head b{font-size:18px;font-variant-numeric:tabular-nums}
+.sh-head button{min-height:44px;margin-left:auto;padding:0 20px;border-radius:99px;font-size:14px;font-weight:600;background:var(--p-action);color:var(--p-on-action);transition:transform .16s ease-out}
+.sh-head button:active{transform:scale(.97)}
+.sh-cols{display:none}
+.sh ul{display:grid;gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.sh li{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+.sh li p{position:relative;align-self:stretch;justify-self:stretch;display:flex;align-items:center;margin:0;padding:20px;border-radius:16px;font-size:15px;line-height:1.55}
+.sh li p>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.sh-old{border:2px dashed color-mix(in srgb,var(--vs-amber) 75%,transparent);background:color-mix(in srgb,var(--p-wait) 45%,var(--p-surface));transform:rotate(-1.2deg);transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.sh li:nth-child(even) .sh-old{transform:rotate(1.2deg)}
+.sh li[data-on="true"] .sh-old{transform:none;opacity:.85}
+
+.sh-new{padding-right:56px!important;background:var(--p-surface);box-shadow:inset 0 0 0 1px var(--p-line);color:var(--p-muted);opacity:.85;transform:translateX(16px);transition:transform .6s var(--ease),opacity .6s var(--ease),box-shadow .6s ease,color .3s ease}
+.sh li[data-on="true"] .sh-new{opacity:1;transform:none;color:var(--p-ink);box-shadow:inset 0 0 0 1.5px var(--vs-leaf),0 20px 40px -24px var(--p-shadow)}
+.sh-new>svg{position:absolute;right:16px;top:50%;width:28px;height:28px;margin-top:-14px;padding:4px;border-radius:50%;background:var(--p-action);stroke:var(--p-on-action);stroke-width:2.4;opacity:0;transition:opacity .3s ease}
+.sh-new path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease) .25s}
+.sh li[data-on="true"] .sh-new>svg{opacity:1}
+.sh li[data-on="true"] .sh-new path{stroke-dashoffset:0}
+
+.sh li>button{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--p-surface);box-shadow:inset 0 0 0 1.5px var(--p-line),0 12px 24px -12px var(--p-shadow);transition:background-color .4s ease,transform .5s var(--ease)}
+.sh li>button svg{width:28px;height:28px;stroke:var(--p-brand);stroke-width:1.8;transition:stroke .4s ease}
+.sh li[data-on="true"]>button{background:linear-gradient(135deg,var(--vs-rose),var(--p-brand));transform:rotate(360deg)}
+.sh li[data-on="true"]>button svg{stroke:var(--p-surface)}
+.sh button:focus-visible{outline:2px solid var(--vs-violet);outline-offset:3px}
+
+@media (min-width:800px){
+  .sh-cols{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);margin-top:32px;font-size:14px;font-weight:600;color:var(--p-muted)}
+  .sh-cols span:last-child{grid-column:3;color:var(--p-brand)}
+  .sh ul{gap:16px;margin-top:12px}
+  .sh li{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);align-items:center;gap:0}
+  .sh li p{min-height:96px}
+  /* the line between them: dashed while chased, solid once tracked */
+  .sh li>button::before,.sh li>button::after{content:"";position:absolute;top:50%;width:36px;border-top:2px dashed var(--vs-amber);pointer-events:none}
+  .sh li>button::before{right:100%}
+  .sh li>button::after{left:100%;border-color:var(--p-line)}
+  .sh li[data-on="true"]>button::before,.sh li[data-on="true"]>button::after{border-top:3px solid var(--vs-leaf)}
+}
+@media (prefers-reduced-motion:reduce){.sh *,.sh *::before{transition:none!important}}

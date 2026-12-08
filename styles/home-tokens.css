@@ -1,0 +1,4 @@
+/* Hallmark · tokens shared by the homepage and its control panel */
+:root{
+  --hm-bg:#F4F6F9;--hm-ink:#0E1B33;--hm-muted:#4C5975;--hm-line:rgb(14 27 51 / .1);--hm-glass:rgb(255 255 255 / .62);--hm-edge:rgb(255 255 255 / .9);--hm-solid:#FFFFFF;--hm-green:#0F8A5F;--hm-green-ink:#07603F;--hm-amber:#C27C0E;--hm-amber-ink:#7A4D05;--hm-red:#C23B3B;--hm-red-ink:#8F2323;--hm-pool-a:rgb(46 99 200 / .2);--hm-pool-b:rgb(15 168 112 / .18);--hm-pool-c:rgb(194 124 14 / .1);--hm-shadow:rgb(14 27 51 / .1);--hm-glow:rgb(15 168 112 / .35);
+}

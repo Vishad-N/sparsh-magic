@@ -1,0 +1,42 @@
+/* Hallmark · custom (by request: layered parallax) · genre modern-minimal · signature: 49 scattered dots lining up when MAP49 is on */
+@import '../../styles/home-tokens.css';
+
+.hs{--ease:cubic-bezier(.25,1,.5,1);position:relative;min-width:0;perspective:1200px}
+
+/* back layer: moves against the mouse */
+.hs-orbit{position:absolute;left:50%;top:50%;width:840px;height:840px;margin:-420px 0 0 -420px;overflow:visible;pointer-events:none;z-index:0;
+  transform:translate3d(calc(var(--px) * -22px),calc(var(--py) * -22px),0)}
+.hs-orbit g{transition:transform 1.6s var(--ease) calc(var(--i) * 60ms)}
+.hs-orbit .path{fill:none;stroke:var(--hm-line)}
+.hs-orbit .dot{fill:var(--hm-amber);opacity:.55;transition:fill .8s ease,opacity .8s ease}
+.hs:has(.cp[data-mode="chaos"]) .hs-orbit g{transform:rotate(var(--drift))}
+.hs:has(.cp[data-mode="map49"]) .hs-orbit .dot{fill:var(--hm-green);opacity:.75}
+
+/* middle layer: the panel leans toward the mouse */
+.hs-tilt{position:relative;z-index:1;transform:translate3d(calc(var(--px) * 8px),calc(var(--py) * 8px),0) rotateY(calc(var(--px) * 5deg)) rotateX(calc(var(--py) * -4deg))}
+
+/* front layer: moves furthest */
+.hs .hs-notes{position:absolute;inset:0;z-index:2;margin:0;padding:0;list-style:none;pointer-events:none}
+.hs-notes li{position:absolute;transform:translate3d(calc(var(--px) * var(--depth)),calc(var(--py) * var(--depth) * .3),0)}
+.hs-notes li:nth-child(1){top:-28px;left:32%}
+.hs-notes li:nth-child(2){bottom:-24px;left:-32px}
+.hs-notes li:nth-child(3){bottom:-28px;right:-16px}
+.hs-notes span{display:grid;padding:8px 16px;border-radius:12px;font:600 13px/1.4 var(--font-home),system-ui,sans-serif;white-space:nowrap;
+  background:var(--hm-glass);border:1px solid var(--hm-edge);box-shadow:0 16px 32px -16px var(--hm-ink);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  animation:hs-float 3.2s ease-in-out calc(var(--i) * .4s) 3}
+.hs-notes b{grid-area:1/1;font-weight:600;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.hs-notes .before{color:var(--hm-red-ink)}
+.hs-notes .after{color:var(--hm-green-ink)}
+.js .hs:has(.cp[data-mode="chaos"]) .after{opacity:0;transform:translateY(8px)}
+.js .hs:has(.cp[data-mode="map49"]) .before{opacity:0;transform:translateY(-8px)}
+html:not(.js) .hs-notes .after{display:none}
+@keyframes hs-float{50%{transform:translateY(-8px)}}
+
+@media (max-width:979px){
+  .hs-notes li:nth-child(2){left:-4px}
+  .hs-notes li:nth-child(3){right:-4px}
+  .hs-orbit .path{display:none}
+}
+@media (max-width:560px){.hs-notes li:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.hs *{transition:none!important;animation:none!important}}

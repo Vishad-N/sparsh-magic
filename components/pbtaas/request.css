@@ -1,0 +1,32 @@
+/* Hallmark · custom (shared closing request section) · genre modern-minimal · colours from each page's --p-* tokens */
+.pbt #start.rq.rq{--rq-solid:var(--p-on-deep);--rq-end:var(--p-brand);background:linear-gradient(150deg,var(--p-deep),var(--rq-end));color:var(--p-on-deep)}
+.pbt.vc #start.rq.rq{--rq-end:color-mix(in srgb,var(--p-brand) 60%,var(--p-deep))}
+.pbt #start.rq.rq :focus-visible{outline:2px solid var(--p-action);outline-offset:3px}
+.pbt #start.rq.rq form :focus-visible{outline-color:var(--p-brand)}
+.pbt #start.rq.rq .pbt-lead a{color:var(--rq-solid)}
+/* request section: next steps beside a compact form that fits one screen */
+.pbt #start.rq.rq{position:relative;overflow:clip;isolation:isolate;padding:56px 0}
+.pbt #start.rq.rq::before{content:"";position:absolute;z-index:-1;left:-240px;bottom:-360px;width:720px;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--p-action) 30%,transparent);box-shadow:0 0 0 80px color-mix(in srgb,var(--p-action) 5%,transparent),0 0 0 160px color-mix(in srgb,var(--p-action) 3%,transparent)}
+.pbt #start.rq.rq .pbt-form-grid{align-items:center}
+.pbt #start.rq.rq h2{font-size:clamp(32px,3.8vw,48px);line-height:1.1}
+.rq-next{display:grid;gap:20px;margin:32px 0 0;padding:0;list-style:none}
+.rq-next li{position:relative;display:flex;align-items:center;gap:16px;font-weight:600;color:var(--rq-solid)}
+.rq-next li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;width:2px;height:20px;background:color-mix(in srgb,var(--p-action) 45%,transparent)}
+.rq-next svg{width:44px;height:44px;flex:none;padding:11px;border-radius:14px;fill:none;stroke:var(--p-action);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--rq-solid) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rq-solid) 18%,transparent)}
+.rq-next li:last-child svg{stroke:var(--p-deep);background:var(--p-action)}
+.pbt #start.rq.rq .rq-back{margin-top:32px;padding:16px 20px;border-radius:16px;font-size:15px;background:color-mix(in srgb,var(--p-deep) 55%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rq-solid) 14%,transparent)}
+
+.pbt #start.rq.rq form{gap:12px;padding:28px;background:var(--p-surface);color:var(--p-ink);box-shadow:0 0 0 8px color-mix(in srgb,var(--rq-solid) 14%,transparent),0 48px 80px -32px var(--p-deep)}
+.pbt #start.rq.rq .form-row{gap:12px}
+.pbt #start.rq.rq .field{display:grid;gap:4px;margin:0}
+.pbt #start.rq.rq label{font-size:13px;font-weight:600;color:var(--p-muted)}
+.pbt #start.rq.rq :is(.input,.select,.textarea){width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--p-line);border-radius:12px;font-size:16px;background:var(--p-bg);transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.pbt #start.rq.rq :is(.input,.select,.textarea):hover{border-color:var(--p-brand)}
+.pbt #start.rq.rq :is(.input,.select,.textarea):focus{border-color:var(--p-brand);background:var(--p-surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--p-brand) 22%,transparent)}
+.pbt #start.rq.rq [aria-invalid="true"]{border-color:var(--p-coral)}
+.pbt #start.rq.rq .textarea{min-height:80px;resize:vertical}
+.pbt #start.rq.rq form .btn{width:100%;justify-content:center;margin-top:4px}
+.pbt #start.rq.rq :is(.input,.textarea)[aria-invalid="true"]{border-color:color-mix(in srgb,var(--p-coral) 80%,var(--p-deep));box-shadow:0 0 0 3px color-mix(in srgb,var(--p-coral) 25%,transparent);outline-color:color-mix(in srgb,var(--p-coral) 70%,var(--p-deep))}
+.pbt #start.rq.rq .field-err{font-size:13px;color:color-mix(in srgb,var(--p-coral) 55%,var(--p-deep))}
+/* hover fills this button white on a white card, so draw its edge */
+.pbt #start.rq.rq form .btn:hover{outline:2px solid var(--p-deep);outline-offset:-2px}
