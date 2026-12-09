@@ -1,11 +1,11 @@
 /* Virtual CHRO: product-UI look on top of the shared product-page styles. */
 .pbt.vc[data-theme="mark"]{
-  /* from the Virtual CHRO mark: navy (deep, ink), coral (action) and teal (accent) */
-  --p-bg:#F6F7FA;--p-surface:#FFFFFF;--p-ink:#0B2545;--p-muted:#4D5B78;--p-line:#DEE2EC;
-  --p-deep:#0B2545;--p-on-deep:#F4F7FC;--p-on-deep-muted:#B7C3DB;
-  --p-brand:#1C7C74;--p-action:#FF6B5B;--p-on-action:#0B2545;--p-wait:#FFD9D3;
-  --p-sun:#FFB4A9;--p-coral:#FF6B5B;--p-mint:#2BB5A8;--p-sky:#2BB5A8;--p-grape:#5B6B96;
-  --p-shadow:rgb(11 37 69 / .2);
+  /* VCHRO brand pack: primary #2B1650, accent #7B4FD8, slate #6C6488, tint #F2EDFB */
+  --p-bg:#F7F4FD;--p-surface:#FFFFFF;--p-ink:#2B1650;--p-muted:#6C6488;--p-line:#E3DCF3;
+  --p-deep:#2B1650;--p-on-deep:#FFFFFF;--p-on-deep-muted:#CBBFEA;
+  --p-brand:#7B4FD8;--p-action:#7B4FD8;--p-on-action:#FFFFFF;--p-wait:#E9DEFB;
+  --p-sun:#CDB8F2;--p-coral:#A183E3;--p-mint:#A183E3;--p-sky:#B79DEB;--p-grape:#6C6488;
+  --p-shadow:rgb(43 22 80 / .2);
   --vc-ease:cubic-bezier(.23,1,.32,1);
 }
 .pbt.vc h1,.pbt.vc h2,.pbt.vc h3{letter-spacing:-.025em;font-weight:600}
@@ -92,11 +92,11 @@
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* living depth: layered dark gradients drifting at different speeds, a perspective floor and a vignette */
-.vc-hero.pbt-deep{background:radial-gradient(120% 90% at 50% 0%,#12315C 0%,#0B2545 38%,#061528 72%,#040E1D 100%)}
+.vc-hero.pbt-deep{background:radial-gradient(120% 90% at 50% 0%,#3D2270 0%,#2B1650 38%,#1A0C34 72%,#120824 100%)}
 .vc-hero::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:
-  radial-gradient(38% 34% at 18% 28%,rgb(43 181 168 / .34),transparent 70%),
-  radial-gradient(34% 30% at 84% 22%,rgb(255 107 91 / .26),transparent 70%),
-  radial-gradient(44% 38% at 52% 92%,rgb(43 181 168 / .22),transparent 72%);
+  radial-gradient(38% 34% at 18% 28%,rgb(161 131 227 / .36),transparent 70%),
+  radial-gradient(34% 30% at 84% 22%,rgb(123 79 216 / .34),transparent 70%),
+  radial-gradient(44% 38% at 52% 92%,rgb(161 131 227 / .22),transparent 72%);
   animation:vc-drift 22s ease-in-out infinite alternate;will-change:transform}
 .vc-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
   linear-gradient(rgb(255 255 255 / .06) 1px,transparent 1px) 0 0/100% 56px,

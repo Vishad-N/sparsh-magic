@@ -1,10 +1,10 @@
 /* Hallmark · custom (by request: SaaS platform look) · genre modern-minimal · the owner's console */
 :root{
   /* from the PBTaaS mark: navy (deep), green (brand, leaf) and gold (mint = the accent) */
-  --pb-bg:#F5F6FA;--pb-ink:#121C3A;--pb-muted:#4A5575;--pb-line:rgb(20 32 65 / .1);--pb-solid:#FFFFFF;
-  --pb-brand:#048742;--pb-leaf:#3DBE7B;--pb-deep:#142041;--pb-mint:#F7BA31;
-  --pb-glass:rgb(255 255 255 / .7);--pb-shadow:rgb(20 32 65 / .2);
-  --pb-pool-a:rgb(247 186 49 / .26);--pb-pool-b:rgb(4 135 66 / .14);--pb-ease:cubic-bezier(.23,1,.32,1);
+  --pb-bg:#F4FAF7;--pb-ink:#0D3B2E;--pb-muted:#5B7068;--pb-line:rgb(13 59 46 / .1);--pb-solid:#FFFFFF;
+  --pb-brand:#158A4E;--pb-leaf:#1DAA61;--pb-deep:#0D3B2E;--pb-mint:#4FC389;
+  --pb-glass:rgb(255 255 255 / .7);--pb-shadow:rgb(13 59 46 / .2);
+  --pb-pool-a:rgb(79 195 137 / .28);--pb-pool-b:rgb(29 170 97 / .14);--pb-ease:cubic-bezier(.23,1,.32,1);
 }
 .pbt.pb[data-theme]{
   --p-bg:var(--pb-bg);--p-ink:var(--pb-ink);--p-muted:var(--pb-muted);--p-line:var(--pb-line);--p-surface:var(--pb-solid);

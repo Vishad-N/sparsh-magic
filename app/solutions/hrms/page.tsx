@@ -31,9 +31,15 @@ export default function HrmsPage() {
         <div className="wrap hm-center">
           <p className="hm-product">
             <Image src="/brand/ahrms/ahrms-tile.png" alt="" width={44} height={44} priority />
-            <span>
-              <b>{hrmsName}</b>, {hrmsFullName}
+            <span className="hm-txt">
+              <span>
+                <b>{hrmsName}</b>, {hrmsFullName}
+              </span>
             </span>
+            <svg className="hm-cursor" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
+              <path d="M4 2l15 9-6.5 1.6L9.6 19z" />
+            </svg>
+            <i className="hm-click" aria-hidden="true" />
           </p>
           <h1>
             Move from manual HR management to <span>measurable workforce control.</span>

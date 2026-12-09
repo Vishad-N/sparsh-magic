@@ -37,11 +37,12 @@
 
 /* mark: navy, green and gold from the PBTaaS logo (default) */
 .pbt[data-theme="mark"]{
-  --p-bg:#F5F6FA;--p-ink:#121C3A;--p-muted:#4A5575;--p-line:#DCE0EA;
-  --p-deep:#142041;--p-on-deep:#FFFFFF;--p-on-deep-muted:#C7CFE6;
-  --p-brand:#048742;--p-action:#F7BA31;--p-on-action:#142041;
-  --p-hero-a:#0E1630;--p-hero-b:#1B2B5A;--p-glow-1:#048742;--p-glow-2:#2A3F86;--p-glow-3:#B98617;
-  --p-sun:#F7BA31;--p-coral:#EE6F5E;--p-mint:#2FB571;--p-sky:#5C8DEB;--p-grape:#8C95CC;
+  /* PBTaaS brand pack: primary #0D3B2E, accent #1DAA61, slate #5B7068, tint #E8F6EF */
+  --p-bg:#F4FAF7;--p-ink:#0D3B2E;--p-muted:#5B7068;--p-line:#D5E8DE;
+  --p-deep:#0D3B2E;--p-on-deep:#FFFFFF;--p-on-deep-muted:#C4E3D3;
+  --p-brand:#158A4E;--p-action:#4FC389;--p-on-action:#0D3B2E;
+  --p-hero-a:#082A20;--p-hero-b:#0D3B2E;--p-glow-1:#1DAA61;--p-glow-2:#55C08A;--p-glow-3:#0D3B2E;
+  --p-sun:#BDEBD2;--p-coral:#55C08A;--p-mint:#1DAA61;--p-sky:#8FD5B1;--p-grape:#5B7068;
 }
 
 /* berry: wine, rose and ember with lime (Virtual CHRO) */

@@ -1,11 +1,11 @@
 /* AHRMS: workforce control room. Harbor palette on top of the shared product-page styles. */
 .pbt.hm[data-theme="harbor"]{
-  /* from the AHRMS mark: navy (ink, brand) and amber (action, second series) */
-  --p-bg:#F5F6FA;--p-surface:#FFFFFF;--p-ink:#132040;--p-muted:#4B5677;--p-line:#DDE1EC;
-  --p-deep:#132040;--p-on-deep:#F3F5FB;--p-on-deep-muted:#B9C2DC;
-  --p-brand:#24397A;--p-action:#F2A93B;--p-on-action:#132040;
-  --p-glow-1:#24397A;--p-glow-2:#C98418;--p-glow-3:#5B6B96;
-  --p-sun:#F8DDA0;--p-coral:#F2A93B;--p-mint:#8FA0CC;--p-sky:#8FA0CC;--p-grape:#5B6B96;
+  /* AHRMS brand pack: primary #0E2A5C, accent #2F7BEA, slate #5B6B7F, tint #EAF2FD */
+  --p-bg:#F4F8FE;--p-surface:#FFFFFF;--p-ink:#0E2A5C;--p-muted:#5B6B7F;--p-line:#D9E4F5;
+  --p-deep:#0E2A5C;--p-on-deep:#FFFFFF;--p-on-deep-muted:#BCCBE6;
+  --p-brand:#2A6DD8;--p-action:#2F7BEA;--p-on-action:#FFFFFF;
+  --p-glow-1:#2F7BEA;--p-glow-2:#5C9BF0;--p-glow-3:#0E2A5C;
+  --p-sun:#BFD7FA;--p-coral:#5C9BF0;--p-mint:#5C9BF0;--p-sky:#8DB8F5;--p-grape:#5B6B7F;
 }
 .pbt.hm{font-family:var(--font-hm),system-ui,sans-serif}
 .pbt.hm h1,.pbt.hm h2,.pbt.hm h3{font-family:var(--p-font);letter-spacing:-.03em;font-weight:600}
@@ -42,9 +42,27 @@
 
 /* product badge: a slow float, a light sheen passing through, and the logo tile settling like a card on a desk */
 .hm-product{position:relative;overflow:hidden;isolation:isolate;animation:hm-float 6s ease-in-out infinite alternate;will-change:transform}
-.hm-product::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--p-surface) 85%,transparent) 50%,transparent 65%);transform:translateX(-130%);animation:hm-sheen 7s ease-in-out 1.2s infinite}
+.hm-product::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;pointer-events:none;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--p-surface) 85%,transparent) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;animation:hm-sheen 7s ease-in-out 3.2s infinite}
 .hm-product img{animation:hm-tile 6s ease-in-out infinite alternate;transform-origin:50% 60%}
 @keyframes hm-float{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
-@keyframes hm-sheen{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes hm-sheen{0%{background-position:130% 0}35%,100%{background-position:-30% 0}}
 @keyframes hm-tile{from{transform:rotate(-4deg) scale(1)}to{transform:rotate(4deg) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.hm-product,.hm-product::after,.hm-product img{animation:none}}
+
+/* intro: the logo sits alone, a cursor glides in from off-screen, clicks it, and the label unfolds once */
+.hm-product{overflow:visible;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:0;animation:hm-float 6s ease-in-out infinite alternate,hm-pad 2.6s cubic-bezier(.2,.8,.2,1) 2.3s both}
+.hm-product::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;background:color-mix(in srgb,var(--p-surface) 72%,transparent);box-shadow:inset 0 0 0 1px var(--p-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:hm-chrome .6s ease-out 2.3s both}
+.hm-product .hm-txt{display:grid;white-space:nowrap;animation:hm-unfold .9s cubic-bezier(.2,.8,.2,1) 2.3s both}
+.hm-product .hm-txt>span{overflow:hidden;min-width:0;animation:hm-fade .6s ease-out 2.55s both}
+.hm-product img{animation:hm-tile 6s ease-in-out infinite alternate,hm-press .35s ease-out 2.1s both;margin-right:0}
+.hm-cursor{position:absolute;left:24px;top:22px;z-index:3;pointer-events:none;fill:var(--p-ink);stroke:#fff;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgb(0 0 0/.3));opacity:0;animation:hm-cursor 2.9s cubic-bezier(.45,0,.2,1) .5s both}
+.hm-click{position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:14px;box-shadow:0 0 0 2px var(--p-action);opacity:0;pointer-events:none;animation:hm-clickring .6s ease-out 2.1s both}
+@keyframes hm-unfold{from{grid-template-columns:0fr}to{grid-template-columns:1fr}}
+@keyframes hm-pad{from{padding-right:6px}to{padding-right:20px}}
+@keyframes hm-chrome{from{opacity:0}to{opacity:1}}
+@keyframes hm-fade{from{opacity:0}to{opacity:1}}
+@keyframes hm-press{40%{transform:scale(.88)}}
+@keyframes hm-clickring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
+@keyframes hm-cursor{0%{opacity:0;transform:translate(46vw,-26vh)}12%{opacity:1}72%{opacity:1;transform:translate(0,0)}78%{transform:translate(-1px,-1px) scale(.9)}84%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(26px,18px)}}
+@media (prefers-reduced-motion:reduce){.hm-product,.hm-product::before,.hm-product .hm-txt,.hm-product .hm-txt>span,.hm-product img{animation:none}.hm-product{padding-right:20px}.hm-cursor,.hm-click{display:none}}
+.hm-product .hm-txt>span{padding-left:12px}

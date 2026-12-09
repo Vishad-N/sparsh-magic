@@ -1,5 +1,5 @@
 /* Hallmark · custom (by request: illustrated pillar scenes) · genre modern-minimal · one scene per people problem */
-:root{--vs-rose:#FF6B5B;--vs-violet:#4A5F94;--vs-leaf:#2BB5A8;--vs-amber:#F2A93B}
+:root{--vs-rose:#7B4FD8;--vs-violet:#4A2B8C;--vs-leaf:#A183E3;--vs-amber:#6C6488}
 .vv{padding:20px;background:radial-gradient(70% 60% at 80% 10%,color-mix(in srgb,var(--vs-rose) 10%,transparent),transparent),radial-gradient(70% 60% at 10% 90%,color-mix(in srgb,var(--vs-rose) 10%,transparent),transparent)}
 .vs{display:block;width:100%;height:auto;overflow:visible}
 .vs text{font-family:inherit;fill:var(--p-ink);text-anchor:middle}

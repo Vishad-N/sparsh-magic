@@ -2,14 +2,14 @@ import StringPlanet from './StringPlanet';
 
 /* theme colours for the shader; keep in step with the .vc tokens in styles/vchro.css */
 const COLORS = {
-  strings: '#FF8A7C',
-  corona: '#2BB5A8',
-  sun: '#FFE0DA',
-  glow: 'rgba(43, 181, 168, 0.32)',
-  planet: '#07182E',
-  sparks: '#E8FBF8',
-  surgeA: '#5FE0D2',
-  surgeB: '#FF6B5B',
+  strings: '#B79DEB',
+  corona: '#A183E3',
+  sun: '#EADFFB',
+  glow: 'rgba(161, 131, 227, 0.32)',
+  planet: '#160A2E',
+  sparks: '#F2EDFB',
+  surgeA: '#C6B2F3',
+  surgeB: '#7B4FD8',
 };
 const PLANET = { strings: 64, rays: 360, sunAngle: -118 };
 const LOOK = { strings: 100, backStrings: 35, corona: 0, glare: 0, atmosphere: 60, sparks: 30, dust: 35 };
