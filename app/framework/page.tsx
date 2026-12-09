@@ -5,15 +5,16 @@ import Button from '@/components/Button';
 import Divider from '@/components/Divider';
 import PillarExplorer from '@/components/PillarExplorer';
 import { CtaBand, JsonLd, Num, SectionHead } from '@/components/Blocks';
-import { benefits, levels, map49, pillars, site, specialties } from '@/lib/data';
+import { benefits, levels, system, pillars, site, specialties } from '@/lib/data';
 import { pillarItems } from '@/lib/explorer';
 import Backdrop from '@/components/Backdrop';
+import PillarVisual from '@/components/framework/PillarVisual';
 import { bd } from '@/lib/backdrops';
 
 export const metadata: Metadata = {
-  title: 'MAP49 Framework: 7 Pillars × 7 Levels',
+  title: 'Sparsh Magic System: 7 Pillars × 7 Levels',
   description:
-    'Inside MAP49, the Matrix of Accountability & Productivity: seven accountability pillars, seven maturity levels and 49 checkpoints that turn a founder-dependent team into a self-driven one.',
+    'Inside the Sparsh Magic System: seven accountability pillars, seven maturity levels that turn a founder-dependent team into a self-driven one.',
   alternates: { canonical: '/framework' },
 };
 
@@ -28,15 +29,15 @@ const BA_ROWS: BARow[] = [
 
 const PRACTICE = [
   { when: 'Week 0', title: 'AURA Scan', pillars: [] as number[], text: 'A 5-minute founder diagnostic and a debrief call. You see your current level on each pillar.' },
-  { when: 'Week 1', title: 'Map the 49', pillars: [0, 1, 2, 3, 4, 5, 6], text: 'Every role is plotted on the matrix. Interviews, a process audit and the Employee Engagement Index show where work leaks.' },
+  { when: 'Week 1', title: 'Map the pillars', pillars: [0, 1, 2, 3, 4, 5, 6], text: 'Every role is plotted against the seven pillars. Interviews, a process audit and the Employee Engagement Index show where work leaks.' },
   { when: 'Weeks 2–4', title: 'Clarity & ownership', pillars: [0, 1], text: 'Role scorecards and ownership charts go live. Every recurring problem gets exactly one owner.' },
   { when: 'Weeks 5–8', title: 'Rhythm, metrics & solving', pillars: [2, 3, 4], text: 'Daily huddles and weekly reviews start running without you. The one-page business monitor goes live.' },
   { when: 'Month 3+', title: 'Growth & rewards', pillars: [5, 6], text: 'Skill ladders, successors and output-linked rewards lock the system in. You review one page, not people.' },
 ];
 
 const faq = [
-  { q: 'What does MAP49 stand for?', a: `${map49.fullName}. Seven pillars of accountability, each moved through seven levels of maturity, giving 49 checkpoints.` },
-  { q: 'Do I need to replace my team?', a: 'No. MAP49 goes in on top of the team you already have. The premise is that you need better systems, not better people.' },
+  { q: 'What is the Sparsh Magic System?', a: `An ${system.fullName.toLowerCase().replace('accountability & productivity','accountability and productivity')}: seven pillars of accountability, each moved through seven levels of maturity, from founder-driven to leads-others.` },
+  { q: 'Do I need to replace my team?', a: 'No. The Sparsh Magic System goes in on top of the team you already have. The premise is that you need better systems, not better people.' },
   { q: 'How long does it take?', a: 'The first changes are visible within weeks. A typical installation runs about three months, after which the team runs the rhythm itself.' },
 ];
 
@@ -70,15 +71,15 @@ export default function FrameworkPage() {
             stickyView
             intro={
               <div className="fw-intro">
-                <span className="eyebrow rv">The MAP49 Framework</span>
+                <span className="eyebrow rv">The Sparsh Magic System</span>
                 <h1 className="h1 rv" style={{ ['--rd' as string]: '.06s' }}>
-                  MAP49: 7 pillars <span className="purple">×</span> 7 levels.
+                  The system: 7 pillars <span className="purple">×</span> 7 levels.
                 </h1>
                 <p className="lead rv" style={{ ['--rd' as string]: '.12s' }}>
-                  The {map49.fullName}. {map49.description}
+                  The {system.fullName}. {system.description}
                 </p>
                 <p className="fw-hint rv" style={{ ['--rd' as string]: '.18s' }}>
-                  Select a pillar to light its row on the live matrix.
+                  Select a pillar to see it on the radar.
                 </p>
               </div>
             }
@@ -140,6 +141,7 @@ export default function FrameworkPage() {
                     ))}
                   </span>
                 </header>
+                <PillarVisual id={p.key} />
                 <h3>{p.name}</h3>
                 <p className="deep-promise">{p.promise}</p>
                 <p>{p.summary}</p>
@@ -174,7 +176,7 @@ export default function FrameworkPage() {
                 Same team. <span className="mark">Different system.</span>
               </>
             }
-            lead="What typically changes when MAP49 goes in. Same people, same office, same customers."
+            lead="What typically changes when the Sparsh Magic System goes in. Same people, same office, same customers."
           />
           <BeforeAfter
             rows={BA_ROWS}
@@ -198,7 +200,7 @@ export default function FrameworkPage() {
                 one pillar group at a time.
               </>
             }
-            lead="MAP49 is not a workshop you take notes in. It is a sequence of changes your team runs with, guided by Sparsh Magic coaches."
+            lead="The Sparsh Magic System is not a workshop you take notes in. It is a sequence of changes your team runs with, guided by Sparsh Magic coaches."
           />
           <ol className="practice">
             {PRACTICE.map((s, i) => (
@@ -236,7 +238,7 @@ export default function FrameworkPage() {
             eyebrow="Typical results"
             title={
               <>
-                What MAP49 is <span className="lime">measured</span> on.
+                What The Sparsh Magic System is <span className="lime">measured</span> on.
               </>
             }
           />
@@ -285,7 +287,7 @@ export default function FrameworkPage() {
             See how this looks <em>in your business.</em>
           </>
         }
-        lead="The AURA Scan places your business on the MAP49 matrix in five minutes and shows the two pillars to fix first."
+        lead="The AURA Scan places your business on the seven-pillar map in five minutes and shows the two pillars to fix first."
         primary={{ href: '/aura', label: 'Start AURA Scan' }}
       />
     </>

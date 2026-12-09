@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Button from '@/components/Button';
 import RequestSection from '@/components/pbtaas/RequestSection';
 import Plans from '@/components/pbtaas/Plans';
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     'Virtual CHRO from Sparsh Magic tracks HOD accountability, employee engagement, HR compliance, people cost and succession. Start with a free trial.',
   alternates: { canonical: vchroPath },
+  icons: { icon: '/brand/vchro/vchro-tile.png', apple: '/brand/vchro/vchro-tile.png' },
 };
 
 export default function VirtualChroPage() {
@@ -22,7 +24,10 @@ export default function VirtualChroPage() {
       <section className="vc-hero pbt-deep">
         <PlanetBackdrop />
         <div className="wrap vc-hero-in">
-          <h1>Virtual CHRO: HR you can finally see</h1>
+          <h1>
+            <Image className="vc-logo" src="/brand/vchro/vchro-tile.png" alt="" width={96} height={96} priority />
+            Virtual CHRO: HR you can finally see
+          </h1>
           <p className="pbt-sub">Senior HR leadership that turns people problems into things you can track</p>
           <div className="btn-row">
             <Button href="#start" variant="lime">
@@ -54,7 +59,7 @@ export default function VirtualChroPage() {
 
       <Plans product="virtual-chro" plans={vchroPlans} plain />
 
-      <RequestSection product="Virtual CHRO" plans={vchroPlans} feedbackHref={`${vchroPath}/feedback`} />
+      <RequestSection logo="/brand/vchro/vchro-tile.png" product="Virtual CHRO" plans={vchroPlans} feedbackHref={`${vchroPath}/feedback`} />
     </>
   );
 }

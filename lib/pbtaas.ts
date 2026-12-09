@@ -4,7 +4,7 @@
  */
 
 /** Colour theme of the PBTaaS pages: 'candy' | 'pine' | 'harbor' (see styles/pbtaas.css). */
-export const pbtaasTheme: 'candy' | 'pine' | 'harbor' = 'candy';
+export const pbtaasTheme: 'mark' | 'candy' | 'pine' | 'harbor' = 'mark';
 
 export const pbtaasPath = '/solutions/pbtaas';
 

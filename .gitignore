@@ -6,3 +6,6 @@ next-env.d.ts
 .env*.local
 .test-build
 !.env.example
+
+# playwright-cli snapshots
+.playwright-cli/

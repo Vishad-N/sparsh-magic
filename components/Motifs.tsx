@@ -1,6 +1,6 @@
 /**
  * Business-analyst motif library: the tools a team-productivity analyst
- * works with, drawn in the MAP49 house style (rounded cells, dashed
+ * works with, drawn in the Sparsh Magic System house style (rounded cells, dashed
  * hairlines, purple fills, a single lime "spark").
  *
  * Colours come from CSS classes so one SVG works on cream and ink:
@@ -276,15 +276,13 @@ function Quadrant() {
   );
 }
 
-/** A stepped MAP49 matrix fragment. */
+/** Four level steps climbing, the last one lit. */
 function Fragment() {
-  const cells: [number, number, string][] = [
-    [0, 2, 'f'], [1, 2, 'f'], [2, 2, 'f'], [1, 1, 'f'], [2, 1, 'f'], [2, 0, 'l'], [0, 1, 's'], [0, 0, 's'], [1, 0, 's'],
-  ];
+  const bars: [number, string][] = [[14, 's'], [26, 'f'], [40, 'f'], [58, 'l']];
   return (
     <svg {...svg(64, 64)}>
-      {cells.map(([c, r, k], i) => (
-        <rect key={i} className={k} x={2 + c * 21} y={2 + r * 21} width="18" height="18" rx="5" />
+      {bars.map(([h, k], i) => (
+        <rect key={i} className={k} x={2 + i * 16} y={62 - h} width="12" height={h} rx="4" />
       ))}
     </svg>
   );

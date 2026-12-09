@@ -55,3 +55,6 @@
 @keyframes fg-in{from{opacity:0;transform:translateY(10px)}}
 @keyframes fg-run{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.fg-window,.fg-window *{animation:none!important}}
+
+.fg-hub{width:96px;height:96px;padding:0;border-radius:50%}
+.fg-hub img{width:56px;height:auto}

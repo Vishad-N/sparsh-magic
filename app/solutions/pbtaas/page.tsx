@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     'PBTaaS from Sparsh Magic builds ownership, accountability, visibility, productivity and leadership into your business. Start with a free trial.',
   alternates: { canonical: pbtaasPath },
+  icons: { icon: '/brand/pbtaas/pbtaas-tile.png', apple: '/brand/pbtaas/pbtaas-tile.png' },
 };
 
 const byIndustry = industries.map((i) => ({
@@ -63,7 +64,7 @@ export default function PbtaasPage() {
 
       <Plans product="pbtaas" plans={pbtaasPlans} plain />
 
-      <RequestSection product="PBTaaS" plans={pbtaasPlans} feedbackHref={`${pbtaasPath}/feedback`} />
+      <RequestSection logo="/brand/pbtaas/pbtaas-tile.png" product="PBTaaS" plans={pbtaasPlans} feedbackHref={`${pbtaasPath}/feedback`} />
     </>
   );
 }

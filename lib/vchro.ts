@@ -5,7 +5,7 @@
 import type { Plan } from './pbtaas';
 
 /** Colour theme: 'berry' | 'candy' | 'pine' | 'harbor' (see styles/pbtaas.css). */
-export const vchroTheme = 'berry';
+export const vchroTheme = 'mark';
 
 export const vchroPath = '/solutions/virtual-chro';
 

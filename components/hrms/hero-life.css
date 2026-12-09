@@ -1,0 +1,25 @@
+/* Mist and birds over the AHRMS photo. Parallax comes from --mx / --my set on the hero. */
+.hl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* a box the same shape as the photo, bottom-aligned like the image, so mist stays on the horizon at any hero size */
+.hl-photo{position:absolute;left:0;right:0;bottom:0;height:max(100%,66.667vw)}
+.hl-layer{position:absolute;left:0;right:0;transform:translate3d(calc(var(--mx,0) * var(--d) * -16px),calc(var(--my,0) * var(--d) * -7px),0);will-change:transform}
+.hl-mist-wrap{overflow:visible}
+.hl-mist{position:absolute;inset:0 -20%;opacity:var(--o,.5);filter:blur(14px);background:
+  radial-gradient(ellipse 14% 46% at 8% 55%,#fff 30%,transparent 72%),
+  radial-gradient(ellipse 18% 60% at 26% 45%,#fff 30%,transparent 72%),
+  radial-gradient(ellipse 16% 50% at 47% 58%,#fff 30%,transparent 72%),
+  radial-gradient(ellipse 20% 64% at 66% 46%,#fff 30%,transparent 72%),
+  radial-gradient(ellipse 15% 48% at 84% 56%,#fff 30%,transparent 72%),
+  radial-gradient(ellipse 60% 22% at 50% 72%,#fff 24%,transparent 72%);
+  animation:hl-drift var(--dur,120s) ease-in-out infinite alternate}
+.hl-fly{animation:hl-fly linear infinite;will-change:transform}
+.hl-wing{fill:none;stroke:color-mix(in srgb,var(--p-ink) 80%,transparent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 100%;animation:hl-flap .7s ease-in-out infinite}
+@keyframes hl-drift{from{translate:calc(var(--drift,120px) * -1) 0}to{translate:var(--drift,120px) 0}}
+@keyframes hl-fly{from{transform:translate3d(-8vw,0,0)}50%{transform:translate3d(55vw,-26px,0)}to{transform:translate3d(112vw,8px,0)}}
+@keyframes hl-flap{50%{transform:scaleY(.3)}}
+@media (max-width:1199px) and (min-width:768px){.hl-photo{height:max(100%,100vw)}}
+@media (max-width:767px){.hl-photo{height:max(100%,177.778vw)}.hl-mist{opacity:calc(var(--o,.5) * .85)}}
+@media (prefers-reduced-motion:reduce){
+  .hl-mist,.hl-fly,.hl-wing{animation:none}
+  .hl-fly{transform:translate3d(30vw,0,0)}
+}

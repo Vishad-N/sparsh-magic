@@ -1,21 +1,14 @@
 /**
- * Section dividers drawn from the MAP49 matrix language.
+ * Section dividers drawn from the pillars and levels.
  * Minimal, low-contrast and decorative only (aria-hidden).
  *
- *  grid  – a seven-cell grid fragment with a travelling lime glow
- *  cells – a staggered cell cluster stepping into a dashed rule
- *  trail – a diagonal trail of cells ending in a lit cell
+ *  grid  – seven pillar nodes on one line, a glow travelling through them
+ *  cells – seven level steps climbing into a dashed rule
+ *  trail – seven dots rising to a lit one: the climb to "leads others"
  *  scan  – a dashed hairline with a short purple→lime scan light
  */
 
 type Variant = 'grid' | 'cells' | 'trail' | 'scan';
-
-// Fixed pattern (rows of 6) so server and client render identically.
-const CLUSTER = [
-  '', 'on', '', '', 'on', '',
-  'on', '', 'on', 'hot', '', 'on',
-  '', 'on', 'on', '', 'on', '',
-];
 
 export default function Divider({
   variant = 'grid',
@@ -38,7 +31,7 @@ export default function Divider({
         {variant === 'grid' && (
           <>
             {left && <span className="dv-line l" />}
-            <span className="cells">
+            <span className="pillars-row">
               {Array.from({ length: 7 }, (_, i) => (
                 <i key={i} />
               ))}
@@ -49,9 +42,9 @@ export default function Divider({
         {variant === 'cells' && (
           <>
             {left && <span className="dv-line l" />}
-            <span className="cluster">
-              {CLUSTER.map((c, i) => (
-                <i key={i} className={c} />
+            <span className="steps">
+              {Array.from({ length: 7 }, (_, i) => (
+                <i key={i} className={i === 6 ? 'hot' : i >= 4 ? 'on' : ''} style={{ ['--k' as string]: i }} />
               ))}
             </span>
             {right && <span className="dv-line r" />}
@@ -61,7 +54,7 @@ export default function Divider({
           <>
             {left && <span className="dv-line l" />}
             <span className="trail">
-              {Array.from({ length: 11 }, (_, k) => (
+              {Array.from({ length: 7 }, (_, k) => (
                 <i key={k} style={{ ['--k' as string]: k }} />
               ))}
             </span>

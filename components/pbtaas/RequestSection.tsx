@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Plan } from '@/lib/pbtaas';
 import PbtForm from './PbtForm';
@@ -10,11 +11,12 @@ const STEPS = [
 ];
 
 /** Closing trial request: what happens next, beside the form. */
-export default function RequestSection({ product, plans, feedbackHref }: { product: string; plans: Plan[]; feedbackHref: string }) {
+export default function RequestSection({ product, plans, feedbackHref, logo }: { product: string; plans: Plan[]; feedbackHref: string; logo?: string }) {
   return (
     <section className="pbt-sec pbt-deep rq" id="start">
       <div className="wrap pbt-form-grid">
         <div>
+          {logo && <Image className="rq-mark" src={logo} alt="" width={60} height={60} />}
           <h2>Request your free trial</h2>
           <p className="pbt-lead">Leave your details and our team will set it up with you.</p>
           <ol className="rq-next" aria-label="What happens next">

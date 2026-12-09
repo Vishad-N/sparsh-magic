@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { pbtaasPillars } from '@/lib/pbtaas';
 
@@ -46,7 +47,10 @@ export default function PbtDashboard() {
     <figure className="pd" data-after={after} aria-label="Sample PBTaaS owner dashboard">
       <div className="pd-window">
         <aside className="pd-side">
-          <b>PBTaaS</b>
+          <b>
+            <Image src="/brand/pbtaas/pbtaas-mark-white.png" alt="" width={26} height={24} />
+            PBTaaS
+          </b>
           <ul>
             {pbtaasPillars.map((p) => (
               <li key={p.id}>

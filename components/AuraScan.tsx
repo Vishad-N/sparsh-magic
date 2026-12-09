@@ -33,7 +33,6 @@ export default function AuraScan() {
 
   const answered = (profile.industry ? 1 : 0) + (profile.teamSize ? 1 : 0) + Object.keys(answers).length;
   const progress = status === 'done' ? 1 : step === STEP_LABELS.length - 1 ? 1 : answered / TOTAL_INPUTS;
-  const filled = Math.round(progress * 49);
 
   const scores = useMemo(() => scorePillars(answers), [answers]);
   const health = systemHealth(scores);
@@ -104,11 +103,18 @@ export default function AuraScan() {
     <div className={`aura${status === 'done' ? ' ordered' : ''}`}>
       {/* ---------- progress matrix ---------- */}
       <div className="aura-prog" aria-label={`Scan progress ${Math.round(progress * 100)} percent`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-        <div className="ap-grid" aria-hidden="true">
-          {Array.from({ length: 49 }, (_, i) => (
-            <i key={i} className={i < filled ? (i === filled - 1 && status !== 'done' ? 'hot' : 'on') : ''} />
-          ))}
-        </div>
+        <svg className="ap-ring" viewBox="0 0 84 84" aria-hidden="true">
+          {Array.from({ length: 7 }, (_, i) => {
+            const part = Math.max(0, Math.min(1, progress * 7 - i));
+            const turn = `rotate(${((i * 360) / 7 - 90 + 2).toFixed(2)} 42 42)`;
+            return (
+              <g key={i} transform={turn}>
+                <circle className="trk" cx="42" cy="42" r="34" pathLength="100" strokeDasharray="12.4 87.6" />
+                <circle className={`fil${part > 0 && part < 1 && status !== 'done' ? ' hot' : ''}`} cx="42" cy="42" r="34" pathLength="100" strokeDasharray={`${(12.4 * part).toFixed(2)} 100`} />
+              </g>
+            );
+          })}
+        </svg>
         <div className="ap-meta">
           <span className="ap-pct">{Math.round(progress * 100)}%</span>
           <ol className="ap-steps">
@@ -143,7 +149,7 @@ export default function AuraScan() {
                 <b>Review</b>We study your answers against 342+ MSME patterns.
               </li>
               <li>
-                <b>Debrief call</b>A 30-minute call to walk through your 49-point map.
+                <b>Debrief call</b>A 30-minute call to walk through your pillar-by-pillar map.
               </li>
               <li>
                 <b>Your first fix</b>You leave with the one change to make this week.
@@ -154,7 +160,7 @@ export default function AuraScan() {
                 Message us on WhatsApp
               </Button>
               <Button href="/framework" variant="ghost">
-                Read about MAP49
+                Read about the system
               </Button>
             </div>
           </div>
@@ -235,14 +241,12 @@ export default function AuraScan() {
                   <small>/100</small>
                 </span>
                 <span className={`rep-band ${band.tone}`}>{band.label}</span>
-                <div className="rep-matrix" aria-label="Your level on each MAP49 pillar">
+                <div className="rep-matrix" aria-label="Your level on each pillar">
                   {scores.map((s) => (
                     <div key={s.key} className="rep-row">
                       <span className="rep-name">{s.name}</span>
                       <span className="rep-cells" aria-label={`${s.name}: level ${s.level} of 7, ${levels[s.level - 1].name}`}>
-                        {levels.map((_, c) => (
-                          <i key={c} className={c < s.level ? (c >= 5 ? 'hot' : 'on') : ''} />
-                        ))}
+                        <i className={s.level >= 6 ? 'hot' : ''} style={{ width: `${(s.level / 7) * 100}%` }} />
                       </span>
                       <span className="rep-lv">L{s.level}</span>
                     </div>
@@ -268,7 +272,7 @@ export default function AuraScan() {
                   <span />
                   <span />
                   <span />
-                  <em>Full 49-point report unlocks in your debrief</em>
+                  <em>Full pillar-by-pillar report unlocks in your debrief</em>
                 </div>
               </div>
             </div>

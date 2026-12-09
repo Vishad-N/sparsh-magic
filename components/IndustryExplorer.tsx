@@ -10,15 +10,13 @@ const rand = (i: number, seed: number) => {
   return x - Math.floor(x);
 };
 
+/** Seven level bars, one per pillar: a small reading of how far this sector climbs. */
 function Snippet({ seed }: { seed: number }) {
   return (
     <span className="mm" aria-hidden="true">
-      {Array.from({ length: 21 }, (_, i) => {
-        const col = i % 7;
-        const row = Math.floor(i / 7);
-        const h = 1 + Math.floor(rand(col, seed) * 3);
-        const on = 3 - row <= h;
-        return <i key={i} className={on ? (3 - row === h && col >= 4 ? 'on hot' : 'on') : ''} style={{ ['--k' as string]: i }} />;
+      {Array.from({ length: 7 }, (_, i) => {
+        const h = 1 + Math.floor(rand(i, seed) * 3);
+        return <i key={i} className={h === 3 && i >= 4 ? 'on hot' : 'on'} style={{ ['--k' as string]: i, ['--h' as string]: h / 3 }} />;
       })}
     </span>
   );

@@ -7,6 +7,7 @@ import Floors from '@/components/home/Floors';
 import HeroLines from '@/components/home/HeroLines';
 import HeroStage from '@/components/home/HeroStage';
 import Matrix from '@/components/home/Matrix';
+import ProfitWord from '@/components/home/ProfitWord';
 import { clients } from '@/lib/clients';
 import { caseStudies, founder, howSteps, stats, waLink } from '@/lib/data';
 import '@/styles/home.css';
@@ -33,7 +34,7 @@ const CALM = [
 
 const STEP_DATA = [
   { icon: 'chart' as const, fact: 'Shows where accountability leaks' },
-  { icon: 'people' as const, fact: '49 checkpoints, every role plotted' },
+  { icon: 'people' as const, fact: '7 pillars, every role plotted' },
   { icon: 'pulse' as const, fact: 'Owners, scorecards and rhythms go live' },
   { icon: 'clock' as const, fact: 'You review one page' },
 ];
@@ -55,14 +56,16 @@ export default function Home() {
         <HeroLines />
         <div className="hm-wrap hm-hero-grid">
           <div>
-            <h1>Stop chasing your team. Start measuring profit.</h1>
-            <p className="hm-sub">MAP49 gives every result one owner, one number, one rhythm.</p>
+            <h1>
+              Stop chasing your team. Start measuring <ProfitWord />
+            </h1>
+            <p className="hm-sub">The Sparsh Magic System gives every result one owner, one number, one rhythm.</p>
             <div className="hm-actions">
               <Button href="/aura" variant="lime">
                 {CTA}
               </Button>
               <a className="hm-link" href="#matrix">
-                Explore the matrix
+                Explore the pillars
               </a>
             </div>
             <div className="hm-trust">
@@ -127,11 +130,11 @@ export default function Home() {
               <b>4+ hrs</b>
             </p>
             <p>
-              <span>With MAP49</span>
+              <span>With the system</span>
               <i className="good" style={{ ['--v' as string]: 0 }} />
               <b>One page</b>
             </p>
-            <small>With MAP49 you review one page; time returned depends on implementation</small>
+            <small>With the system you review one page; time returned depends on implementation</small>
           </div>
         </div>
       </section>
@@ -139,8 +142,8 @@ export default function Home() {
       {/* framework */}
       <section className="hm-sec" id="matrix" aria-labelledby="matrix-h">
         <div className="hm-wrap">
-          <h2 id="matrix-h">7 pillars, 7 levels, 49 checkpoints</h2>
-          <p className="hm-lead">Pick any square to see what it asks of your team</p>
+          <h2 id="matrix-h">7 pillars, 7 levels, one climb</h2>
+          <p className="hm-lead">Pick a pillar, then a level, to see what it asks of your team</p>
           <Matrix />
           <p className="hm-more">
             <Link className="hm-link" href="/framework">
@@ -304,7 +307,7 @@ export default function Home() {
             <Button href="/aura" variant="lime">
               {CTA}
             </Button>
-            <a className="hm-link" href={waLink('I would like to know more about MAP49')} target="_blank" rel="noopener noreferrer">
+            <a className="hm-link" href={waLink('I would like to know more about the Sparsh Magic System')} target="_blank" rel="noopener noreferrer">
               Or ask us on WhatsApp
             </a>
           </div>

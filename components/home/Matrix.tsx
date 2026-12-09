@@ -100,6 +100,7 @@ export default function Matrix() {
     setPlaying(true);
   };
 
+  /* left / right change the level, up / down change the pillar */
   const move = (e: KeyboardEvent<HTMLDivElement>) => {
     const step: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
     const d = step[e.key];
@@ -108,7 +109,7 @@ export default function Matrix() {
     const p = Math.max(0, Math.min(6, cell.p + d[0]));
     const l = Math.max(0, Math.min(6, cell.l + d[1]));
     pick(p, l);
-    e.currentTarget.querySelector<HTMLButtonElement>(`[data-c="${p}-${l}"]`)?.focus();
+    e.currentTarget.querySelector<HTMLButtonElement>(d[0] ? `[data-p="${p}"]` : `[data-l="${l}"]`)?.focus();
   };
 
   return (
@@ -128,50 +129,54 @@ export default function Matrix() {
           </button>
         </div>
 
-        {/* the staircase: each level is a step higher than the last */}
-        <div className="mx-row mx-stairs" aria-hidden="true">
-          <span>The climb</span>
-          {levels.map((l, li) => (
-            <i key={l.name} className={stage(li)} data-on={li <= cell.l} style={vars({ '--h': (li + 1) / 7 })} />
-          ))}
-        </div>
-
-        <div className="mx-grid" data-sample={sample} onKeyDown={move}>
-          {pillars.map((p, pi) => (
-            <div className="mx-row" key={p.key} data-on={cell.p === pi}>
-              <span>
+        <div onKeyDown={move}>
+          <div className="mx-pillars" role="group" aria-label="Pillars">
+            {pillars.map((p, pi) => (
+              <button
+                key={p.key}
+                type="button"
+                data-p={pi}
+                aria-pressed={cell.p === pi}
+                tabIndex={cell.p === pi ? 0 : -1}
+                onClick={() => pick(pi, cell.l)}
+              >
                 <Glyph d={PILLAR_ICON[p.key]} />
-                {p.name}
-              </span>
-              {levels.map((l, li) => {
-                const on = cell.p === pi && cell.l === li;
-                return (
-                  <button
-                    key={l.name}
-                    type="button"
-                    data-c={`${pi}-${li}`}
-                    className={stage(li)}
-                    data-trail={cell.p === pi && li < cell.l}
-                    data-here={sample && li <= SAMPLE[pi]}
-                    aria-pressed={on}
-                    tabIndex={on ? 0 : -1}
-                    aria-label={`${p.name}, level ${li + 1}: ${l.name}`}
-                    style={vars({ '--h': (li + 1) / 7, '--i': li })}
-                    onClick={() => pick(pi, li)}
-                    onPointerEnter={(e) => e.pointerType === 'mouse' && !playing && setCell({ p: pi, l: li })}
-                  >
-                    {on ? (
-                      <svg viewBox="-16 -18 32 36" aria-hidden="true">
-                        <Person />
-                      </svg>
-                    ) : (
-                      <b>{li + 1}</b>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+                <span>{p.name}</span>
+                {sample && <em className={stage(SAMPLE[pi])}>L{SAMPLE[pi] + 1}</em>}
+              </button>
+            ))}
+          </div>
+
+          {/* the climb: each level is a step higher than the last */}
+          <div className="mx-steps" data-sample={sample} role="group" aria-label={`${pillar.name}: the seven levels`}>
+            {levels.map((l, li) => {
+              const on = cell.l === li;
+              return (
+                <button
+                  key={l.name}
+                  type="button"
+                  data-l={li}
+                  className={stage(li)}
+                  data-trail={li < cell.l}
+                  data-here={sample && li <= SAMPLE[cell.p]}
+                  aria-pressed={on}
+                  tabIndex={on ? 0 : -1}
+                  aria-label={`${pillar.name}, level ${li + 1}: ${l.name}`}
+                  style={vars({ '--h': (li + 1) / 7, '--i': li })}
+                  onClick={() => pick(cell.p, li)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && !playing && setCell({ p: cell.p, l: li })}
+                >
+                  {on && (
+                    <svg viewBox="-16 -18 32 36" aria-hidden="true">
+                      <Person />
+                    </svg>
+                  )}
+                  <b>{li + 1}</b>
+                  <small>{l.name}</small>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

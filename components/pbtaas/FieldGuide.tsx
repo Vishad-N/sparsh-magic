@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import FieldIcon from './field-icons';
@@ -78,7 +79,9 @@ export default function FieldGuide({ industry, role }: { industry: Field[]; role
             ))}
           </ul>
           <Flow count={field.problems.length} />
-          <span className="fg-hub">PBTaaS</span>
+          <span className="fg-hub">
+            <Image src="/brand/pbtaas/pbtaas-mark-white.png" alt="PBTaaS" width={56} height={51} />
+          </span>
           <Flow count={field.uses.length} out />
           <ul className="fg-right">
             {field.uses.map((u, i) => (

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/Button';
 
@@ -135,6 +136,10 @@ export default function PbtHero({ lines }: { lines: { name: string; href: string
       </ul>
 
       <div className="wrap pb-hero-in">
+        <span className="pb-mark">
+          <Image src="/brand/pbtaas/pbtaas-tile.png" alt="" width={88} height={88} priority />
+          <b>PBTaaS</b>
+        </span>
         <h1>PBTaaS: your business, minus the bottleneck</h1>
         <p className="pbt-sub">Hand decisions to your team and still see the whole business.</p>
         <div className="btn-row">

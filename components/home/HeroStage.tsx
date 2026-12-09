@@ -12,11 +12,11 @@ const NOTES = [
 ];
 
 const RINGS = [0, 1, 2, 3, 4, 5, 6];
-/* how far each ring sits out of line before MAP49 */
+/* how far each ring sits out of line before the Sparsh Magic System */
 const DRIFT = [23, -31, 12, 41, -17, -44, 29];
 
 /**
- * The hero's right side in depth layers: 49 checkpoint dots, the tilting
+ * The hero's right side in depth layers: seven pillar rings, the tilting
  * control panel, and work notes in front. All follow the mouse by depth.
  */
 export default function HeroStage() {
@@ -66,10 +66,7 @@ export default function HeroStage() {
           return (
             <g key={ring} style={{ '--drift': `${DRIFT[ring]}deg`, '--i': ring } as CSSProperties}>
               <circle className="path" r={r} />
-              {RINGS.map((spoke) => {
-                const a = (spoke / 7) * Math.PI * 2 - Math.PI / 2;
-                return <circle className="dot" key={spoke} cx={(Math.cos(a) * r).toFixed(2)} cy={(Math.sin(a) * r).toFixed(2)} r={5} />;
-              })}
+              <circle className="dot" cx="0" cy={-r} r="7" />
             </g>
           );
         })}

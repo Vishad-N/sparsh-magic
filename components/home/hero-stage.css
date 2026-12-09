@@ -1,4 +1,4 @@
-/* Hallmark · custom (by request: layered parallax) · genre modern-minimal · signature: 49 scattered dots lining up when MAP49 is on */
+/* Hallmark · custom (by request: layered parallax) · genre modern-minimal · signature: seven pillar dots lining up when the system is on */
 @import '../../styles/home-tokens.css';
 
 .hs{--ease:cubic-bezier(.25,1,.5,1);position:relative;min-width:0;perspective:1200px}
@@ -10,7 +10,7 @@
 .hs-orbit .path{fill:none;stroke:var(--hm-line)}
 .hs-orbit .dot{fill:var(--hm-amber);opacity:.55;transition:fill .8s ease,opacity .8s ease}
 .hs:has(.cp[data-mode="chaos"]) .hs-orbit g{transform:rotate(var(--drift))}
-.hs:has(.cp[data-mode="map49"]) .hs-orbit .dot{fill:var(--hm-green);opacity:.75}
+.hs:has(.cp[data-mode="system"]) .hs-orbit .dot{fill:var(--hm-green);opacity:.75}
 
 /* middle layer: the panel leans toward the mouse */
 .hs-tilt{position:relative;z-index:1;transform:translate3d(calc(var(--px) * 8px),calc(var(--py) * 8px),0) rotateY(calc(var(--px) * 5deg)) rotateX(calc(var(--py) * -4deg))}
@@ -29,7 +29,7 @@
 .hs-notes .before{color:var(--hm-red-ink)}
 .hs-notes .after{color:var(--hm-green-ink)}
 .js .hs:has(.cp[data-mode="chaos"]) .after{opacity:0;transform:translateY(8px)}
-.js .hs:has(.cp[data-mode="map49"]) .before{opacity:0;transform:translateY(-8px)}
+.js .hs:has(.cp[data-mode="system"]) .before{opacity:0;transform:translateY(-8px)}
 html:not(.js) .hs-notes .after{display:none}
 @keyframes hs-float{50%{transform:translateY(-8px)}}
 

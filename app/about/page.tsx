@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Button from '@/components/Button';
 import Divider from '@/components/Divider';
 import { CtaBand, FounderStats, JsonLd, PageHero, Portrait, SectionHead } from '@/components/Blocks';
-import { founder, map49, site, specialties } from '@/lib/data';
+import { founder, system, site, specialties } from '@/lib/data';
 import Backdrop from '@/components/Backdrop';
 import { bd } from '@/lib/backdrops';
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
             </p>
             <p className="rv" style={{ ['--rd' as string]: '.06s' }}>
               When roles are vague, ownership is shared and nothing is measured, even good people wait to be told. Change the system and the same people
-              start owning results. That is what {map49.name} is built to do.
+              start owning results. That is what {system.name} is built to do.
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
 
       <section className="sec-tight">
         <div className="wrap">
-          <SectionHead eyebrow="What we do" title="Seven specialties, one system." lead="Each specialty is a building block inside MAP49. Together they make accountability measurable." />
+          <SectionHead eyebrow="What we do" title="Seven specialties, one system." lead="Each specialty is a building block inside the Sparsh Magic System. Together they make accountability measurable." />
           <ul className="spec rv">
             {specialties.map((s, i) => (
               <li key={s}>

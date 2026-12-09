@@ -1,0 +1,21 @@
+/* The hero's "profit" word: grows into "profitable" and back. Transform, opacity and stroke only. */
+.pw{--ease:cubic-bezier(.25,1,.5,1)}
+.pw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pw-vis{position:relative;display:inline-block;white-space:nowrap}
+.pw-end{position:relative;display:inline-block}
+.pw-dot{display:inline-block;transition:transform .9s var(--ease)}
+.pw[data-on="true"] .pw-dot{transform:translateX(var(--tw,0px))}
+
+.pw-tail{position:absolute;left:0;top:0;display:inline-block;color:var(--hm-green)}
+.pw-tail span{display:inline-block;opacity:0;transform:translateY(.28em);filter:blur(6px);transition:opacity .5s ease,transform .7s var(--ease),filter .5s ease;transition-delay:0ms}
+.pw[data-on="true"] .pw-tail span{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i) * 90ms + 120ms)}
+
+.pw-line{position:absolute;left:0;top:calc(100% - .08em);overflow:visible;pointer-events:none}
+.pw-rise{fill:none;stroke-width:4;stroke-linecap:round;transition:stroke-dasharray 1s var(--ease)}
+.pw-head{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .4s ease}
+.pw[data-on="true"] .pw-head{opacity:1;transition-delay:.85s}
+.pw-spark{filter:drop-shadow(0 0 6px var(--hm-glow))}
+
+@media (prefers-reduced-motion:reduce){
+  .pw *{transition:none!important}
+}

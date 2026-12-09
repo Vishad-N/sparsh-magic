@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import './control-panel.css';
 
-type Mode = 'chaos' | 'map49';
+type Mode = 'chaos' | 'system';
 
 /* an example team, shown to explain the product. Not a client record. */
 const STATES = {
   chaos: { followUps: 37, score: 60, done: 71, trend: [44, 52, 39, 50, 41, 49, 40, 46] },
-  map49: { followUps: 3, score: 92, done: 96, trend: [42, 50, 55, 66, 70, 81, 88, 96] },
+  system: { followUps: 3, score: 92, done: 96, trend: [42, 50, 55, 66, 70, 81, 88, 96] },
 };
 
 const MICRO = [
@@ -59,7 +59,7 @@ function Gauge({ label, value }: { label: string; value: number }) {
 
 const line = (trend: number[]) => 'M' + trend.map((v, i) => `${i * 40},${64 - v * 0.62}`).join(' L');
 
-/** Hero product view: the same team before and after MAP49. */
+/** Hero product view: the same team before and after the Sparsh Magic System. */
 export default function ControlPanel() {
   const [mode, setMode] = useState<Mode>('chaos');
   const touched = useRef(false);
@@ -68,7 +68,7 @@ export default function ControlPanel() {
 
   /* show the change once, then leave the control to the visitor */
   useEffect(() => {
-    const t = setTimeout(() => !touched.current && setMode('map49'), 2400);
+    const t = setTimeout(() => !touched.current && setMode('system'), 2400);
     return () => clearTimeout(t);
   }, []);
 
@@ -80,13 +80,13 @@ export default function ControlPanel() {
   return (
     <figure className="cp" data-mode={mode}>
       <div className="cp-bar">
-        <b>MAP49 control panel</b>
+        <b>control panel</b>
         <div className="cp-switch" role="group" aria-label="Compare">
           <button type="button" aria-pressed={mode === 'chaos'} onClick={() => pick('chaos')}>
             Chaos
           </button>
-          <button type="button" aria-pressed={mode === 'map49'} onClick={() => pick('map49')}>
-            With MAP49
+          <button type="button" aria-pressed={mode === 'system'} onClick={() => pick('system')}>
+            With the system
           </button>
         </div>
       </div>
@@ -115,7 +115,7 @@ export default function ControlPanel() {
           <div key={m.label}>
             <dt>{m.label}</dt>
             <dd>
-              <span className="off" aria-hidden={mode === 'map49'}>
+              <span className="off" aria-hidden={mode === 'system'}>
                 Not tracked
               </span>
               <span className="on" aria-hidden={mode === 'chaos'}>

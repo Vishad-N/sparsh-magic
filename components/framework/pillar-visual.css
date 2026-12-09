@@ -1,0 +1,117 @@
+/* Pillar scenes: one calm panel per card. Colours come from the site tokens; motion is transform, opacity and stroke-dashoffset only. */
+.pv{display:block;width:100%;height:auto;max-height:190px;margin-top:18px;border-radius:14px;background:radial-gradient(70% 90% at 15% 0%,var(--teal-soft),transparent 70%),linear-gradient(160deg,rgba(25,93,158,.07),rgba(46,148,160,.04));box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.pv *{transform-box:fill-box}
+.js .deep-card:not(.in) .pv *{animation-play-state:paused}
+
+.pv-card{fill:var(--paper);stroke:rgba(7,23,34,.12);stroke-width:1}
+.pv-fill-deep{fill:var(--teal-deep)}
+.pv-fill-ink{fill:var(--ink)}
+.pv-fill-faint{fill:rgba(7,23,34,.14)}
+.pv-fill-teal{fill:var(--teal)}
+.pv-fill-blue{fill:var(--blue)}
+.pv-fill-mint{fill:var(--mint)}
+.pv-fill-magenta{fill:var(--magenta)}
+.pv-stroke-teal{fill:none;stroke:var(--teal);stroke-width:1.5;opacity:.5}
+.pv-ring-teal{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+
+/* shared draws */
+.pv-check{fill:none;stroke:var(--teal-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pv-draw 6s ease-in-out var(--d,0s) infinite}
+.pv-check.white{stroke:var(--paper);stroke-width:3}
+.pv-line-grow,.pv-num{transform-origin:left center;animation:pv-grow 6s ease-in-out var(--d,0s) infinite}
+@keyframes pv-draw{0%,6%{stroke-dashoffset:100;opacity:1}22%,86%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pv-grow{0%,4%{transform:scaleX(0);opacity:1}24%,86%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+@keyframes pv-halo{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+@keyframes pv-ripple{0%{transform:scale(.4);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@keyframes pv-rot{to{transform:rotate(360deg)}}
+
+/* clarity */
+.pv-ripple,.pv-burst{fill:none;stroke:var(--magenta);stroke-width:1.5;transform-origin:center;animation:pv-ripple 3s ease-out infinite}
+.pv-ripple.r2{animation-delay:1.5s}
+.pv-pop{transform-origin:center;animation:pv-pulse 3s ease-in-out infinite}
+@keyframes pv-pulse{50%{transform:scale(1.28)}}
+.pv-dart{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pv-draw 6s ease-in-out infinite}
+
+/* ownership */
+.pv-link{fill:none;stroke:rgba(46,148,160,.38);stroke-width:1.5;stroke-dasharray:3 5}
+.pv-run{fill:var(--teal);opacity:0;animation:pv-run 3.2s cubic-bezier(.45,0,.2,1) var(--d,0s) infinite}
+@keyframes pv-run{0%{transform:translateX(0);opacity:0}10%{opacity:1}68%{transform:translateX(158px);opacity:1}76%,100%{transform:translateX(158px);opacity:0}}
+.pv-owner-ring{fill:none;stroke:var(--teal);stroke-width:2;transform-origin:center;opacity:0;animation:pv-arrive 3.2s ease-out var(--d,0s) infinite}
+@keyframes pv-arrive{0%,66%{transform:scale(1);opacity:0}72%{opacity:.9}100%{transform:scale(1.55);opacity:0}}
+
+/* rhythm */
+.pv-orbit{fill:none;stroke:rgba(46,148,160,.32);stroke-width:1;stroke-dasharray:2 4}
+.pv-spin{transform-box:view-box;transform-origin:180px 80px;animation:pv-rot 4s linear infinite}
+.pv-spin.s2{animation-duration:11s}
+.pv-spin.s3{animation-duration:26s}
+.pv-hand{transform-box:view-box;transform-origin:180px 80px;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;animation:pv-rot 6s linear infinite}
+.pv-hand.h2{animation-duration:72s}
+.pv-blink{fill:var(--teal);transform-origin:center;animation:pv-blink 4s ease-in-out infinite}
+.pv-blink.b{animation-duration:11s;fill:var(--blue)}
+.pv-blink.c{animation-duration:26s;fill:var(--magenta)}
+@keyframes pv-blink{0%,80%{opacity:.3;transform:scale(1)}90%{opacity:1;transform:scale(1.6)}100%{opacity:.3;transform:scale(1)}}
+.pv-check.blinkc.c1{animation-delay:1s}
+.pv-check.blinkc.c2{animation-delay:2s}
+
+/* metrics */
+.pv-tile{fill:rgba(46,148,160,.09)}
+.pv-bar{fill:var(--teal);transform-origin:bottom center;animation:pv-rise 5s cubic-bezier(.2,.8,.2,1) var(--d,0s) infinite}
+@keyframes pv-rise{0%{transform:scaleY(.05);opacity:1}18%,86%{transform:scaleY(1);opacity:1}96%,100%{transform:scaleY(1);opacity:0}}
+.pv-spark{fill:none;stroke:var(--magenta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:pv-spark 5s ease-in-out infinite}
+@keyframes pv-spark{0%,16%{stroke-dashoffset:100;opacity:1}46%,86%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+.pv-spark-dot{fill:var(--magenta)}
+.pv-spark-halo{fill:var(--magenta);opacity:.4;transform-origin:center;animation:pv-halo 2s ease-out infinite}
+
+/* problem-solving */
+.pv-link-a{stroke:var(--teal);stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:100;animation:pv-draw 6s ease-in-out infinite}
+.pv-halo{fill:var(--magenta);opacity:.25;transform-origin:center;animation:pv-halo 2.4s ease-out infinite}
+.pv-bang{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round}
+.pv-opt.a .pv-card{animation:pv-rec 6s ease-in-out infinite}
+@keyframes pv-rec{0%,24%{stroke:rgba(7,23,34,.12);stroke-width:1}40%,90%{stroke:var(--teal);stroke-width:2.2}100%{stroke:rgba(7,23,34,.12);stroke-width:1}}
+.pv-opt.b{animation:pv-dim 6s ease-in-out infinite}
+@keyframes pv-dim{0%,24%{opacity:1}40%,90%{opacity:.4}100%{opacity:1}}
+.pv-decide{transform-origin:center;animation:pv-decide 6s ease-in-out infinite}
+@keyframes pv-decide{0%,52%{transform:scale(.6);opacity:0}62%{transform:scale(1.12);opacity:1}68%,90%{transform:scale(1);opacity:1}98%,100%{transform:scale(1);opacity:0}}
+.pv-decide .pv-check{animation:pv-draw2 6s ease-in-out infinite}
+@keyframes pv-draw2{0%,58%{stroke-dashoffset:100}68%,100%{stroke-dashoffset:0}}
+.pv-trav{fill:var(--magenta);offset-path:path("M64 80C120 80 130 40 196 40L304 40");offset-rotate:0deg;offset-distance:0%;opacity:0;animation:pv-trav 6s ease-in-out infinite}
+@keyframes pv-trav{0%,14%{offset-distance:0%;opacity:0}18%{opacity:1}54%{offset-distance:100%;opacity:1}58%,100%{offset-distance:100%;opacity:0}}
+
+/* growth */
+.pv-step{fill:var(--teal);opacity:.22;transform-origin:bottom center;animation:pv-stepon 8s ease-in-out calc(var(--i) * 1.3s) infinite}
+@keyframes pv-stepon{0%{opacity:.22}12%,84%{opacity:.85}96%,100%{opacity:.22}}
+.pv-climber{animation:pv-climb 8s cubic-bezier(.3,1.35,.5,1) infinite}
+@keyframes pv-climb{
+  0%,8%{transform:translate(0,0);opacity:1}
+  18%,26%{transform:translate(56px,-18px)}
+  36%,44%{transform:translate(112px,-36px)}
+  54%,62%{transform:translate(168px,-54px)}
+  72%,90%{transform:translate(224px,-72px);opacity:1}
+  95%{transform:translate(224px,-72px);opacity:0}
+  99%{transform:translate(0,0);opacity:0}
+  100%{transform:translate(0,0);opacity:1}
+}
+.pv-pole{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.pv-flag{transform-origin:bottom center;animation:pv-flag 8s ease-in-out infinite}
+@keyframes pv-flag{0%,66%{transform:scale(.2);opacity:0}76%,92%{transform:scale(1);opacity:1}99%,100%{transform:scale(1);opacity:0}}
+.pv-spk{fill:var(--mint);transform-origin:center;animation:pv-twinkle 2.4s ease-in-out var(--d,0s) infinite}
+@keyframes pv-twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1.5);opacity:1}}
+
+/* rewards */
+.pv-base{stroke:rgba(7,23,34,.15);stroke-width:1.5}
+.pv-bar.dim{fill:rgba(46,148,160,.34)}
+.pv-bar.top{fill:var(--teal-deep)}
+.pv-star{transform-origin:center;animation:pv-star 3s ease-in-out infinite}
+@keyframes pv-star{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(14deg)}}
+.pv-coin{fill:var(--teal);stroke:var(--paper);stroke-width:1.5;transform-origin:center;opacity:0;animation:pv-coin 3s ease-out infinite}
+.pv-coin.c2{animation-delay:.9s}
+.pv-coin.c3{animation-delay:1.8s}
+@keyframes pv-coin{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-26px) scale(1);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .pv *{animation:none!important}
+  .pv .pv-check,.pv .pv-spark,.pv .pv-link-a,.pv .pv-dart{stroke-dashoffset:0}
+  .pv .pv-step{opacity:.7}
+  .pv .pv-owner-ring,.pv .pv-run,.pv .pv-trav,.pv .pv-coin,.pv .pv-ripple,.pv .pv-burst{opacity:0}
+  .pv .pv-flag{opacity:1}
+  .pv .pv-opt.b{opacity:.5}
+}

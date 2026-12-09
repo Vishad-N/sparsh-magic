@@ -110,11 +110,18 @@ export function PageHero({
 
 /* ---------- CTA band ---------- */
 
+/** Seven pillar lines climbing left to right, the top two (levels 6–7) lit. */
+const RISING = Array.from({ length: 7 }, (_, p) => {
+  const pts = Array.from({ length: 7 }, (_, k) => [k * 200, 300 - p * 12 - k * (14 + p * 6) + Math.sin(k * 1.3 + p) * 14]);
+  return pts.slice(1).reduce((d, [x, y], i) => `${d} C${pts[i][0] + 100} ${pts[i][1].toFixed(0)} ${x - 100} ${y.toFixed(0)} ${x} ${y.toFixed(0)}`, `M0 ${pts[0][1].toFixed(0)}`);
+});
+
+
 export function CtaBand({
   eyebrow = 'The AURA Form',
   title = (
     <>
-      Find your 49 leaks in <em>5 minutes.</em>
+      Find your two biggest leaks in <em>5 minutes.</em>
     </>
   ),
   lead = 'Take the AURA Scan, a short founder diagnostic. See where accountability breaks in your business and what to fix first.',
@@ -134,9 +141,11 @@ export function CtaBand({
       <div className="wrap">
         <div className="cta-box dark rv">
           <div className="bgm" aria-hidden="true">
-            {Array.from({ length: 288 }, (_, i) => (
-              <i key={i} style={{ ['--d' as string]: `${(rand(i, 7) * 6).toFixed(2)}s` }} />
-            ))}
+            <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+              {RISING.map((d, i) => (
+                <path key={i} d={d} className={i >= 5 ? 'top' : ''} style={{ ['--d' as string]: `${(i * 0.7).toFixed(1)}s` }} />
+              ))}
+            </svg>
           </div>
           <span className="eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
@@ -164,20 +173,16 @@ export function CtaBand({
   );
 }
 
-/* ---------- Mini matrix snippet ---------- */
+/* ---------- Level bars snippet ---------- */
 
-/** A 7×3 matrix strip; `pattern` lists lit cells, the last one glows lime. */
+/** Seven level bars, one per pillar; the tallest on the right glow lime. */
 export function MiniMatrix({ seed = 1, rows = 3 }: { seed?: number; rows?: number }) {
-  const n = rows * 7;
   return (
     <span className="mm" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => {
-        const col = i % 7;
-        const row = Math.floor(i / 7);
-        const height = 1 + Math.floor(rand(col, seed) * rows);
-        const on = rows - row <= height;
-        const hot = on && rows - row === height && col >= 4;
-        return <i key={i} className={hot ? 'on hot' : on ? 'on' : ''} style={{ ['--k' as string]: i }} />;
+      {Array.from({ length: 7 }, (_, i) => {
+        const height = 1 + Math.floor(rand(i, seed) * rows);
+        const hot = height === rows && i >= 4;
+        return <i key={i} className={hot ? 'on hot' : 'on'} style={{ ['--k' as string]: i, ['--h' as string]: height / rows }} />;
       })}
     </span>
   );

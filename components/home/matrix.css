@@ -9,33 +9,30 @@
 .mx-bar span{white-space:nowrap}
 .mx-bar i{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:4px;background:var(--c)}
 
-.mx-row{display:grid;grid-template-columns:minmax(0,136px) repeat(7,minmax(0,1fr));gap:8px;align-items:center}
-.mx-row>span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);transition:color .2s ease}
-.mx-row>span svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mx-row[data-on="true"]>span{color:var(--ink);font-weight:600}
+.mx-pillars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.mx-pillars button{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;min-height:76px;padding:12px 4px 8px;border-radius:14px;border:1px solid var(--line);background:var(--solid);color:var(--muted);font:500 12px/1.2 var(--font);text-align:center;transition:transform .25s var(--ease),color .2s ease,border-color .2s ease}
+.mx-pillars button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mx-pillars button:hover{transform:translateY(-2px);color:var(--ink)}
+.mx-pillars button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:0 0 0 3px var(--solid),0 10px 20px -10px var(--ink)}
+.mx-pillars button:focus-visible,.mx-steps button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mx-pillars em{position:absolute;top:-8px;right:-4px;padding:2px 6px;border-radius:99px;background:var(--c);color:var(--solid);font:600 10px/1.2 var(--font);font-style:normal}
+.mx-pillars em.mid{color:var(--ink)}
 
-.mx-stairs{align-items:end;height:56px;margin:12px 0 8px}
-.mx-stairs>span{align-self:end}
-.mx-stairs i{height:calc(var(--h) * 100%);border-radius:6px 6px 2px 2px;background:var(--c);opacity:.2;transform-origin:bottom;transition:opacity .3s ease,transform .3s var(--ease)}
-.mx-stairs i[data-on="true"]{opacity:1}
-
-.mx-grid{display:grid;gap:8px}
-.mx-grid button{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s ease}
-/* the liquid: each level fills the tile a seventh higher */
-.mx-grid button::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) 32%,var(--solid));transform-origin:bottom;transform:scaleY(var(--h));transition:transform .4s var(--ease),background-color .3s ease}
-.mx-grid button b{font:600 13px var(--font)}
-.mx-grid button svg{width:30px;height:34px;fill:var(--solid);animation:mx-hop .5s var(--ease)}
+.mx-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:280px;margin-top:24px}
+.mx-steps button{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:end;gap:2px;height:calc(22% + var(--h) * 78%);padding:0 4px 10px;border-radius:14px 14px 4px 4px;border:1px solid var(--line);background:var(--solid);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s ease}
+/* the liquid: each step fills when the climb has reached it */
+.mx-steps button::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) 22%,var(--solid));transform-origin:bottom;transform:scaleY(.18);transition:transform .4s var(--ease),background-color .3s ease}
+.mx-steps button b{font:600 15px var(--font)}
+.mx-steps button small{font:500 11px/1.2 var(--font);color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.mx-steps button svg{position:absolute;top:10px;width:30px;height:34px;fill:var(--solid);animation:mx-hop .5s var(--ease)}
 @keyframes mx-hop{from{transform:translate(-12px,6px);opacity:0}}
-.mx-grid button:hover{transform:translateY(-3px)}
-.mx-grid button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-/* the path already climbed on the chosen pillar */
-.mx-grid button[data-trail="true"]{color:var(--solid)}
-.mx-grid button[data-trail="true"]::before,.mx-grid button[aria-pressed="true"]::before{transform:none;background:var(--c);transition-delay:calc(var(--i) * 45ms)}
-.mx-grid button[data-trail="true"].low,.mx-grid button[data-trail="true"].high{color:var(--solid)}
-.mx-grid button[data-trail="true"].mid{color:var(--ink)}
-.mx-grid button[aria-pressed="true"]{transform:scale(1.12);z-index:1;box-shadow:0 0 0 3px var(--solid),0 12px 24px -8px var(--ink)}
-.mx-grid[data-sample="true"] button[data-here="false"]:not([aria-pressed="true"],[data-trail="true"])::before{transform:scaleY(0)}
-.mx-grid[data-sample="true"] button[data-here="true"]::before{transform:none}
+.mx-steps button:hover{transform:translateY(-3px)}
+.mx-steps button[data-trail="true"]::before,.mx-steps button[aria-pressed="true"]::before{transform:none;background:var(--c);transition-delay:calc(var(--i) * 45ms)}
+.mx-steps button[data-trail="true"],.mx-steps button[aria-pressed="true"],.mx-steps button[data-trail="true"] small,.mx-steps button[aria-pressed="true"] small{color:var(--solid)}
+.mx-steps button.mid[data-trail="true"],.mx-steps button.mid[aria-pressed="true"],.mx-steps button.mid[data-trail="true"] small,.mx-steps button.mid[aria-pressed="true"] small{color:var(--ink)}
+.mx-steps button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--solid),0 12px 24px -8px var(--ink);z-index:1}
+.mx-steps[data-sample="true"] button[data-here="false"]:not([aria-pressed="true"],[data-trail="true"])::before{transform:scaleY(0)}
+.mx-steps[data-sample="true"] button[data-here="true"]::before{transform:none}
 
 .mx-detail{padding:24px}
 .mx-head{display:flex;align-items:center;gap:12px}
@@ -71,12 +68,10 @@
 
 @media (max-width:639px){
   .mx-board{padding:12px}
-  .mx-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-  .mx-row>span{grid-column:1/-1;margin-top:8px}
-  .mx-stairs>span{display:none}
-  .mx-grid{gap:4px}
-  .mx-grid button{height:44px;border-radius:8px}
-  .mx-grid button svg{width:24px;height:28px}
+  .mx-pillars{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .mx-steps{gap:4px;height:220px}
+  .mx-steps button small{display:none}
+  .mx-steps button svg{width:24px;height:28px}
 }
 @media (min-width:980px){.mx{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
 @media (prefers-reduced-motion:reduce){.mx *,.mx *::before{transition:none!important;animation:none!important}}

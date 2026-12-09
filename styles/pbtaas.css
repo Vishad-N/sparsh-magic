@@ -35,6 +35,15 @@
   --p-sun:#FFD166;--p-coral:#FF8A70;--p-mint:#6FD6C0;--p-sky:#85BFF2;--p-grape:#B7A5F5;
 }
 
+/* mark: navy, green and gold from the PBTaaS logo (default) */
+.pbt[data-theme="mark"]{
+  --p-bg:#F5F6FA;--p-ink:#121C3A;--p-muted:#4A5575;--p-line:#DCE0EA;
+  --p-deep:#142041;--p-on-deep:#FFFFFF;--p-on-deep-muted:#C7CFE6;
+  --p-brand:#048742;--p-action:#F7BA31;--p-on-action:#142041;
+  --p-hero-a:#0E1630;--p-hero-b:#1B2B5A;--p-glow-1:#048742;--p-glow-2:#2A3F86;--p-glow-3:#B98617;
+  --p-sun:#F7BA31;--p-coral:#EE6F5E;--p-mint:#2FB571;--p-sky:#5C8DEB;--p-grape:#8C95CC;
+}
+
 /* berry: wine, rose and ember with lime (Virtual CHRO) */
 .pbt[data-theme="berry"]{
   --p-bg:#FFF7F6;--p-ink:#2E0C18;--p-muted:#6E4650;--p-line:#EEDCDD;

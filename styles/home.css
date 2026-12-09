@@ -1,4 +1,4 @@
-/* Hallmark · custom (by request: glassmorphism) · genre modern-minimal · signature: the control panel switching chaos to MAP49 */
+/* Hallmark · custom (by request: glassmorphism) · genre modern-minimal · signature: the control panel switching chaos to the Sparsh Magic System */
 /* waive: soft colour pools behind the page, because glass needs something to refract (by request) */
 /* waive: 26b disabled, no control on this page can be disabled */
 
@@ -37,7 +37,7 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hm-glass{background:var(--solid)}}
 
 /* hero */
-/* behind the hero: seven pillar lines that untangle when MAP49 is on */
+/* behind the hero: seven pillar lines that untangle when The Sparsh Magic System is on */
 .hm-hero{--px:0;--py:0;position:relative;padding:56px 0 64px}
 .hm-hero>.hm-wrap{position:relative}
 .hm-lines{position:absolute;left:-2%;bottom:0;width:104%;height:56%;overflow:visible;pointer-events:none;fill:none;stroke-width:1.5;stroke-linecap:round;
@@ -49,8 +49,8 @@
 .hm-lines .aligned{stroke:var(--green)}
 .hm-hero:has(.cp[data-mode="chaos"]) .tangled{opacity:.4}
 .js .hm-hero:has(.cp[data-mode="chaos"]) .aligned{opacity:0}
-.hm-hero:has(.cp[data-mode="map49"]) .tangled{opacity:0}
-.hm-hero:has(.cp[data-mode="map49"]) .aligned{opacity:.45}
+.hm-hero:has(.cp[data-mode="system"]) .tangled{opacity:0}
+.hm-hero:has(.cp[data-mode="system"]) .aligned{opacity:.45}
 .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
 .hm h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.035em;line-height:1.05}
 .hm-sub{margin-top:20px!important;font-size:18px;color:var(--muted);max-width:40ch}

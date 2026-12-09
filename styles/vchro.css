@@ -1,22 +1,24 @@
 /* Virtual CHRO: product-UI look on top of the shared product-page styles. */
-.pbt.vc[data-theme="berry"]{
-  --p-bg:#FAF7F8;--p-surface:#FFFFFF;--p-ink:#220A13;--p-muted:#665058;--p-line:#E9DFE2;
-  --p-deep:#16070E;--p-on-deep:#FBF4F6;--p-on-deep-muted:#C9B3BB;
-  --p-brand:#9C1F48;--p-action:#C9F25A;--p-on-action:#1C2603;--p-wait:#FFE1A6;
-  --p-shadow:rgb(20 4 12 / .18);
+.pbt.vc[data-theme="mark"]{
+  /* from the Virtual CHRO mark: navy (deep, ink), coral (action) and teal (accent) */
+  --p-bg:#F6F7FA;--p-surface:#FFFFFF;--p-ink:#0B2545;--p-muted:#4D5B78;--p-line:#DEE2EC;
+  --p-deep:#0B2545;--p-on-deep:#F4F7FC;--p-on-deep-muted:#B7C3DB;
+  --p-brand:#1C7C74;--p-action:#FF6B5B;--p-on-action:#0B2545;--p-wait:#FFD9D3;
+  --p-sun:#FFB4A9;--p-coral:#FF6B5B;--p-mint:#2BB5A8;--p-sky:#2BB5A8;--p-grape:#5B6B96;
+  --p-shadow:rgb(11 37 69 / .2);
   --vc-ease:cubic-bezier(.23,1,.32,1);
 }
 .pbt.vc h1,.pbt.vc h2,.pbt.vc h3{letter-spacing:-.025em;font-weight:600}
 
 /* hero */
 .vc-hero{position:relative;overflow:clip;padding:36px 0 80px;text-align:center}
-.vc-hero-in{position:relative}
+.vc-hero-in{position:relative;z-index:2}
 .pbt.vc .vc-hero h1{max-width:22ch;margin:0 auto;font-size:clamp(36px,4.4vw,60px);line-height:1.06}
 .vc-hero .pbt-sub{margin:16px auto 0;color:var(--p-on-deep-muted)}
 .vc-hero .btn-row{justify-content:center;margin-top:20px}
 .vc-hero .btn-ghost{background:var(--p-deep)}
-.vc-planet{position:absolute;left:0;right:0;top:-210px;height:920px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-@media (max-width:759px){.vc-planet{left:-70%;right:-70%;top:-92px;height:760px}}
+.vc-planet{z-index:1;position:absolute;left:0;right:0;top:-70px;height:920px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+@media (max-width:759px){.vc-planet{left:-70%;right:-70%;top:-12px;height:760px}}
 
 /* windows */
 .vc-window{margin:0;overflow:hidden;text-align:left;background:var(--p-surface);color:var(--p-ink);border:1px solid var(--p-line);border-radius:16px;box-shadow:0 24px 60px var(--p-shadow)}
@@ -75,3 +77,36 @@
   .vc *,.vc *::before{animation:none!important;transition:none!important}
   .js .vc .vc-app,.js .vc-app{transform:none}
 }
+
+/* logo badge, and the mark behind the trial plan */
+.vc-mark{display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;padding:6px 20px 6px 6px;border-radius:20px;color:var(--p-on-deep);background:color-mix(in srgb,var(--p-on-deep) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p-on-deep) 18%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vc-mark img{width:44px;height:44px;border-radius:14px}
+.vc-mark b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.pbt.vc .pbt-plan[data-plan="trial"]{position:relative;overflow:hidden}
+.pbt.vc .pbt-plan[data-plan="trial"]::after{content:"";position:absolute;right:-20px;bottom:-20px;width:140px;height:126px;background:url("/brand/vchro/vchro-mark-white.png") center/contain no-repeat;opacity:.1;pointer-events:none}
+.pbt.vc .pbt-plan[data-plan="trial"]>*{position:relative;z-index:1}
+
+/* headline: the logo stands in for the product name */
+.pbt.vc .vc-hero h1{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:22ch}
+.vc-logo{width:clamp(72px,7vw,104px);height:auto;border-radius:26%;box-shadow:0 24px 48px -16px rgb(0 0 0 / .6),0 0 0 1px rgb(255 255 255 / .1),0 0 60px -10px color-mix(in srgb,var(--p-mint) 55%,transparent)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* living depth: layered dark gradients drifting at different speeds, a perspective floor and a vignette */
+.vc-hero.pbt-deep{background:radial-gradient(120% 90% at 50% 0%,#12315C 0%,#0B2545 38%,#061528 72%,#040E1D 100%)}
+.vc-hero::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:
+  radial-gradient(38% 34% at 18% 28%,rgb(43 181 168 / .34),transparent 70%),
+  radial-gradient(34% 30% at 84% 22%,rgb(255 107 91 / .26),transparent 70%),
+  radial-gradient(44% 38% at 52% 92%,rgb(43 181 168 / .22),transparent 72%);
+  animation:vc-drift 22s ease-in-out infinite alternate;will-change:transform}
+.vc-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  linear-gradient(rgb(255 255 255 / .06) 1px,transparent 1px) 0 0/100% 56px,
+  linear-gradient(90deg,rgb(255 255 255 / .05) 1px,transparent 1px) 0 0/72px 100%,
+  radial-gradient(90% 70% at 50% 40%,transparent 40%,rgb(2 8 18 / .75) 100%);
+  -webkit-mask-image:linear-gradient(transparent 38%,#000 92%);mask-image:linear-gradient(transparent 38%,#000 92%);
+  transform:perspective(700px) rotateX(58deg) scale(1.9);transform-origin:50% 100%;opacity:.55}
+@keyframes vc-drift{
+  0%{transform:translate3d(-3%,-2%,0) scale(1)}
+  50%{transform:translate3d(3%,2%,0) scale(1.08)}
+  100%{transform:translate3d(-1%,4%,0) scale(1.03)}
+}
+@media (prefers-reduced-motion:reduce){.vc-hero::before{animation:none}}

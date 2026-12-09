@@ -1,0 +1,41 @@
+/* AHRMS: the nine measures as a bento board. Each gain has its own tint. */
+.ms{margin-top:40px}
+.ms-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ms-filter button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--p-line);border-radius:999px;background:var(--p-surface);color:var(--p-ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.ms-filter button:hover{border-color:var(--p-brand)}
+.ms-filter button:active{transform:scale(.97)}
+.ms-filter button:focus-visible{outline:2px solid var(--p-brand);outline-offset:3px}
+.ms-filter button[aria-pressed="true"]{background:var(--p-deep);border-color:var(--p-deep);color:var(--p-on-deep)}
+.ms-filter span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--p-brand);color:var(--p-surface);font-size:11px;font-weight:700}
+.ms-filter [data-g="1"] span{background:var(--p-glow-2)}
+.ms-filter [data-g="2"] span{background:var(--p-action);color:var(--p-on-action)}
+
+.ms-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.ms-grid li{--t:var(--p-brand);position:relative;display:grid;align-content:start;gap:6px;padding:22px;border:1px solid var(--p-line);border-radius:22px;background:var(--p-surface);overflow:hidden;transition:transform .3s var(--ease-out),opacity .3s ease,box-shadow .3s ease,border-color .3s ease}
+.ms-grid li[data-g="1"]{--t:var(--p-glow-2)}
+.ms-grid li[data-g="2"]{--t:#C98418}
+.ms-grid li::before{content:"";position:absolute;inset:auto -20% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--t) 12%,transparent);filter:blur(30px);transition:opacity .3s ease;opacity:.7}
+.ms-grid li:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--t) 45%,var(--p-line));box-shadow:0 24px 50px -28px color-mix(in srgb,var(--t) 70%,transparent)}
+.ms-grid li[data-on="false"]{opacity:.32;transform:scale(.985)}
+.ms-grid svg{width:100%;max-width:220px;height:auto;margin-bottom:10px;fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ms-grid svg .f{fill:color-mix(in srgb,var(--t) 16%,transparent)}
+.ms-grid svg .t{fill:none;stroke:color-mix(in srgb,var(--t) 16%,transparent);stroke-width:5}
+.ms-grid svg .f2{stroke-width:5}
+.ms-grid svg .a{stroke:var(--p-action);fill:color-mix(in srgb,var(--p-action) 30%,transparent)}
+.ms-grid svg .s{fill:color-mix(in srgb,var(--p-sun) 70%,transparent);stroke:color-mix(in srgb,var(--p-sun) 70%,var(--p-ink))}
+.ms-grid svg .w{stroke:var(--p-ink)}
+.ms-grid svg .w2{stroke:var(--p-ink)}
+.ms-grid svg .d{stroke:color-mix(in srgb,var(--t) 35%,transparent);stroke-width:5}
+.ms-grid svg .line{stroke-width:2.5}
+.ms-grid small{font-size:12px;font-weight:600;color:var(--t)}
+.ms-grid b{font-family:var(--p-font);font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.ms-grid p{margin:0;font-size:14px;line-height:1.55;color:var(--p-muted)}
+@media (min-width:640px){.ms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){
+  .ms-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ms-grid li{grid-column:span 2}
+  .ms-grid li[data-big="true"]{grid-column:span 3}
+  .ms-grid li[data-big="true"] b{font-size:clamp(20px,1.9vw,26px)}
+  .ms-grid li[data-big="true"] svg{max-width:260px}
+}
+@media (prefers-reduced-motion:reduce){.ms-grid li,.ms-filter button{transition:none}.ms-grid li:hover{transform:none}}
