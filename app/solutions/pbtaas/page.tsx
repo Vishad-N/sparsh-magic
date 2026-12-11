@@ -6,6 +6,8 @@ import ShiftCards from '@/components/pbtaas/ShiftCards';
 import RequestSection from '@/components/pbtaas/RequestSection';
 import ProblemSolver from '@/components/pbtaas/ProblemSolver';
 import FieldGuide from '@/components/pbtaas/FieldGuide';
+import Diagnostic from '@/components/pbtaas/Diagnostic';
+import { Doubts, ProfitCentre, ProfitShift } from '@/components/pbtaas/ProfitSections';
 import { industries } from '@/lib/data';
 import { pbtaasPath, pbtaasPillars, pbtaasPlans, pbtaasRoles, pbtaasShifts } from '@/lib/pbtaas';
 
@@ -32,6 +34,8 @@ export default function PbtaasPage() {
     <>
       <PbtHero lines={byIndustry.map((i) => ({ name: i.name, href: i.href }))} />
 
+      <ProfitCentre />
+
       <section className="pbt-sec pb-console">
         <div className="wrap">
           <h2>See your desk clear</h2>
@@ -47,6 +51,8 @@ export default function PbtaasPage() {
         </div>
       </section>
 
+      <ProfitShift />
+
       <section className="pbt-sec pbt-fieldsec">
         <div className="wrap">
           <h2>See it in your line of work</h2>
@@ -61,6 +67,10 @@ export default function PbtaasPage() {
           <ShiftCards shifts={pbtaasShifts} product="PBTaaS" />
         </div>
       </section>
+
+      <Diagnostic />
+
+      <Doubts />
 
       <Plans product="pbtaas" plans={pbtaasPlans} plain />
 

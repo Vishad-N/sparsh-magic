@@ -1,4 +1,4 @@
-// Creates the payment tables. Safe to run again.  npm run db:setup
+// Creates the payment and lead tables. Safe to run again.  npm run db:setup
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
 
@@ -17,4 +17,4 @@ const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 await client.query(readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
 await client.end();
-console.log('payment_orders is ready.');
+console.log('payment_orders and leads are ready.');

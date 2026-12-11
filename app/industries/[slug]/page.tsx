@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Button from '@/components/Button';
 import Divider from '@/components/Divider';
+import IndustryFigure from '@/components/IndustryFigure';
 import PillarExplorer from '@/components/PillarExplorer';
-import { CtaBand, IconTile, Num, PageHero, PainList, SectionHead } from '@/components/Blocks';
+import { CtaBand, Num, PageHero, SectionHead } from '@/components/Blocks';
 import { caseStudies, getIndustry, industries, stats } from '@/lib/data';
 import { industryItems } from '@/lib/explorer';
-import Backdrop from '@/components/Backdrop';
-import { bd } from '@/lib/backdrops';
+import '@/components/industry-page.css';
 
 export const dynamicParams = false;
 
@@ -33,51 +33,52 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
   const others = industries.filter((i) => i.slug !== ind.slug && i.primary).slice(0, 3);
 
   return (
-    <>
+    <div className="indp">
       <PageHero
         crumbs={[{ href: '/industries', label: 'Industries' }, { label: ind.title }]}
         eyebrow={`Sparsh Magic System for ${ind.title}`}
         title={ind.headline}
         lead={ind.intro}
-        aside={
-          <div className="ind-aside">
-            <IconTile name={ind.icon} />
-            <p>
-              <span className="muted">From</span> {ind.pain}
-            </p>
-            <p>
-              <span className="muted">To</span> <b>{ind.outcome}</b>
-            </p>
-            <ul className="chips light">
-              {ind.kpis.map((k) => (
-                <li key={k}>{k}</li>
-              ))}
-            </ul>
-          </div>
-        }
-      />
+        aside={<IndustryFigure key={ind.slug} pain={ind.pain} outcome={ind.outcome} kpis={ind.kpis} />}
+      >
+        <div className="ih-actions">
+          <Button href="/aura" variant="lime" arrow>
+            Start my AURA Scan
+          </Button>
+          <Button href="#problems" variant="ghost">
+            See the {ind.pains.length} problems
+          </Button>
+        </div>
+      </PageHero>
 
-      <Divider variant="cells" />
-
-      <section className="sec-tight">
-        <Backdrop items={bd.industry.pains} />
-        <div className="wrap ind-split">
-          <div>
-            <SectionHead
-              eyebrow="Where work leaks"
-              title={
-                <>
-                  The {ind.pains.length} biggest problems in <span className="purple">{ind.title.toLowerCase()}.</span>
-                </>
-              }
-            />
-          </div>
-          <PainList items={ind.pains} />
+      <section className="sec-tight ip" id="problems">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Where work leaks"
+            title={
+              <>
+                The {ind.pains.length} biggest problems in <span className="purple">{ind.title.toLowerCase()}.</span>
+              </>
+            }
+          />
+          <ul className="ip-grid">
+            {ind.pains.map((p, i) => (
+              <li key={p.title} className="rv" style={{ ['--rd' as string]: `${i * 0.06}s` }}>
+                <span className="ip-mark" aria-hidden="true">
+                  !
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+                <p className="ip-cost">
+                  What it costs you <b>{p.cost.replace(/^Costs:\s*/, '')}</b>
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="sec-tight paper">
-        <Backdrop items={bd.industry.mapping} />
         <Divider variant="grid" className="dv-top" />
         <div className="wrap">
           <SectionHead
@@ -134,17 +135,15 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
               Read the story
             </Button>
           </div>
-          <div className="more-ind">
-            <span className="muted">Other industries:</span>
+          <nav className="ip-others" aria-label="Other industries">
+            <span>Other industries</span>
             {others.map((o) => (
-              <Link key={o.slug} href={`/industries/${o.slug}`} className="text-link">
+              <Link key={o.slug} href={`/industries/${o.slug}`}>
                 {o.title}
               </Link>
             ))}
-            <Link href="/industries" className="text-link">
-              All →
-            </Link>
-          </div>
+            <Link href="/industries">All industries</Link>
+          </nav>
         </div>
       </section>
 
@@ -155,6 +154,6 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
           </>
         }
       />
-    </>
+    </div>
   );
 }

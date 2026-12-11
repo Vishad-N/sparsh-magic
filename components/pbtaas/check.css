@@ -1,0 +1,66 @@
+/* PBTaaS: org chart (money in or out per department) beside the five-question owner check. */
+:root{--oc-earn:#4FC389;--oc-spend:#FF8A7A;--oc-card:#164A3A;--oc-wire:#3C6B5C;--oc-soft:#B9D3C9;--oc-ease:cubic-bezier(.23,1,.32,1)}
+
+.oc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1080px;margin:48px auto 0;overflow:clip;border-radius:24px;background:var(--p-surface);text-align:left;box-shadow:0 0 0 1px var(--p-line),0 32px 64px -40px var(--pb-shadow)}
+
+/* left: the owner on top, every department hanging off one line */
+.oc-chart{display:flex;flex-direction:column;padding:32px;background:var(--p-deep);color:var(--p-surface)}
+.oc-owner{display:flex;align-items:center;gap:16px}
+.oc-phone{position:relative;display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:16px;background:var(--p-surface);color:var(--p-deep)}
+.oc-phone svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.oc-phone[data-ringing="true"] svg{animation:oc-ring .6s var(--oc-ease)}
+.oc-phone b{position:absolute;top:-8px;right:-8px;display:grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--oc-spend);color:var(--p-deep);font-size:13px;animation:oc-pop .35s var(--oc-ease)}
+.oc-owner strong{display:block;font-size:18px;font-weight:600}
+.oc-owner div span{display:block;font-size:14px;color:var(--oc-soft)}
+
+.oc-tree{list-style:none;margin:0 0 0 28px;padding:16px 0 0}
+.oc-tree li{position:relative;display:flex;align-items:center;padding:4px 0}
+/* the trunk: one segment per row, the last one stops at its branch */
+.oc-tree li::before{content:"";position:absolute;left:0;top:-4px;bottom:-4px;width:1.5px;background:var(--oc-wire)}
+.oc-tree li:first-child::before{top:-16px}
+.oc-tree li:last-child::before{bottom:50%}
+/* the branch: dashes run towards the trunk when money comes in, away when it goes out */
+.oc-flow{flex:none;width:48px;height:2px;color:var(--oc-spend)}
+.oc-flow path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;animation:oc-run .9s linear infinite}
+li[data-earning="true"] .oc-flow{color:var(--oc-earn)}
+li[data-earning="false"] .oc-flow path{animation-direction:reverse}
+.oc-dept{display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;border-radius:12px;background:var(--oc-card);font-weight:600}
+.oc-dept em{font-style:normal;font-size:13px;color:var(--oc-spend);font-variant-numeric:tabular-nums}
+li[data-earning="true"] .oc-dept em{color:var(--oc-earn)}
+.oc-quick{margin-top:auto;padding-top:24px;font-size:18px;line-height:1.5;text-wrap:pretty}
+
+/* right: five answers */
+.oc-check{display:flex;flex-direction:column;padding:32px}
+.pbt.pb .oc-check h3{font-size:clamp(24px,2.6vw,32px)}
+.oc-check fieldset{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--p-line)}
+.oc-check legend{float:left;flex:1;padding:0;font-size:16px;line-height:1.4}
+.oc-choice{display:flex;flex:none;gap:2px;padding:4px;border-radius:999px;background:var(--p-bg)}
+.oc-choice label{position:relative;cursor:pointer}
+.oc-choice input{position:absolute;opacity:0}
+.oc-choice span{display:grid;place-items:center;min-width:56px;min-height:40px;border-radius:999px;font-size:14px;font-weight:600;color:var(--p-muted);transition:background-color .2s ease,color .2s ease,transform .16s var(--oc-ease)}
+.oc-choice label:hover span{color:var(--p-ink)}
+.oc-choice label:active span{transform:scale(.95)}
+.oc-choice input:checked+span{background:var(--p-deep);color:var(--p-surface)}
+.oc-choice input:focus-visible+span{outline:2px solid var(--p-brand);outline-offset:2px}
+.oc-meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:24px}
+.oc-meter i{height:8px;border-radius:999px;background:var(--p-bg);transition:background-color .3s ease}
+.oc-meter i[data-on="true"]{background:var(--p-brand)}
+.oc-meter[data-hit="true"] i[data-on="true"]{background:var(--oc-spend)}
+.pc-verdict{margin-top:12px;color:var(--p-muted);font-size:15px;text-wrap:pretty}
+.pc-verdict[data-hit="true"]{color:var(--p-ink);font-size:18px;font-weight:600}
+.oc-check .btn{align-self:flex-start;margin-top:20px}
+
+@keyframes oc-run{to{stroke-dashoffset:12}}
+@keyframes oc-ring{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
+@keyframes oc-pop{from{transform:scale(.4);opacity:0}}
+
+@media (max-width:860px){
+  .oc{grid-template-columns:minmax(0,1fr)}
+  .oc-chart,.oc-check{padding:24px 20px}
+  .oc-flow{width:24px}
+}
+@media (max-width:420px){
+  .oc-check fieldset{flex-wrap:wrap}
+  .oc-check legend{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.oc *{animation:none!important;transition:none!important}}

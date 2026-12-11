@@ -20,3 +20,19 @@ CREATE TABLE IF NOT EXISTS payment_orders (
 );
 
 CREATE INDEX IF NOT EXISTS payment_orders_email ON payment_orders (lower(email), product);
+
+-- Contact details captured by the PBTaaS diagnostic, for the sales team.
+CREATE TABLE IF NOT EXISTS leads (
+  id         bigserial   PRIMARY KEY,
+  product    text        NOT NULL,
+  name       text        NOT NULL,
+  phone      text        NOT NULL,
+  email      text        NOT NULL DEFAULT '',
+  business   text        NOT NULL DEFAULT '',
+  start_area text        NOT NULL DEFAULT '',
+  -- the problems answered "yes": [{"n": 1, "area": "...", "problem": "..."}]
+  problems   jsonb       NOT NULL DEFAULT '[]',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS leads_created ON leads (created_at DESC);
