@@ -59,9 +59,9 @@ export const navLinks: NavLink[] = [
     label: 'Solutions',
     children: [
       { href: '/solutions/pbtaas', label: 'PBTaaS' },
-      { href: '/solutions/virtual-chro', label: 'Virtual CHRO' },
+      { href: '/solutions/virtual-chro', label: 'CHROxpert' },
       { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
-      { href: '/solutions/hrms', label: 'AHRMS' },
+      { href: '/solutions/hrms', label: 'HROrbit' },
     ],
   },
   { href: '/industries', label: 'Industries' },
@@ -84,28 +84,35 @@ export const navLinks: NavLink[] = [
 
 export const footerGroups = [
   {
-    title: 'System',
+    title: 'Tools',
     links: [
-      { href: '/framework', label: 'The System' },
-      { href: '/solutions/pbtaas', label: 'PBTaaS' },
-      { href: '/solutions/virtual-chro', label: 'Virtual CHRO' },
       { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
-      { href: '/solutions/hrms', label: 'AHRMS' },
-      { href: '/results', label: 'Results' },
-      { href: '/industries', label: 'Industries' },
-      { href: '/aura', label: 'AURA Scan' },
+      { href: '/solutions/virtual-chro', label: 'CHROxpert' },
+      { href: '/solutions/pbtaas', label: 'PBTaaS' },
+      { href: '/solutions/hrms', label: 'HROrbit' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { href: '/about', label: 'About Rupak Aich' },
+      { href: '/about', label: 'About Sparsh and Rupak Aich' },
+      { href: '/results', label: 'Client stories' },
       { href: '/team', label: 'Team' },
+      { href: '/career', label: 'Careers' },
       { href: '/culture', label: 'Culture' },
-      { href: '/career', label: 'Career' },
-      { href: '/videos', label: 'Video gallery' },
-      { href: '/about/meetings', label: 'Client meetings' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { href: '/#loss', label: 'Team loss calculator' },
+      { href: '/#quiz', label: 'Free quiz' },
       { href: '/blog', label: 'Blog' },
+      { href: '/about/meetings', label: 'Events' },
+      { href: '/videos', label: 'Video gallery' },
+      { href: '/framework', label: 'The System' },
+      { href: '/industries', label: 'Industries' },
+      { href: '/aura', label: 'AURA Scan' },
     ],
   },
 ];

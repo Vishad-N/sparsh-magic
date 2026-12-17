@@ -57,7 +57,7 @@ const VACANCIES = [
 function Operations() {
   return (
     <>
-      <p className="gv-title">Vacancy ageing, in days</p>
+      <p className="gv-title">Open handovers, in days</p>
       <ul className="gv-age">
         {VACANCIES.map(([role, days], i) => (
           <li key={role} style={at(i)}>
@@ -69,18 +69,18 @@ function Operations() {
           </li>
         ))}
       </ul>
-      <p className="gv-title">Payroll cost against plan</p>
+      <p className="gv-title">Headcount against plan</p>
       <svg className="gv-pay" viewBox="0 24 320 56" aria-hidden="true">
         <path className="plan" d="M0 52H320" />
         <path className="band" d="M0 60C60 54 100 46 160 48S260 38 320 30V76C260 70 200 64 160 62S60 70 0 66Z" />
         <path className="cost" d="M0 63C60 60 100 54 160 55S260 54 320 53" pathLength={1} />
       </svg>
       <p className="gv-legend">
-        <span className="cost">Salary cost</span>
+        <span className="cost">Headcount</span>
         <span className="plan">Plan</span>
       </p>
       <ul className="gv-feed">
-        {['Reminder sent: timesheet due', 'Reminder sent: joining forms', 'Workflow started: new joiner'].map((t, i) => (
+        {['Reminder sent: handover due', 'Role change recorded', 'Workflow started: exit handover'].map((t, i) => (
           <li key={t} style={at(i + 3)}>
             {t}
           </li>
@@ -95,9 +95,9 @@ const REVIEWS = [
   ['Performance reviews', 54],
 ] as const;
 const APPROVALS = [
-  ['Leave request', '2h'],
-  ['Expense claim', '1d'],
-  ['Salary revision', '3d'],
+  ['Probation review', '2h'],
+  ['Confirmation sign-off', '1d'],
+  ['Performance review', '3d'],
 ] as const;
 
 function Control() {
@@ -116,7 +116,7 @@ function Control() {
           </li>
         ))}
       </ul>
-      <p className="gv-title">Pending approvals and turnaround</p>
+      <p className="gv-title">Waiting on managers</p>
       <ul className="gv-queue">
         {APPROVALS.map(([name, t], i) => (
           <li key={name} style={at(i + 2)}>

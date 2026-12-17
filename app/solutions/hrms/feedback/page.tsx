@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PbtForm from '@/components/pbtaas/PbtForm';
-import { hrmsName, hrmsPath, hrmsPlans } from '@/lib/hrms';
+import { hrmsLeadProduct, hrmsName, hrmsPath, hrmsPlans } from '@/lib/hrms';
 
 export const metadata: Metadata = {
-  title: 'AHRMS free trial feedback',
+  title: `${hrmsName} free trial feedback`,
   robots: { index: false },
 };
 
@@ -14,13 +14,13 @@ export default function HrmsFeedbackPage() {
     <section className="pbt-sec">
       <div className="wrap pbt-form-grid">
         <div>
-          <h1 style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>How was your AHRMS trial?</h1>
+          <h1 style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>How was your {hrmsName} trial?</h1>
           <p className="pbt-lead">Your answers shape what we fix next and which plan we suggest.</p>
           <p className="pbt-lead">
-            <Link href={hrmsPath}>Back to AHRMS</Link>
+            <Link href={hrmsPath}>Back to {hrmsName}</Link>
           </p>
         </div>
-        <PbtForm kind="feedback" product={hrmsName} plans={hrmsPlans} />
+        <PbtForm kind="feedback" product={hrmsLeadProduct} plans={hrmsPlans} />
       </div>
     </section>
   );

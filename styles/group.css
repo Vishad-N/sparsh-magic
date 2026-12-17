@@ -1,0 +1,156 @@
+/* Client sections added to the original home page. Scoped under .sg, which sits inside .hm,
+   so --ink, --line, --muted, --glass, --edge and --solid are the home tokens. */
+.sg{--sg-ease:cubic-bezier(.23,1,.32,1)}
+.sg :is(h2,h3){text-wrap:balance}
+.sg h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
+.sg :is(ul,ol){list-style:none}
+.sg-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.sg-sec{padding:72px 0}
+.sg-tight{padding-top:0}
+.sg-small{font-size:14px;line-height:1.5;color:var(--muted)}
+.sg-head{display:grid;gap:16px;max-width:760px}
+.sg-head>p{color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:62ch}
+.sg-head-center{margin:0 auto;text-align:center;justify-items:center}
+
+/* the home glass card */
+.sg :is(.sg-stats>li,.sg-calc,.sg-secrets>li,.sg-panel,.sg-qbox){background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:0 1px 0 var(--edge) inset,0 18px 48px -24px var(--hm-shadow),0 0 0 1px var(--line);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+
+/* buttons: shared component, tightened for this page */
+.sg .btn{font-family:var(--font-home),system-ui,sans-serif;white-space:normal;text-align:center;line-height:1.25;padding-block:8px;
+  transition:color 240ms var(--sg-ease),transform 160ms var(--sg-ease),box-shadow 240ms var(--sg-ease)}
+.sg .btn::before{transition-duration:280ms}
+.sg .btn:active{transform:scale(.97)}
+.sg .btn:focus-visible{border-radius:999px}
+
+/* hero eyebrow and the four tiles under the hero */
+.hm .hm-eyebrow{margin-bottom:16px!important;font-size:14px;font-weight:600;color:var(--hm-green-ink)}
+.sg-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 auto!important}
+.sg-tile-logo{display:block;width:52px;height:52px;border-radius:13px;box-shadow:0 10px 20px -10px var(--hm-shadow);transition:transform 240ms var(--sg-ease);margin-bottom:6px}
+@media (hover:hover) and (pointer:fine){.sg-tiles>li:hover .sg-tile-logo{transform:translateY(-3px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.sg-tile-logo{transition:none}}
+.sg-tiles>li{display:grid;grid-template-rows:auto auto 1fr auto auto;justify-items:start;gap:10px;padding:20px}
+.sg-tile-pain{font-size:14px;line-height:1.45;color:var(--muted)}
+.sg .sg-tiles h3{font-size:17px}
+.sg-tile-name{font-size:14px;font-weight:600;color:var(--hm-green-ink)}
+@media (min-width:640px){.sg-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.sg-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* risk */
+.sg-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.sg-stats>li{display:grid;gap:8px;align-content:start;padding:24px}
+.sg-stats b{font-size:clamp(40px,4.4vw,56px);line-height:1;letter-spacing:-.035em;font-weight:650;color:var(--hm-green-ink);font-variant-numeric:tabular-nums}
+.sg-stats span{color:var(--ink-2);font-size:15px;line-height:1.5;max-width:32ch}
+.sg-maths-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.sg-maths{display:grid;gap:16px;align-content:center;padding:28px 24px;border-radius:20px;background:var(--ink);color:var(--mist)}
+.sg-maths h3{color:#7BE0B8}
+.sg-maths p{font-size:18px;line-height:1.65;font-variant-numeric:tabular-nums}
+.sg-maths strong{color:#fff;font-weight:650}
+.sg-maths .sg-small{font-size:13.5px;line-height:1.5;color:rgba(234,237,240,.75)}
+.sg-calc{display:grid;gap:16px;align-content:start;padding:28px 24px;scroll-margin-top:96px}
+.sg-calc-fields{display:grid;gap:12px}
+.sg-calc .field{align-content:space-between}
+.sg-calc .input{background:var(--solid);font-variant-numeric:tabular-nums}
+.sg-calc-out{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:92px;padding:16px;border-radius:14px;background:var(--hm-pool-b)}
+.sg-calc-out b{font-size:clamp(30px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sg-calc-out span{font-size:15px;color:var(--ink-2)}
+.sg-bridge{margin-top:40px!important;font-size:clamp(19px,2.1vw,24px);line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--hm-green-ink);max-width:50ch;text-wrap:balance}
+
+/* secrets */
+.sg-secrets{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px!important}
+.sg-secrets>li{display:grid;gap:12px;align-content:start;padding:20px}
+.sg-secrets>li>span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--solid);font-weight:600;font-variant-numeric:tabular-nums}
+.sg-secrets h3{font-size:18px}
+.sg-secrets p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.sg-pull{margin-top:40px!important;padding-left:20px;border-left:3px solid var(--hm-green);font-size:clamp(20px,2.3vw,28px);line-height:1.35;letter-spacing:-.015em;font-weight:500;max-width:52ch;text-wrap:balance}
+.sg-pull+.sg-bridge{margin-top:24px!important}
+
+/* four tools */
+.sg-panels{display:grid;gap:16px;margin-top:40px}
+.sg-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;padding:24px}
+.sg-panel-art{display:flex}
+.sg-panel-art span{display:grid;place-items:center;width:120px;height:120px;border-radius:32px;background:var(--solid);color:var(--hm-green-ink);box-shadow:0 0 0 1px var(--line)}
+.sg-panel-copy{display:grid;justify-items:start;gap:12px;min-width:0}
+.sg-panel-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sg-panel-name b{font-weight:600}
+.sg-panel-name span{font-size:14px;color:var(--ink-3)}
+.sg-panel-secret{font-size:14px;color:var(--ink-3)}
+.sg-panel h3{font-size:clamp(22px,2.5vw,30px);line-height:1.2;letter-spacing:-.02em;max-width:32ch}
+.sg-panel-copy>p:not([class]){color:var(--ink-2);max-width:60ch}
+.sg-panel-key{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:650;color:var(--hm-green-ink);font-variant-numeric:tabular-nums;margin-top:4px!important;margin-bottom:8px!important;text-wrap:balance}
+
+/* steps: five cards in the home step strip */
+.hm .hm-steps .hm-when{font-variant-numeric:tabular-nums}
+@media (min-width:1040px){
+  .hm .hm-steps.sg-steps5{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .hm .hm-steps.sg-steps5 li{padding:20px 16px}
+  .hm .hm-steps.sg-steps5 li:not(:last-child)::after{width:12px}
+}
+.sg-after{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.sg-after .sg-pull{margin-top:32px!important}
+
+/* proof: two client quotes in the home quote card */
+.sg-quotes2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.sg-quotes2 p:first-child{margin-top:0!important}
+
+/* faq */
+.sg-faq{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.sg-faq details{border-bottom:1px solid var(--line)}
+.sg-faq details:first-child{border-top:1px solid var(--line)}
+.sg-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 4px;cursor:pointer;list-style:none;font-weight:600;line-height:1.4;border-radius:8px}
+.sg-faq summary::-webkit-details-marker{display:none}
+.sg-faq summary:focus-visible{outline-offset:-3px}
+.sg-faq summary svg{flex:none;color:var(--ink-3);transition:transform 200ms var(--sg-ease)}
+.sg-faq details[open] summary svg{transform:rotate(180deg)}
+.sg-faq details p{padding:0 40px 20px 4px;color:var(--ink-2);max-width:66ch}
+.sg-faq .sg-bridge{margin-top:32px!important}
+
+/* final call, additions inside .hm-cta */
+.hm .hm-cta h2{max-width:26ch}
+.hm .hm-cta .sg-closing{margin-top:12px;padding-top:28px;width:100%;border-top:1px solid var(--line);font-size:clamp(20px,2.4vw,28px);line-height:1.3;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+.hm .hm-cta .sg-micro{font-size:13px;color:var(--muted)}
+.hm .hm-micro{margin-top:12px!important;font-size:13px;color:var(--muted)}
+.hm .hm-h1-lead{display:block;margin-bottom:14px;font-size:clamp(19px,1.9vw,24px);line-height:1.3;letter-spacing:-.015em;font-weight:500;color:var(--muted)}
+
+@media (min-width:640px){
+  .sg-secrets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sg-calc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sg-panel{padding:32px}
+}
+@media (min-width:768px){
+  .sg-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:820px){
+  .sg-quotes2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  .sg-maths-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .sg-panel{grid-template-columns:220px minmax(0,1fr);gap:32px;padding:48px}
+  .sg-panel-art{justify-content:center}
+  .sg-panel:nth-child(even){grid-template-columns:minmax(0,1fr) 220px}
+  .sg-panel:nth-child(even) .sg-panel-art{order:1}
+  .sg-faq{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+}
+@media (min-width:1100px){
+  .sg-secrets{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sg-secrets>li{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sg .btn,.sg .btn::before,.sg-faq summary svg{transition:none}
+  .sg .btn:active{transform:none}
+}
+
+/* final call on the earlier dark background: carve, circles mark and twinkling tiles */
+.hm .hm-cta.sg-carve{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:32px;background:var(--carve-mark),var(--carve);color:var(--mist);box-shadow:0 30px 60px -30px rgba(7,23,34,.6);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sg-carve .bgm{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(14,1fr);align-content:start;gap:6px;padding:6px;opacity:.5;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,transparent 30%,#000 90%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,transparent 30%,#000 90%)}
+.sg-carve .bgm i{border-radius:5px;aspect-ratio:1/1;background:rgba(234,237,240,.06);animation:sg-twinkle 6s infinite;animation-delay:var(--d)}
+@keyframes sg-twinkle{50%{background:rgba(82,221,182,.28)}}
+.hm .hm-cta.sg-carve :is(h2,p,li,.sg-closing){color:var(--mist)}
+.hm .hm-cta.sg-carve li svg{color:var(--mint)}
+.hm .hm-cta.sg-carve .sg-micro{color:rgba(234,237,240,.7)}
+.hm .hm-cta.sg-carve .sg-closing{border-top-color:rgba(234,237,240,.16)}
+.hm .hm-cta.sg-carve .btn{box-shadow:0 0 0 1px rgba(234,237,240,.28),0 14px 30px -12px rgba(82,221,182,.55)}
+@media (min-width:768px){
+  .hm .hm-cta.sg-carve{padding:72px 40px}
+  .sg-carve .bgm{grid-template-columns:repeat(24,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.sg-carve .bgm i{animation:none}}

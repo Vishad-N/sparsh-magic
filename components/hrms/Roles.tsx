@@ -7,32 +7,32 @@ import './roles.css';
 /** What each role sees first. Figures are sample data, labelled as such on screen. */
 const GLANCE: Record<string, { label: string; rows: { k: string; v: string; note: string }[] }> = {
   owner: {
-    label: 'Owner view',
+    label: 'At 50 people',
     rows: [
-      { k: 'Headcount', v: '248', note: '+9 this quarter' },
-      { k: 'Attrition', v: '6.2%', note: 'down from 7.4%' },
-      { k: 'Payroll variance', v: '+1.8%', note: 'vs budget' },
+      { k: 'Files complete', v: '48 of 50', note: '2 documents to collect' },
+      { k: 'Confirmations due', v: '3', note: 'this month' },
+      { k: 'Reviews due', v: '6', note: 'this month' },
     ],
   },
   hr: {
-    label: 'HR desk',
+    label: 'At 500 people',
     rows: [
-      { k: 'Offers pending', v: '5', note: '2 older than a week' },
-      { k: 'Follow-ups sent', v: '18', note: 'automatically today' },
-      { k: 'Open roles', v: '12', note: 'Sales 5, Plant 4, Accounts 3' },
+      { k: 'Departments', v: '8', note: 'same process in each' },
+      { k: 'Confirmations due', v: '14', note: 'with their managers' },
+      { k: 'Open handovers', v: '5', note: '2 older than a week' },
     ],
   },
   heads: {
-    label: 'Team view',
+    label: 'At 5,000 people',
     rows: [
-      { k: 'In today', v: '11 of 12', note: '1 on leave' },
-      { k: 'Waiting on you', v: '2', note: 'leave and salary revision' },
-      { k: 'Reviews due', v: '3', note: 'this month' },
+      { k: 'Headcount', v: '5,000', note: 'across 12 locations' },
+      { k: 'Confirmations due', v: '112', note: 'this month' },
+      { k: 'Open handovers', v: '27', note: 'across all locations' },
     ],
   },
 };
 
-/** Three people who open the system; pick one to see their view and the points that matter most to them. */
+/** Three company sizes; pick one to see what the owner needs and what the product does there. */
 export default function Roles() {
   const [i, setI] = useState(0);
   const uid = useId();
@@ -92,12 +92,19 @@ export default function Roles() {
           </dl>
         </div>
         <div className="rl-points">
-          <h3>What matters most to a {role.name.toLowerCase()}</h3>
+          <h3>What HROrbit does at {role.name}</h3>
           <ol>
-            {role.points.map((p, n) => (
-              <li key={p}>
+            {[
+              ['What the owner needs', role.lead],
+              ['What HROrbit does', role.does],
+              ['What it feels like', role.feels],
+            ].map(([label, value], n) => (
+              <li key={label}>
                 <span>{n + 1}</span>
-                {p}
+                <div>
+                  <small>{label}</small>
+                  {value}
+                </div>
               </li>
             ))}
           </ol>

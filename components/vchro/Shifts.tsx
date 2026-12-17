@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { vchroShifts } from '@/lib/vchro';
 import './shifts.css';
 
-/* one icon per row, in the order of the client's rows: HODs, feedback, payroll, cost, talent */
+/* one icon per row, in the order of the client's rows: decisions, hiring, increments, compliance, productivity, talent */
 const ICONS = [
   'M12 5a3.5 3.5 0 100 7 3.5 3.5 0 100-7M5 20c1-4 4-5 7-5s6 1 7 5M18 4l2 2 3-3',
   'M4 5h16v11H10l-5 4v-4H4zM8 10h8',
   'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4',
   'M4 20V4M4 20h16M8 15l4-4 3 2 5-6',
   'M4 20h5v-5h5v-5h6M16 6l4-2v5',
+  'M5 21V4h10v17M15 9h4v12M3 21h18M9 8h2M9 12h2M9 16h2',
 ];
 
 /**
@@ -60,12 +61,12 @@ export default function Shifts() {
             setTracked(vchroShifts.map(() => done !== total));
           }}
         >
-          {done === total ? 'Show today' : 'Track all five'}
+          {done === total ? 'Show today' : 'Track all six'}
         </button>
       </div>
       <div className="sh-cols" aria-hidden="true">
-        <span>Chasing today</span>
-        <span>Tracking with Virtual CHRO</span>
+        <span>Your company today</span>
+        <span>Your company with CHROxpert</span>
       </div>
       <ul>
         {vchroShifts.map((s, i) => (
@@ -80,7 +81,7 @@ export default function Shifts() {
               </svg>
             </button>
             <p className="sh-new">
-              <span>With Virtual CHRO: </span>
+              <span>With CHROxpert: </span>
               {s.after}
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10.5l4 4 8-9" pathLength={1} />

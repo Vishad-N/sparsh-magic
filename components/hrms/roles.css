@@ -25,6 +25,7 @@
 .rl-points h3{margin:0 0 20px;font-size:clamp(18px,1.8vw,22px);line-height:1.25}
 .rl-points ol{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .rl-points li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--p-line);font-size:15px;line-height:1.55}
+.rl-points li small{display:block;font-size:13px;font-weight:600;color:var(--p-brand)}
 .rl-points li:last-child{padding-bottom:0;border-bottom:0}
 .rl-points li span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--p-deep);color:var(--p-on-deep);font-size:13px;font-weight:600}
 @keyframes rl-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

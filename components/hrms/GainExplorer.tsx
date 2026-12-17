@@ -22,7 +22,7 @@ export default function GainExplorer() {
   const gain = hrmsGains[active];
   return (
     <div className="ge">
-      <div className="ge-tabs" role="tablist" aria-label="What AHRMS gives your business" aria-orientation="vertical">
+      <div className="ge-tabs" role="tablist" aria-label="What HROrbit gives your business" aria-orientation="vertical">
         {hrmsGains.map((g, i) => (
           <div key={g.id} className="ge-item" data-on={active === i}>
             <button

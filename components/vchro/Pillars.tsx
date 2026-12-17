@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { vchroPillars } from '@/lib/vchro';
+import { vchroCards } from '@/lib/vchro';
 import PillarView from './PillarViews';
 
-/** Scroll through the five problems; the pinned screen shows the answer to each. */
+/** Scroll through the six areas CHROxpert covers; the pinned screen shows the answer to each. */
 export default function Pillars() {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
-  const p = vchroPillars[active];
+  const p = vchroCards[active];
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -24,16 +24,18 @@ export default function Pillars() {
   return (
     <div className="vc-journey">
       <ol ref={list}>
-        {vchroPillars.map((x, i) => (
+        {vchroCards.map((x, i) => (
           <li key={x.id} id={x.id} data-i={i} data-on={active === i}>
             <p className="vc-name">{x.name}</p>
-            <h3>{x.challenge}</h3>
-            <p>{x.outcome}</p>
+            <p className="vc-label">What it handles</p>
+            <h3>{x.handles}</h3>
+            <p className="vc-label">What the owner gets</p>
+            <p className="vc-gets">{x.gets}</p>
             <div className="vc-inline vc-window">
-              <PillarView id={x.id} />
+              <PillarView id={x.view} />
             </div>
-            <ul className="vc-chips" aria-label="What we measure">
-              {x.measures.map((m) => (
+            <ul className="vc-chips" aria-label="What it handles">
+              {x.chips.map((m) => (
                 <li key={m}>{m}</li>
               ))}
             </ul>
@@ -45,16 +47,16 @@ export default function Pillars() {
           <div className="vc-bar">
             <b>{p.benefit}</b>
             <span className="vc-progress">
-              {vchroPillars.map((x, i) => (
+              {vchroCards.map((x, i) => (
                 <i key={x.id} data-on={i <= active} />
               ))}
             </span>
           </div>
           <div className="vc-views">
-            {vchroPillars.map((x, i) => (
+            {vchroCards.map((x, i) => (
               <div key={x.id} data-on={active === i} aria-hidden={active !== i}>
                 {/* keyed so a scene replays each time it comes forward */}
-                <PillarView key={String(active === i)} id={x.id} />
+                <PillarView key={String(active === i)} id={x.view} />
               </div>
             ))}
           </div>

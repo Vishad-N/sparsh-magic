@@ -36,3 +36,13 @@ CREATE TABLE IF NOT EXISTS leads (
 );
 
 CREATE INDEX IF NOT EXISTS leads_created ON leads (created_at DESC);
+
+-- Every other form on the website is stored in the same table. `type` says which form it was.
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS type    text  NOT NULL DEFAULT 'diagnostic';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS city    text  NOT NULL DEFAULT '';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS role    text  NOT NULL DEFAULT '';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS plan    text  NOT NULL DEFAULT '';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS rating  text  NOT NULL DEFAULT '';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS message text  NOT NULL DEFAULT '';
+-- AURA Scan answers and scores
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '{}';

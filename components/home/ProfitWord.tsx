@@ -3,15 +3,13 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import './profit-word.css';
 
-const TAIL = 'able'.split('');
-
 /**
  * "profit" grows into "profitable" and back, on a loop. The tail types in
  * letter by letter, the full stop slides along with it, and a rising line
  * with an arrow draws under the word. Layout never moves: the tail hangs
  * past the word instead of pushing the line.
  */
-export default function ProfitWord() {
+export default function ProfitWord({ word = 'profit', tail: tailText = 'able', end = '.' }: { word?: string; tail?: string; end?: string }) {
   const id = useId();
   const [on, setOn] = useState(false);
   const [still, setStill] = useState(false);
@@ -51,20 +49,23 @@ export default function ProfitWord() {
 
   return (
     <span className="pw" data-on={on}>
-      <span className="pw-sr">profit.</span>
+      <span className="pw-sr">
+        {word}
+        {end}
+      </span>
       <span className="pw-vis" aria-hidden="true" style={{ '--tw': `${m.tail}px` } as CSSProperties}>
         <span ref={stem} className="pw-stem">
-          profit
+          {word}
         </span>
         <span className="pw-end">
           <span ref={tail} className="pw-tail">
-            {TAIL.map((c, i) => (
+            {tailText.split('').map((c, i) => (
               <span key={i} style={{ '--i': i } as CSSProperties}>
                 {c}
               </span>
             ))}
           </span>
-          <span className="pw-dot">.</span>
+          <span className="pw-dot">{end}</span>
         </span>
         {show && (
           <svg className="pw-line" width={w} height="30" viewBox={`0 0 ${w.toFixed(1)} 30`}>
@@ -78,7 +79,7 @@ export default function ProfitWord() {
               className="pw-rise"
               pathLength={100}
               stroke={`url(#${id}g)`}
-              strokeDasharray={`${on ? 100 : (m.stem / w) * 100} 100`}
+              strokeDasharray={`${on ? 100 : tailText ? (m.stem / w) * 100 : 0} 100`}
               d={`M3 25 C${x(0.28)} 25 ${x(0.42)} 17 ${x(0.6)} 14 S${x(0.86)} 8 ${tipX} 6`}
             />
             <path className="pw-head" stroke="#12B886" d={`M${(Number(tipX) - 11).toFixed(1)} 0.5 L${tipX} 6 L${(Number(tipX) - 9).toFixed(1)} 13`} />

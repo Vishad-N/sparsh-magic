@@ -12,9 +12,9 @@ export type PaidPlanId = (typeof PAID_PLANS)[number];
 
 export const productNames: Record<ProductId, string> = {
   pbtaas: 'PBTaaS',
-  'virtual-chro': 'Virtual CHRO',
+  'virtual-chro': 'CHROxpert',
   'hiring-intelligence': 'Hiring Intelligence',
-  hrms: 'HRMS',
+  hrms: 'HROrbit',
 };
 
 type Prices = Record<PaidPlanId, number | null>;

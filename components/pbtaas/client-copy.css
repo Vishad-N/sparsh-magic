@@ -1,0 +1,18 @@
+/* PBTaaS: client copy that has no older slot. Uses the page's --p-* tokens. */
+.pbt.pb .pb-hero h1{max-width:24ch;font-size:clamp(32px,3.6vw,50px)}
+.pb-hero .pbt-sub{max-width:64ch}
+.cc-quick{max-width:68ch;margin:12px auto 0;font-size:15px;font-weight:600;color:var(--p-ink);text-wrap:pretty}
+.cc-under{max-width:64ch;margin:12px auto 0;font-size:14px;color:var(--p-muted)}
+.cc-proof{max-width:72ch;margin:8px auto 0;font-size:13px;color:var(--p-muted);text-wrap:balance}
+.cc-body,.cc-after{display:grid;gap:12px;max-width:68ch;margin:24px auto 0;text-align:center;color:var(--p-muted);text-wrap:pretty}
+.cc-after{margin-top:32px}
+.cc-strong{color:var(--p-ink);font-size:20px;font-weight:600;line-height:1.4}
+.cc-cta{justify-content:center;margin-top:28px}
+.cc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:1080px;margin:40px auto 0}
+.cc-tiles>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:28px 20px;border-radius:20px;text-align:center;background:var(--p-bg);box-shadow:inset 0 0 0 1px var(--p-line),0 24px 48px -32px var(--pb-shadow)}
+.cc-tiles dd{margin:0;font-size:clamp(30px,3.2vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--p-brand);font-variant-numeric:tabular-nums}
+.cc-tiles dt{font-size:15px;color:var(--p-muted);text-wrap:balance}
+.cc-final{display:grid;gap:12px}
+.cc-final p{font-size:15px}
+.cc-final ul{display:grid;gap:8px;margin:0;padding-left:20px;list-style:disc;font-size:15px}
+@media (max-width:900px){.cc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}

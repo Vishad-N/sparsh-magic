@@ -1,20 +1,34 @@
+import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Link from 'next/link';
 import Button from '@/components/Button';
 import CountUp from '@/components/CountUp';
 import Icon from '@/components/Icon';
+import Steps from '@/components/group/Steps';
+import { HabitViz, ToolViz } from '@/components/group/Viz';
+import LossCalc from '@/components/group/LossCalc';
+import Quiz from '@/components/group/Quiz';
 import Floors from '@/components/home/Floors';
 import HeroLines from '@/components/home/HeroLines';
 import HeroStage from '@/components/home/HeroStage';
 import Matrix from '@/components/home/Matrix';
 import ProfitWord from '@/components/home/ProfitWord';
 import { clients } from '@/lib/clients';
-import { caseStudies, founder, howSteps, stats, waLink } from '@/lib/data';
+import { founder, stats } from '@/lib/data';
+import { faqs, industries, riskStats, secrets, testimonials, toolIds, toolLogos, tools } from '@/lib/group';
 import '@/styles/home.css';
+import '@/styles/group.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-home', display: 'swap' });
 
-const CTA = 'Start free 5-min AURA Scan';
+export const metadata: Metadata = {
+  title: { absolute: 'Sparsh Magic | Hiring, HR, Productivity and Growth tools' },
+  description:
+    'The companies that grow for decades build the same things: the right people, a strong culture, leaders grown from within, and a people-first system. Sparsh gives your business all four. Start free and see which one your company needs first.',
+  alternates: { canonical: '/' },
+};
+
+const CTA = 'Find My Team’s Growth Gap. Free.';
 
 const CHASE = [
   ['09:12', 'Dispatch for Sharma order gone?', false],
@@ -32,15 +46,7 @@ const CALM = [
   ['17:00', 'Stock count posted'],
 ] as const;
 
-const STEP_DATA = [
-  { icon: 'chart' as const, fact: 'Shows where accountability leaks' },
-  { icon: 'people' as const, fact: '7 pillars, every role plotted' },
-  { icon: 'pulse' as const, fact: 'Owners, scorecards and rhythms go live' },
-  { icon: 'clock' as const, fact: 'You review one page' },
-];
-
 export default function Home() {
-  const star = caseStudies[0];
   const logos = (list: typeof clients) =>
     list.map((c) => (
       <li key={c.file}>
@@ -56,23 +62,28 @@ export default function Home() {
         <HeroLines />
         <div className="hm-wrap hm-hero-grid">
           <div>
+            <p className="hm-eyebrow">Hiring · HR · Productivity · Growth</p>
             <h1>
-              Stop chasing your team. Start measuring <ProfitWord />
+              <span className="hm-h1-lead">Are you sure that you are not risking crores?</span> Planning Growth Without a Capable Team and <ProfitWord word="System" tail="" end="?" />
             </h1>
-            <p className="hm-sub">The Sparsh Magic System gives every result one owner, one number, one rhythm.</p>
+            <p className="hm-sub">
+              The companies that grow for decades build the same things: the right people, a strong culture, leaders grown from within, and a people-first system. Sparsh gives your business all four.
+              Start free and see which one your company needs first.
+            </p>
             <div className="hm-actions">
-              <Button href="/aura" variant="lime">
+              <Button href="#quiz" variant="lime">
                 {CTA}
               </Button>
-              <a className="hm-link" href="#matrix">
-                Explore the pillars
+              <a className="hm-link" href="#tools-detail">
+                See the four tools
               </a>
             </div>
+            <p className="hm-micro">3 questions · 2 minutes · Your answer, your tool</p>
             <div className="hm-trust">
               <p>
                 <b>Trusted by {stats.msmes}+ Indian MSMEs</b>
                 <span>
-                  <strong>{stats.profit}%</strong> average profit increase
+                  <strong>8+</strong> industries served
                 </span>
               </p>
               <ul>{logos(clients.slice(0, 5))}</ul>
@@ -82,10 +93,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sg" aria-label="Four tools">
+        <ul className="sg-wrap sg-tiles">
+          {toolIds.map((id) => {
+            const t = tools[id];
+            return (
+              <li className="hm-glass" key={id}>
+                <img className="sg-tile-logo" src={toolLogos[id]} width={52} height={52} alt="" />
+                <p className="sg-tile-pain">“{t.pain}”</p>
+                <h3>{t.hook}</h3>
+                <p className="sg-tile-name">{t.name}</p>
+                <Button variant="lime" href={`${t.href}#start`}>
+                  Try It Free
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* problem */}
-      <section className="hm-sec" aria-labelledby="stuck-h">
+      <section className="hm-sec" id="risk" aria-labelledby="risk-h">
         <div className="hm-wrap">
-          <h2 id="stuck-h">The business runs on your phone</h2>
+          <h2 id="risk-h">Planning Growth Without a Capable Team? That’s Your Biggest Business Risk.</h2>
+          <p className="hm-lead">If the team isn’t built, the team’s capabilities aren’t developed, and leadership isn’t ready, thinking about growth is risky.</p>
+          <p className="hm-lead">Most owners see growth as a sales problem. The bigger risk sits inside the company: people who leave, people who aren’t engaged, and leaders who aren’t ready.</p>
           <div className="hm-two">
             <div className="hm-glass hm-day chaos">
               <h3>Today</h3>
@@ -115,9 +147,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="hm-cost">
-                <b>
-                  1
-                </b>
+                <b>1</b>
                 page you review
               </p>
             </div>
@@ -139,6 +169,53 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="sg">
+        <section className="sg-sec sg-tight" aria-label="What the risk costs">
+          <div className="sg-wrap">
+            <ul className="sg-stats">
+              {riskStats.map((s) => (
+                <li key={s.number}>
+                  <b>{s.number}</b>
+                  <span>{s.label}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="sg-maths-row">
+              <div className="sg-maths">
+                <h3>The ₹72 lakh maths</h3>
+                <p>
+                  A 200-person company × 18% leaving each year = 36 people. 36 people × ₹2 lakh to replace each (50% of a ₹4 lakh salary) = <strong>₹72 lakh lost every year. Minimum.</strong>
+                </p>
+                <p className="sg-small">Example based on a 200-person company with a ₹4 lakh average salary, using the lowest replacement-cost estimate.</p>
+              </div>
+              <LossCalc />
+            </div>
+            <p className="sg-bridge">So what do the companies that never stop growing do differently?</p>
+          </div>
+        </section>
+
+        <section className="sg-sec" id="secret" aria-labelledby="secret-h">
+          <div className="sg-wrap">
+            <div className="sg-head">
+              <h2 id="secret-h">What Great Profitable Brands Do Differently With People.</h2>
+              <p>Decades of research on companies that keep growing point to the same five habits. None of them is about products. All of them are about people.</p>
+            </div>
+            <ol className="sg-secrets">
+              {secrets.map((s, i) => (
+                <li key={s.title}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <HabitViz index={i} />
+                  <h3>{s.title}</h3>
+                  <p>{s.found}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="sg-pull">These aren’t secrets of big companies. They are habits any company can build, if it has the right system.</p>
+            <p className="sg-bridge">Sparsh turns each of these habits into a tool you can use today.</p>
+          </div>
+        </section>
+      </div>
+
       {/* framework */}
       <section className="hm-sec" id="matrix" aria-labelledby="matrix-h">
         <div className="hm-wrap">
@@ -153,78 +230,104 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="sg">
+        <section className="sg-sec" id="tools-detail" aria-labelledby="tools-h">
+          <div className="sg-wrap">
+            <div className="sg-head">
+              <h2 id="tools-h">Four Tools. Every People Problem. One Place.</h2>
+              <p>Each tool builds one part of the people secret. Use one, or build all four over time.</p>
+            </div>
+            <div className="sg-panels">
+              {toolIds.map((id) => {
+                const t = tools[id];
+                return (
+                  <article className="sg-panel" key={id}>
+                    <ToolViz id={id} />
+                    <div className="sg-panel-copy">
+                      <p className="sg-panel-name">
+                        <b>{t.name}</b>
+                        {t.descriptor && <span>{t.descriptor}</span>}
+                      </p>
+                      <p className="sg-panel-secret">Secret it builds: {t.secret}</p>
+                      <h3>{t.headline}</h3>
+                      <p>{t.does}</p>
+                      <p className="sg-panel-key">{t.keyNumber}</p>
+                      <Button variant="lime" href={t.href}>
+                        {t.tryLabel}
+                      </Button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="sg-sec" id="quiz" aria-labelledby="quiz-h">
+          <div className="sg-wrap">
+            <Quiz
+              intro={
+                <div className="sg-qintro">
+                  <h2 id="quiz-h">Not Sure Where to Start? Answer 3 Questions.</h2>
+                  <p>Every business has one people problem that hurts most. Find yours in 2 minutes.</p>
+                </div>
+              }
+            />
+          </div>
+        </section>
+      </div>
+
       {/* results */}
-      <section className="hm-sec" aria-labelledby="results-h">
+      <section className="hm-sec" id="proof" aria-labelledby="results-h">
         <div className="hm-wrap">
-          <h2 id="results-h">What changes on the P&amp;L</h2>
+          <h2 id="results-h">Owners Who Built Their Team First.</h2>
           <div className="hm-results">
             <div className="hm-glass hm-metric wide rv">
-              <b>
-                +<CountUp to={stats.profit} />%
-              </b>
-              <span>Average profit increase</span>
-              <svg viewBox="0 0 400 120" role="img" aria-label="Profit index rising from 100 to 121">
+              <b>15–32%</b>
+              <span>Improvement in output per employee</span>
+              <svg viewBox="0 0 400 120" aria-hidden="true">
                 <path className="grid" d="M0 30H400M0 70H400M0 110H400" />
                 <path className="area" d="M0 100C80 98 120 86 180 74S300 42 400 18V120H0z" />
                 <path className="line" pathLength={1} d="M0 100C80 98 120 86 180 74S300 42 400 18" />
               </svg>
-              <p className="hm-axis">
-                <span>Before: index 100</span>
-                <span>After: 121</span>
-              </p>
             </div>
             <div className="hm-glass hm-metric rv">
-              <b>{stats.cost}%</b>
-              <span>Annual cost reduction</span>
-              <div className="hm-bars" role="img" aria-label="Cost index falling from 100 to between 85 and 91">
-                <i style={{ ['--v' as string]: 1 }}>
-                  <em>100</em>
-                </i>
-                <i className="good" style={{ ['--v' as string]: 0.91 }}>
-                  <em>91</em>
-                </i>
-                <i className="good" style={{ ['--v' as string]: 0.85 }}>
-                  <em>85</em>
-                </i>
+              <b>60–80%</b>
+              <span>Reduction in owner dependency</span>
+              <div className="hm-bars" aria-hidden="true">
+                <i style={{ ['--v' as string]: 1 }} />
+                <i className="good" style={{ ['--v' as string]: 0.7 }} />
+                <i className="good" style={{ ['--v' as string]: 0.45 }} />
               </div>
-              <p className="hm-axis">
-                <span>Before</span>
-                <span>After, range</span>
-              </p>
             </div>
             <div className="hm-glass hm-metric rv">
               <b>
-                <CountUp to={stats.productivity} />%
+                <CountUp to={100} />+
               </b>
-              <span>Higher productivity</span>
+              <span>Online and offline handholding sessions</span>
             </div>
             <div className="hm-glass hm-metric rv">
               <b>
-                <CountUp to={stats.salaryRoi} />%
+                <CountUp to={8} />+
               </b>
-              <span>Higher salary ROI</span>
+              <span>Industries served</span>
             </div>
           </div>
-          <p className="hm-note">Figures are Sparsh Magic’s reported client averages. Individual results depend on implementation.</p>
+          <p className="hm-note">Individual results depend on implementation.</p>
         </div>
       </section>
 
       {/* how it works */}
-      <section className="hm-sec" aria-labelledby="how-h">
+      <section className="hm-sec" id="how" aria-labelledby="how-h">
         <div className="hm-wrap">
-          <h2 id="how-h">From scan to self-driven</h2>
-          <ol className="hm-steps">
-            {howSteps.map((s, i) => (
-              <li key={s.n} className="hm-glass rv" style={{ ['--rd' as string]: `${i * 0.1}s` }}>
-                <span className="hm-ic" aria-hidden="true">
-                  <Icon name={STEP_DATA[i].icon} size={20} />
-                </span>
-                <p className="hm-when">{s.when}</p>
-                <h3>{s.title}</h3>
-                <p>{STEP_DATA[i].fact}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 id="how-h">From Free Trial to a Team That Runs Itself.</h2>
+          <Steps />
+          <div className="sg sg-after">
+            <p className="sg-pull">You don’t need to fix everything at once. Start with the problem that hurts most.</p>
+            <Button href="#quiz" variant="lime">
+              {CTA}
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -232,6 +335,7 @@ export default function Home() {
       <section className="hm-sec" aria-labelledby="ind-h">
         <div className="hm-wrap">
           <h2 id="ind-h">Your floor, on one scorecard</h2>
+          <p className="hm-lead">{industries.join(' · ')}</p>
           <Floors />
           <p className="hm-note">Example figures, not client data</p>
           <p className="hm-more">
@@ -245,14 +349,14 @@ export default function Home() {
       {/* founder and proof */}
       <section className="hm-sec" aria-labelledby="founder-h">
         <div className="hm-wrap">
-          <h2 id="founder-h">Built by a practitioner</h2>
-          <div className="hm-proof">
+          <h2 id="founder-h">The face behind Sparsh</h2>
+          <div className="hm-proof" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
             <div className="hm-glass hm-founder rv">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/rupak-aich.jpg" alt={founder.name} width={160} height={160} loading="lazy" />
               <div>
-                <h3>{founder.name}</h3>
-                <p>{founder.role.replace(' · ', ', ')}</p>
+                <h3>Rupak Aich</h3>
+                <p>India’s Team Productivity Expert and inventor of the One Page Business Dashboard. Known for permanent solutions and a deep understanding of people.</p>
                 <dl>
                   <div>
                     <dd>{stats.years}</dd>
@@ -272,14 +376,14 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <blockquote className="hm-glass hm-quote rv">
-              <b>{star.metric}</b>
-              <span>{star.metricLabel}</span>
-              <p>“{star.quote}”</p>
-              <cite>
-                {star.person}, {star.personRole}
-              </cite>
-            </blockquote>
+          </div>
+          <div className="sg-quotes2">
+            {testimonials.map((t) => (
+              <blockquote className="hm-glass hm-quote rv" key={t.name}>
+                <p>“{t.quote}”</p>
+                <cite>{t.name}</cite>
+              </blockquote>
+            ))}
           </div>
           <ul className="hm-logos" aria-label="Client logos">
             {logos(clients)}
@@ -287,29 +391,60 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="sg">
+        <section className="sg-sec" id="faq" aria-labelledby="faq-h">
+          <div className="sg-wrap sg-faq">
+            <div className="sg-head">
+              <h2 id="faq-h">Questions Owners Ask.</h2>
+            </div>
+            <div>
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m5 7.5 5 5 5-5" />
+                    </svg>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+              <p className="sg-bridge">The first step takes 2 minutes.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
       {/* final call */}
-      <section className="hm-sec hm-final" aria-labelledby="aura-h">
+      <section className="hm-sec hm-final" id="start-free" aria-labelledby="final-h">
         <div className="hm-wrap">
-          <div className="hm-glass hm-cta">
-            <h2 id="aura-h">Find your first accountability leak</h2>
+          <div className="hm-glass hm-cta sg-carve">
+            <div className="bgm" aria-hidden="true">
+              {Array.from({ length: 288 }, (_, i) => (
+                <i key={i} style={{ ['--d' as string]: `${(((i * 137) % 600) / 100).toFixed(2)}s` }} />
+              ))}
+            </div>
+            <h2 id="final-h">How growth is possible without capable team? Start Building It Today.</h2>
+            <p>In 2 minutes you’ll know:</p>
             <ul>
-              {[
-                ['clock', 'Five minutes'],
-                ['rupee', 'Free'],
-                ['chart', 'Shows where to start'],
-              ].map(([icon, text]) => (
+              {(
+                [
+                  ['people', 'Which people problem is costing your business most'],
+                  ['chart', 'Which Sparsh tool fixes it'],
+                  ['clock', 'How to start using it free, today'],
+                ] as const
+              ).map(([icon, text]) => (
                 <li key={text}>
-                  <Icon name={icon as 'clock'} size={20} />
+                  <Icon name={icon} size={20} />
                   {text}
                 </li>
               ))}
             </ul>
-            <Button href="/aura" variant="lime">
+            <Button href="#quiz" variant="lime">
               {CTA}
             </Button>
-            <a className="hm-link" href={waLink('I would like to know more about the Sparsh Magic System')} target="_blank" rel="noopener noreferrer">
-              Or ask us on WhatsApp
-            </a>
+            <p className="sg-micro">3 questions · 2 minutes · No payment needed</p>
+            <p className="sg-closing">Great brands are built by great teams. Build yours.</p>
           </div>
         </div>
       </section>

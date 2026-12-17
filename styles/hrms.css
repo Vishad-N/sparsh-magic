@@ -66,3 +66,41 @@
 @keyframes hm-cursor{0%{opacity:0;transform:translate(46vw,-26vh)}12%{opacity:1}72%{opacity:1;transform:translate(0,0)}78%{transform:translate(-1px,-1px) scale(.9)}84%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(26px,18px)}}
 @media (prefers-reduced-motion:reduce){.hm-product,.hm-product::before,.hm-product .hm-txt,.hm-product .hm-txt>span,.hm-product img{animation:none}.hm-product{padding-right:20px}.hm-cursor,.hm-click{display:none}}
 .hm-product .hm-txt>span{padding-left:12px}
+
+/* complementary layer. Orange is opposite the brand blue on the wheel.
+   60 light neutrals, 30 blue, 10 orange. Blue = the system; orange = the next action, growing pains and results. */
+.pbt.hm[data-theme="harbor"]{--hm-or:#F7892B;--hm-or-deep:#E67C19;--hm-or-soft:#FFF3E8;--hm-or-ink:#9A4A00;--hm-or-light:#FFAD66}
+.pbt.hm .btn-lime,.pbt.hm .pbt-plan[data-plan="trial"] .btn,.pbt.hm #start form .btn{--bg:var(--hm-or);--fg:var(--p-deep);--fill:var(--hm-or-deep);--fill-fg:var(--p-deep)}
+.pbt.hm .hm-hero .hm-click{box-shadow:0 0 0 2px var(--hm-or)}
+
+/* warm sections: what you gain, the growing pains, the questions */
+.pbt.hm #gains,.pbt.hm #problem,.pbt.hm #faq{background:radial-gradient(42% 50% at 6% 10%,rgb(247 137 43 / .14),transparent),radial-gradient(40% 48% at 96% 92%,rgb(42 109 216 / .09),transparent),var(--hm-or-soft)}
+
+.pbt.hm .ge-item[data-on="true"]{border-color:var(--hm-or);box-shadow:0 18px 40px -24px rgb(247 137 43 / .7)}
+.pbt.hm .ge-item[data-on="true"] .ge-n{background:var(--hm-or);color:var(--p-deep)}
+.pbt.hm .ms-filter [data-g="2"] span{background:var(--hm-or);color:var(--p-deep)}
+.pbt.hm .ms-grid li[data-g="2"]{--t:var(--hm-or-ink)}
+.pbt.hm .ms-grid li[data-g="2"]::before{background:rgb(247 137 43 / .2)}
+.pbt.hm .ho-stages li::before{background:var(--hm-or);color:var(--p-deep)}
+.pbt.hm .rl-tabs [aria-selected="true"]>.rl-n{background:var(--hm-or);color:var(--p-deep)}
+
+.pbt.hm .ho-quote{padding-left:20px;border-left:3px solid var(--hm-or)}
+.pbt.hm .ho-slip{box-shadow:inset 0 0 0 1px rgb(247 137 43 / .28),0 28px 56px -36px rgb(154 74 0 / .45)}
+.pbt.hm .ho-slip li svg{stroke:var(--hm-or-ink)}
+.pbt.hm .ho-turn{background:var(--hm-or-soft)}
+
+@media (min-width:768px){.pbt.hm .ho-compare thead th:nth-child(3){box-shadow:inset 0 4px 0 var(--hm-or)}}
+.pbt.hm .ho-compare td:nth-child(3) .ho-tick{color:var(--hm-or-ink)}
+
+/* one deep band for the results */
+.pbt.hm #outcomes{background:radial-gradient(42% 70% at 92% 4%,rgb(247 137 43 / .3),transparent),radial-gradient(48% 70% at 4% 100%,rgb(47 123 234 / .42),transparent),var(--p-deep);color:var(--p-on-deep)}
+.pbt.hm #outcomes h2,.pbt.hm #outcomes .ho-dash-text{color:var(--p-on-deep)}
+.pbt.hm #outcomes .ho-pull{color:var(--hm-or-light)}
+.pbt.hm #outcomes .ho-outcomes li{background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14),inset 0 3px 0 var(--hm-or)}
+.pbt.hm #outcomes .ho-outcomes h3{color:var(--hm-or-light)}
+.pbt.hm #outcomes .ho-outcomes b{color:var(--p-on-deep)}
+.pbt.hm #outcomes :is(.ho-change,.ho-outcomes small){color:var(--p-on-deep-muted)}
+
+.pbt.hm .ho-finder-list button[aria-pressed="true"] .num{background:var(--hm-or);color:var(--p-deep)}
+.pbt.hm .ho-faq details[open] summary svg{stroke:var(--hm-or-ink)}
+.pbt.hm #start{background-image:radial-gradient(48% 70% at 4% 100%,rgb(247 137 43 / .32),transparent),linear-gradient(150deg,var(--p-deep),var(--p-brand))}

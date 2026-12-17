@@ -17,6 +17,11 @@
 .vc-hero .pbt-sub{margin:16px auto 0;color:var(--p-on-deep-muted)}
 .vc-hero .btn-row{justify-content:center;margin-top:20px}
 .vc-hero .btn-ghost{background:var(--p-deep)}
+.vc-proof{display:grid;justify-items:center;gap:8px;margin-top:14px;font-size:13px;line-height:1.4;color:var(--p-on-deep)}
+.vc-proof p{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--p-deep) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vc-proof p+p{border-radius:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p-on-deep) 18%,transparent)}
+.vc-proof b{font-size:16px;font-weight:600}
+.cx-qa-tag{width:fit-content;margin:16px auto 0;padding:4px 12px;border-radius:999px;border:1px solid var(--p-line);background:var(--p-surface);color:var(--p-brand);font-size:13px;font-weight:600}
 .vc-planet{z-index:1;position:absolute;left:0;right:0;top:-70px;height:920px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 @media (max-width:759px){.vc-planet{left:-70%;right:-70%;top:-12px;height:760px}}
 
@@ -45,7 +50,9 @@
 .vc-journey>ol>li{padding:32px 0;border-top:1px solid var(--p-line);scroll-margin-top:96px}
 .vc-name{font-size:14px;font-weight:600;color:var(--p-brand)}
 .pbt.vc .vc-journey h3{margin-top:8px;font-size:clamp(22px,2.4vw,28px);line-height:1.25}
-.vc-journey h3+p{margin-top:12px;color:var(--p-muted)}
+.vc-journey .vc-label{margin-top:16px;font-size:12px;font-weight:500;color:var(--p-muted)}
+.pbt.vc .vc-journey .vc-label+h3{margin-top:4px}
+.vc-journey .vc-gets{margin-top:4px;color:var(--p-muted)}
 .vc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
 .vc-chips li{padding:6px 12px;border:1px solid var(--p-line);border-radius:8px;background:var(--p-surface);font-size:13px;font-weight:500}
 .vc-inline{margin-top:20px;box-shadow:none}
@@ -110,3 +117,32 @@
   100%{transform:translate3d(-1%,4%,0) scale(1.03)}
 }
 @media (prefers-reduced-motion:reduce){.vc-hero::before{animation:none}}
+
+/* the client sub-headline is longer than the original; keep it clear of the planet */
+@media (min-width:900px){.vc-hero .pbt-sub{max-width:860px}}
+
+/* complementary layer. Gold is opposite the brand violet on the wheel.
+   60 light neutrals, 30 violet, 10 gold. Violet = the system; gold = the next action and the money saved. */
+.pbt.vc[data-theme="mark"]{--vc-gold:#F5B83D;--vc-gold-deep:#E39F14;--vc-gold-soft:#FFF7E3;--vc-gold-ink:#7A5200}
+.pbt.vc .btn-lime,.pbt.vc .pbt-plan[data-plan="trial"] .btn,.pbt.vc #start form .btn{--bg:var(--vc-gold);--fg:var(--p-deep);--fill:var(--vc-gold-deep);--fill-fg:var(--p-deep)}
+.pbt.vc .vc-hero::before{background:
+  radial-gradient(38% 34% at 18% 28%,rgb(161 131 227 / .36),transparent 70%),
+  radial-gradient(30% 28% at 86% 24%,rgb(245 184 61 / .2),transparent 70%),
+  radial-gradient(44% 38% at 52% 92%,rgb(161 131 227 / .22),transparent 72%)}
+.pbt.vc .vc-proof b{color:var(--vc-gold)}
+
+.pbt.vc #problem,.pbt.vc #faq{background:radial-gradient(42% 50% at 6% 10%,rgb(245 184 61 / .16),transparent),radial-gradient(40% 48% at 96% 92%,rgb(123 79 216 / .09),transparent),var(--vc-gold-soft)}
+.pbt.vc .cx-quote{border-left-color:var(--vc-gold)}
+.pbt.vc .cx-check label:has(input:checked){background:var(--vc-gold-soft)}
+
+.pbt.vc .cx-profit li{border:0;background:radial-gradient(70% 90% at 100% 0%,rgb(245 184 61 / .2),transparent),var(--p-deep)}
+.pbt.vc .cx-profit b{color:var(--vc-gold)}
+.pbt.vc .cx-profit span{color:var(--p-on-deep-muted)}
+
+.pbt.vc #proof{background:radial-gradient(40% 80% at 90% 0%,rgb(245 184 61 / .2),transparent),radial-gradient(46% 80% at 6% 100%,rgb(123 79 216 / .4),transparent),var(--p-deep);color:var(--p-on-deep)}
+.pbt.vc #proof h2{color:var(--p-on-deep)}
+.pbt.vc #proof .cx-proof li{color:var(--vc-gold);border-color:rgb(245 184 61 / .4)}
+
+.pbt.vc .cx-qa-tag{background:var(--vc-gold-soft);border-color:var(--vc-gold);color:var(--vc-gold-ink)}
+.pbt.vc .cx-faq details[open]{border-color:var(--vc-gold)}
+.pbt.vc #start{background-image:radial-gradient(48% 70% at 4% 100%,rgb(245 184 61 / .24),transparent),linear-gradient(150deg,var(--p-deep),var(--p-brand))}

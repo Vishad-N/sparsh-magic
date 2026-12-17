@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/Button';
+import './client-copy.css';
 
 /* the pieces of work that circle an owner: x and y are percent of the hero */
 const ORBIT: [string, number, number, string][] = [
@@ -140,16 +141,31 @@ export default function PbtHero({ lines }: { lines: { name: string; href: string
           <Image src="/brand/pbtaas/pbtaas-tile.png" alt="" width={88} height={88} priority />
           <b>PBTaaS</b>
         </span>
-        <h1>PBTaaS: your business, minus the bottleneck</h1>
-        <p className="pbt-sub">Hand decisions to your team and still see the whole business.</p>
+        <h1>Turn Every Department Into a Profit Centre Without Burdening Your Team</h1>
+        <p className="pbt-sub">
+          Turn every department into a profit centre without burdening your busy team. PBTaaS builds revenue contribution, customer satisfaction, team
+          engagement and process discipline into each function’s daily work.
+        </p>
+        <p className="cc-quick">
+          Quick question: if your accounts team, your dispatch team or your HR team had to pay its own salary from what it adds to profit, which one would
+          survive the month?
+        </p>
         <div className="btn-row">
-          <Button href="#start" variant="lime">
+          <Button href="#check" variant="lime">
+            Check My Department Profit Score
+          </Button>
+          <Button href="#start" variant="ghost">
             Start free trial
           </Button>
           <Button href="#plans" variant="ghost">
             See plans
           </Button>
         </div>
+        <p className="cc-under">A diagnostic. No obligation. You see which functions are earning and which are only spending.</p>
+        <p className="cc-proof">
+          Implemented across Manufacturing · Retail · Distribution · Services · Education · Healthcare · Hospitality, with 100+ online and offline handholding
+          sessions
+        </p>
 
         <ul className="pb-feed" aria-label="Sample activity">
           {FEED.map(([who, did, note], i) => {

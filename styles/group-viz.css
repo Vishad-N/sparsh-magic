@@ -1,0 +1,138 @@
+/* Data visuals for the habits and four-tools sections of the home page. Uses the .hm tokens. */
+.vz{--vz-on:var(--hm-green-ink);--vz-off:color-mix(in srgb,var(--ink) 10%,transparent);--vz-wash:color-mix(in srgb,var(--hm-green) 10%,var(--solid));
+  --e:cubic-bezier(.23,1,.32,1);min-width:0;font-variant-numeric:tabular-nums}
+.sg .vz :is(ul,ol,p){margin:0;padding:0}
+.vz svg{display:block;overflow:visible}
+
+/* ---------- shared SVG parts ---------- */
+.vz .s-on{stop-color:var(--vz-on)}
+.vz .grid{fill:none;stroke:var(--vz-on);stroke-opacity:.1;stroke-width:1}
+.vz .lead{fill:none;stroke:var(--vz-on);stroke-width:3;stroke-linecap:round}
+.vz .rest{fill:none;stroke:var(--ink-3);stroke-width:1.75;stroke-dasharray:3 5;stroke-linecap:round}
+.vz .rail{fill:none;stroke:var(--vz-off);stroke-width:3;stroke-linecap:round}
+.vz .dot{fill:var(--vz-on);stroke:var(--solid);stroke-width:2.5}
+.vz .end{fill:var(--solid);stroke:var(--ink-3);stroke-width:2.5}
+.vz .halo{fill:var(--vz-on);opacity:.14;transform-box:fill-box;transform-origin:center;transition:transform 320ms var(--e)}
+.vz .tile{fill:var(--solid);stroke:var(--vz-on);stroke-opacity:.12}
+.vz .tile-on{stroke-opacity:1;stroke-width:1.75}
+.vz .chip-on{fill:var(--vz-on)}
+.vz .node{fill:var(--vz-on)}
+.vz .node-off{fill:var(--vz-off)}
+.vz .node-end{fill:var(--solid);stroke:var(--vz-on);stroke-width:2}
+.vz .ico{fill:none;stroke:var(--solid);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.vz .ico-mut,.vz .ico-on,.vz .node-end+.ico{stroke:var(--vz-on)}
+.vz .tick{fill:none;stroke:var(--vz-on);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vz .who{fill:var(--vz-on)}
+.vz .who-out{fill:var(--solid);stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:3 3}
+.vz text{font-size:15px;font-weight:500}
+.vz .t-ink{fill:var(--ink)}
+.vz .t-on{fill:var(--vz-on);font-weight:600}
+.vz .t-inv{fill:var(--solid);font-size:13.5px;font-weight:600}
+.vz .t-mut{fill:var(--ink-3);font-size:13.5px}
+.vz .t-sm{font-size:13px}
+.vz .t-xs{font-size:11.5px}
+
+/* ---------- entrance: final state is the default; VizStage sets idle, then in ---------- */
+.vz[data-state=idle] .a-draw{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.vz[data-state=in] .a-draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 900ms var(--e) var(--d,0ms),opacity 80ms linear var(--d,0ms)}
+.vz .a-draw-arc{stroke-dasharray:5 12}
+.vz[data-state=idle] .a-draw-arc{stroke-dasharray:0 12;opacity:0}
+.vz[data-state=in] .a-draw-arc{transition:stroke-dasharray 900ms var(--e) var(--d,0ms),opacity 80ms linear var(--d,0ms)}
+.vz[data-state=idle] .a-pop{opacity:0;translate:0 8px}
+.vz[data-state=in] .a-pop{transition:opacity 420ms var(--e) var(--d,0ms),translate 520ms var(--e) var(--d,0ms)}
+.vz .a-grow{transform-box:fill-box;transform-origin:50% 100%}
+.vz[data-state=idle] .a-grow{opacity:0;transform:scaleY(.08)}
+.vz[data-state=in] .a-grow{transition:opacity 300ms var(--e) var(--d,0ms),transform 640ms var(--e) var(--d,0ms),fill 200ms ease}
+
+/* ---------- habits ---------- */
+.vz-habit{display:grid;place-items:center;padding:12px;border-radius:14px;background:var(--vz-wash);box-shadow:inset 0 0 0 1px var(--line)}
+.vz-habit svg{width:100%;max-width:272px;height:auto;aspect-ratio:220/144}
+.vz-habit .nudge{transition:transform 320ms var(--e)}
+.sg .sg-secrets>li{transition:transform 320ms cubic-bezier(.23,1,.32,1),border-color 240ms ease}
+
+/* ---------- tools ---------- */
+.sg .sg-panel{grid-template-columns:minmax(0,1fr);transition:border-color 240ms ease}
+.vz-tool{display:grid;gap:16px;align-content:center;align-self:stretch;padding:20px;border-radius:16px;background:var(--vz-wash);box-shadow:inset 0 0 0 1px var(--line)}
+.vz-title{font-size:13.5px;line-height:1.4;color:var(--ink-2);font-weight:500}
+.vz i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* E-Recruiter */
+.vz-versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vz-side{display:grid;justify-items:center;gap:2px;text-align:center}
+.vz-side svg{width:100%;max-width:184px;height:auto;aspect-ratio:160/132;margin-bottom:8px}
+.vz-side b{font-size:clamp(18px,2vw,23px);letter-spacing:-.02em;font-weight:600;color:var(--ink);line-height:1.2}
+.vz-side.vz-on b{color:var(--vz-on)}
+.vz-side span{font-size:13px;color:var(--ink-2)}
+.vz .day{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
+.vz .day-soft{fill:var(--vz-off)}
+.vz .ring-hole{fill:none;stroke:var(--ink-3);stroke-width:5;stroke-linecap:round}
+.vz .hour{fill:none;stroke:var(--ink-3);stroke-opacity:.45;stroke-width:2.5;stroke-linecap:round}
+.vz .track{fill:none;stroke:var(--vz-off);stroke-width:13}
+.vz .arc{fill:none;stroke:var(--vz-on);stroke-width:13;stroke-linecap:round}
+.vz .hand{transform-origin:80px 66px;transform:rotate(150deg);transition:transform 700ms var(--e)}
+.vz[data-state=idle] .hand{transform:rotate(0deg)}
+.vz[data-state=in] .hand{transition:transform 900ms var(--e) 500ms}
+.vz .hand-line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.vz-flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none}
+.vz-flow::before{content:"";position:absolute;left:10%;right:10%;top:19px;height:2px;background:var(--vz-on);opacity:.22}
+.vz-flow li{position:relative;display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--ink-2);text-align:center;min-width:0;overflow-wrap:anywhere}
+.vz-flow i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--solid);color:var(--vz-on);box-shadow:0 0 0 1px var(--line),0 8px 16px -10px var(--hm-shadow);transition:transform 240ms var(--e),background-color 240ms ease,color 240ms ease}
+.vz-flow li:last-child i{background:var(--vz-on);color:var(--solid)}
+
+/* CHROxpert */
+.vz-chart{width:100%;height:auto;aspect-ratio:400/230}
+.vz .col{fill:color-mix(in srgb,var(--vz-on) 24%,var(--solid));transition:fill 200ms ease}
+.vz .col-on{fill:var(--vz-on)}
+.vz .t-axis{font-size:11.5px}
+.vz .t-inv.t-big{font-size:21px}
+
+/* PBTaaS */
+.vz-four{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vz-four>span{display:grid;gap:12px;align-content:space-between;justify-items:start;min-height:144px;padding:14px;border-radius:14px;background:var(--solid);box-shadow:0 0 0 1px var(--line);font-size:14.5px;line-height:1.3;font-weight:500;color:var(--ink);min-width:0}
+.vz-four>span:nth-child(even){justify-items:end;text-align:right}
+.vz-four>span:nth-child(n+3){align-content:end}
+.vz-four>span:nth-child(n+3) i{order:1}
+.vz-four i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--vz-wash);color:var(--vz-on);transition:transform 240ms var(--e),background-color 240ms ease,color 240ms ease}
+.vz-hub{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:112px;height:112px;pointer-events:none}
+.vz-hub svg{position:absolute;inset:0;width:100%;height:100%}
+.vz .hub{fill:var(--vz-on);stroke:var(--vz-wash);stroke-width:6}
+.vz .hub-ring{fill:none;stroke:var(--vz-on);stroke-opacity:.35;stroke-width:2}
+.vz-hub b{position:relative;max-width:84px;color:var(--solid);text-align:center;font-size:13px;line-height:1.25;font-weight:600}
+
+/* HROrbit */
+.vz-journey{display:grid;gap:8px;list-style:none}
+.vz-journey li{position:relative;display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--ink)}
+.vz-journey li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;height:8px;border-left:2px solid var(--vz-on);opacity:.3}
+.vz-journey i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--solid);color:var(--vz-on);box-shadow:0 0 0 1px var(--line),0 8px 16px -10px var(--hm-shadow);transition:transform 240ms var(--e),background-color 240ms ease,color 240ms ease}
+.vz-scale{display:grid;grid-template-columns:.8fr 1fr 1.25fr;gap:6px;align-items:end}
+.vz-scale span{display:grid;align-content:end;gap:2px;padding:10px;border-radius:12px;font-size:12px;color:var(--ink-2);background:var(--solid);box-shadow:0 0 0 1px var(--line)}
+.vz-scale span[data-s="1"]{min-height:72px}
+.vz-scale span[data-s="2"]{min-height:96px}
+.vz-scale span[data-s="3"]{min-height:124px;background:var(--vz-on);color:var(--solid);box-shadow:none}
+.vz-scale b{font-size:clamp(18px,2vw,24px);letter-spacing:-.02em;font-weight:600;color:var(--vz-on)}
+.vz-scale span[data-s="3"] b{color:var(--solid)}
+
+/* ---------- hover, pointer devices only ---------- */
+@media (hover:hover) and (pointer:fine){
+  .sg .sg-secrets>li:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--hm-green) 45%,transparent)}
+  .sg-secrets>li:hover .vz-habit .nudge{transform:translateX(-6px)}
+  .sg-secrets>li:hover .vz-habit .halo{transform:scale(1.35)}
+  .sg .sg-panel:hover{border-color:color-mix(in srgb,var(--hm-green) 35%,transparent)}
+  .vz-flow li:hover i,.vz-journey li:hover i{transform:translateY(-3px);background:var(--vz-on);color:var(--solid)}
+  .vz-four>span:hover i{transform:translateY(-3px);background:var(--vz-on);color:var(--solid)}
+  .vz .col:hover{fill:var(--vz-on)}
+  .sg-panel:hover .vz .hand{transform:rotate(510deg)}
+}
+
+@media (min-width:640px){
+  .vz-tool{padding:24px}
+}
+@media (min-width:980px){
+  .sg .sg-panel,.sg .sg-panel:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;padding:40px}
+  .sg .sg-panel:nth-child(odd) .vz-tool{order:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .vz *,.sg .sg-secrets>li,.sg .sg-panel{transition:none!important}
+  .sg .sg-secrets>li:hover,.sg-secrets>li:hover .vz-habit .nudge,.sg-secrets>li:hover .vz-habit .halo,.vz-flow li:hover i,.vz-journey li:hover i,.vz-four>span:hover i{transform:none}
+  .sg-panel:hover .vz .hand{transform:rotate(150deg)}
+}

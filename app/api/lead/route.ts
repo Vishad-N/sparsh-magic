@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
+import { getDb } from '@/lib/payments/db';
 
 /**
  * Receives AURA Scan, contact, career, product trial and trial-feedback submissions.
  *
- * Delivery: if LEAD_WEBHOOK_URL is set (a Formspree endpoint such as
- * https://formspree.io/f/xxxxxxxx, or Zapier, Make, a CRM…), the validated
- * lead is forwarded there as JSON. Otherwise
- * it is written to the server log so nothing is lost during development.
+ * The lead goes into the `leads` table (DATABASE_URL, see db/schema.sql), which feeds
+ * /admin/leads, and is forwarded to LEAD_WEBHOOK_URL when set (Formspree, Zapier, a CRM…).
+ * With neither configured it is written to the server log during development.
  */
 
 const TYPES = new Set(['aura', 'contact', 'career', 'trial', 'feedback']);
@@ -56,6 +56,24 @@ export async function POST(req: Request) {
     receivedAt: new Date().toISOString(),
   };
 
+  let saved = false;
+  const db = getDb();
+  if (db) {
+    try {
+      const extra = JSON.stringify({ profile: lead.profile, answers: lead.answers, scores: lead.scores, health: lead.health });
+      await db.query(
+        `INSERT INTO leads (type, product, name, phone, email, business, city, role, plan, rating, message, details)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+        [type, lead.product ?? '', name, phone, email, lead.business, lead.city, lead.role, lead.plan ?? '', lead.rating ?? '', lead.message,
+          // a real scan is a few kilobytes; anything far larger is not one
+          extra.length < 20_000 ? extra : '{}'],
+      );
+      saved = true;
+    } catch (err) {
+      console.error('[lead] database insert failed', err);
+    }
+  }
+
   const hook = process.env.LEAD_WEBHOOK_URL;
   if (hook) {
     // Formspree (https://formspree.io/f/<id>) shows nested objects poorly in its
@@ -75,13 +93,19 @@ export async function POST(req: Request) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      saved = true;
     } catch (err) {
       console.error('[lead] webhook delivery failed', err);
-      return NextResponse.json({ ok: false, error: 'Delivery failed' }, { status: 502 });
     }
-  } else {
-    console.info('[lead] received (set LEAD_WEBHOOK_URL to forward):', JSON.stringify(lead));
   }
+
+  // Local development with nothing configured: log it so the forms can still be tried.
+  if (!saved && !db && !hook && process.env.NODE_ENV !== 'production') {
+    console.info('[lead] received (set DATABASE_URL to store it):', JSON.stringify(lead));
+    saved = true;
+  }
+  // The visitor is told it failed only if it reached neither place.
+  if (!saved) return NextResponse.json({ ok: false, error: 'Delivery failed' }, { status: 502 });
 
   return NextResponse.json({ ok: true });
 }

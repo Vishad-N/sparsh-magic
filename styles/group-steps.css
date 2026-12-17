@@ -1,0 +1,125 @@
+/* "How it works": five cards, each with a looping SVG scene. Uses the .hm tokens. */
+.hm .sg-flow{--on:var(--hm-green-ink);--wash:color-mix(in srgb,var(--hm-green) 10%,var(--solid));--e:cubic-bezier(.23,1,.32,1);
+  list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:32px 0 0;padding:0}
+.hm .sg-flow>li{position:relative;display:flex;flex-direction:column;min-width:0;padding:8px;border-radius:22px;background:var(--glass);
+  box-shadow:0 0 0 1px var(--line),0 18px 48px -24px var(--hm-shadow);transition:transform 320ms var(--e),box-shadow 240ms ease}
+/* cursor spotlight */
+.hm .sg-flow>li::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 240ms ease;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--hm-green) 14%,transparent),transparent 70%)}
+.sg-scene{display:grid;place-items:center;padding:10px;border-radius:15px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.sg-scene svg{display:block;width:100%;max-width:280px;height:auto;aspect-ratio:220/170}
+.sg-flow-copy{display:grid;gap:8px;align-content:start;padding:16px 10px 12px}
+.sg-flow-copy .sg-flow-n{font-size:13px;font-weight:600;color:var(--on);font-variant-numeric:tabular-nums}
+.sg-flow-copy h3{font-size:19px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.sg-flow-copy p:last-child{font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+@media (min-width:640px){.hm .sg-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hm .sg-flow>li:last-child{grid-column:1/-1}}
+@media (min-width:1100px){
+  .hm .sg-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .hm .sg-flow>li:last-child{grid-column:auto}
+  .sg-flow-copy{padding:16px 6px 12px}
+  .hm .sg-flow>li:not(:last-child)::after{content:"";position:absolute;left:100%;top:96px;width:12px;height:2px;background:var(--on);opacity:.45}
+}
+
+/* ---------- scene parts, drawn in their finished state ---------- */
+.sg-scene .txt{fill:var(--ink);font-size:16px;font-weight:600}
+.sg-scene .txt.sm{font-size:14px}
+.sg-scene .txt.xs{font-size:13px;font-weight:500;fill:var(--ink-2)}
+.sg-scene .txt.on{fill:var(--on)}
+.sg-scene .panel{fill:var(--solid);stroke:var(--on);stroke-opacity:.14}
+
+.sg-scene .rings{fill:none;stroke:var(--on);stroke-opacity:.18}
+.sg-scene .sweep{transform-origin:110px 85px}
+.sg-scene .sweep-fill{fill:var(--on);opacity:.16}
+.sg-scene .sweep-line{stroke:var(--on);stroke-width:2.5;stroke-linecap:round}
+.sg-scene .blip{fill:var(--on);opacity:.3}
+.sg-scene .found{fill:var(--on)}
+.sg-scene .found-mark{stroke:var(--solid);stroke-width:2.75;stroke-linecap:round}
+.sg-scene .ping,.sg-scene .hub-ping{fill:none;stroke:var(--on);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+
+.sg-scene .track{fill:color-mix(in srgb,var(--ink) 12%,var(--solid))}
+.sg-scene .track-on{fill:var(--on)}
+.sg-scene .knob{fill:var(--solid);transform:translateX(16px)}
+.sg-scene .rule{stroke:var(--on);stroke-opacity:.14}
+.sg-scene .sf-col{fill:color-mix(in srgb,var(--on) 28%,var(--solid));transform-box:fill-box;transform-origin:50% 100%}
+.sg-scene .sf-col.b3{fill:var(--on)}
+
+.sg-scene .box{fill:var(--wash)}
+.sg-scene .box-on{fill:var(--on);transform-box:fill-box;transform-origin:center}
+.sg-scene .tick{fill:none;stroke:var(--solid);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.sg-scene .gear-bg{fill:var(--on);stroke:var(--wash);stroke-width:4}
+.sg-scene .gear-core{fill:none;stroke:var(--solid);stroke-width:5}
+.sg-scene .gear-tooth{fill:var(--solid)}
+
+.sg-scene .link{fill:none;stroke:var(--on);stroke-opacity:.3;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}
+.sg-scene .who .disc{fill:var(--solid);stroke:var(--on);stroke-opacity:.18}
+.sg-scene .who-a .fig{fill:var(--on)}
+.sg-scene .who-b .fig{fill:var(--ink)}
+.sg-scene .msg{fill:var(--on);opacity:0}
+.sg-scene .msg.m1{offset-path:path("M62 74C90 30 130 30 158 74")}
+.sg-scene .msg.m2{offset-path:path("M158 94C130 138 90 138 62 94")}
+.sg-scene .habit-track{fill:var(--solid);stroke:var(--on);stroke-opacity:.14;stroke-width:6}
+.sg-scene .habit{fill:none;stroke:var(--on);stroke-width:6;stroke-linecap:round;stroke-dasharray:1}
+
+.sg-scene .wire{stroke:var(--on);stroke-opacity:.16;stroke-width:2}
+.sg-scene .wire-on{fill:none;stroke:var(--on);stroke-width:2;stroke-dasharray:1}
+.sg-scene .slot{fill:var(--solid);stroke:var(--on);stroke-opacity:.2;stroke-dasharray:4 4}
+.sg-scene .app{transform-box:fill-box;transform-origin:center;clip-path:inset(0 round 14px)}
+.sg-scene .hub{fill:var(--on);stroke:var(--wash);stroke-width:5}
+.sg-scene .plus{stroke:var(--solid);stroke-width:3.5;stroke-linecap:round}
+
+/* ---------- loops: only with motion allowed, only while on screen ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .sg-flow[data-play] .sg-scene *{animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:var(--e);animation-fill-mode:both}
+  .sg-flow[data-play=off] .sg-scene *{animation-play-state:paused}
+
+  .sg-flow[data-play] .sweep{animation-name:sf-spin;animation-duration:3s;animation-timing-function:linear}
+  .sg-flow[data-play] .found,.sg-flow[data-play] .found-mark{animation-name:sf-found}
+  .sg-flow[data-play] .ping{animation-name:sf-ping;animation-duration:2s}
+
+  .sg-flow[data-play] .knob{animation-name:sf-knob}
+  .sg-flow[data-play] .track-on{animation-name:sf-on}
+  .sg-flow[data-play] .sf-col{animation-name:sf-bar}
+  .sg-flow[data-play] .b1{animation-delay:.12s}
+  .sg-flow[data-play] .b2{animation-delay:.24s}
+  .sg-flow[data-play] .b3{animation-delay:.36s}
+
+  .sg-flow[data-play] .box-on{animation-name:sf-box}
+  .sg-flow[data-play] .tick{animation-name:sf-tick}
+  .sg-flow[data-play] .c1{animation-delay:.9s}
+  .sg-flow[data-play] .c2{animation-delay:1.8s}
+  .sg-flow[data-play] .gear{animation-name:sf-spin;animation-timing-function:linear}
+
+  .sg-flow[data-play] .msg{animation-duration:3s;animation-timing-function:cubic-bezier(.77,0,.175,1)}
+  .sg-flow[data-play] .m1{animation-name:sf-msg}
+  .sg-flow[data-play] .m2{animation-name:sf-msg;animation-delay:1.5s}
+  .sg-flow[data-play] .habit{animation-name:sf-habit}
+
+  .sg-flow[data-play] .app{animation-name:sf-app}
+  .sg-flow[data-play] .wire-on{animation-name:sf-wire}
+  .sg-flow[data-play] :is(.p1,.w1){animation-delay:.6s}
+  .sg-flow[data-play] :is(.p2,.w2){animation-delay:1.2s}
+  .sg-flow[data-play] :is(.p3,.w3){animation-delay:1.8s}
+  .sg-flow[data-play] .hub-ping{animation-name:sf-ping;animation-duration:2s}
+}
+@keyframes sf-spin{to{transform:rotate(360deg)}}
+@keyframes sf-found{0%,12%{opacity:.25}22%,92%{opacity:1}100%{opacity:.25}}
+@keyframes sf-ping{0%{opacity:.8;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.3)}}
+@keyframes sf-knob{0%,10%{transform:translateX(0)}20%,90%{transform:translateX(16px)}100%{transform:translateX(0)}}
+@keyframes sf-on{0%,10%{opacity:0}20%,90%{opacity:1}100%{opacity:0}}
+@keyframes sf-bar{0%,18%{transform:scaleY(.14)}36%,88%{transform:scaleY(1)}98%,100%{transform:scaleY(.14)}}
+@keyframes sf-box{0%,8%{opacity:0;transform:scale(.8)}16%,80%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.8)}}
+@keyframes sf-tick{0%,12%{stroke-dashoffset:1;opacity:0}13%{opacity:1}24%,80%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes sf-msg{0%{offset-distance:0%;opacity:0}12%,42%{opacity:1}52%,100%{offset-distance:100%;opacity:0}}
+@keyframes sf-habit{0%,6%{stroke-dashoffset:1}70%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes sf-app{0%,6%{opacity:0;transform:scale(.7)}18%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+@keyframes sf-wire{0%,3%{stroke-dashoffset:1}14%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+
+@media (hover:hover) and (pointer:fine){
+  .hm .sg-flow>li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px color-mix(in srgb,var(--hm-green) 45%,transparent),0 24px 48px -24px var(--hm-shadow)}
+  .hm .sg-flow>li:hover::before{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .hm .sg-flow>li,.hm .sg-flow>li::before{transition:none}
+  .hm .sg-flow>li:hover{transform:none}
+}

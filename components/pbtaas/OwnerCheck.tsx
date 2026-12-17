@@ -68,7 +68,7 @@ export default function OwnerCheck() {
       </div>
 
       <div className="oc-check">
-        <h3>Is this you?</h3>
+        <h3>What this looks like on the ground</h3>
         {signs.map((sign, i) => (
           <fieldset key={sign}>
             <legend>{sign}</legend>
@@ -90,7 +90,7 @@ export default function OwnerCheck() {
         </div>
         <p className="pc-verdict" role="status" data-hit={yes >= 3}>
           {yes >= 3
-            ? 'The problem isn’t your people. Your departments were never built to earn.'
+            ? 'If you ticked three or more, the problem isn’t your people. It’s that your departments were never built to earn.'
             : `${yes} of 5 ticked yes. Three or more means your departments were never built to earn.`}
         </p>
         <Button href="#check" variant="lime">

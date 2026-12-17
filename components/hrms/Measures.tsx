@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { hrmsGains, hrmsMeasureTitles } from '@/lib/hrms';
+import { hrmsMeasures } from '@/lib/hrms';
 import './measures.css';
 
 /* One small drawing per measure, all on the same 120 x 64 canvas and stroke style. */
@@ -17,8 +17,6 @@ const ART: ReactNode[] = [
   <g key="8"><path d="M10 54h100M10 10v44" /><path d="M14 16c18 2 22 18 38 20s24 8 40 12l14 2" className="line" /><path d="M14 16c18 2 22 18 38 20s24 8 40 12l14 2V54H14z" className="f t" stroke="none" /><circle cx="106" cy="50" r="5" className="a f" /></g>,
 ];
 
-const GROUP_LABEL = ['Visibility', 'Operations', 'Control'];
-
 /** The nine points as a bento board. Pick a gain to light up its three. */
 export default function Measures() {
   const [g, setG] = useState<number | null>(null);
@@ -27,23 +25,23 @@ export default function Measures() {
     <div className="ms">
       <div className="ms-filter" role="group" aria-label="Filter by gain">
         <button type="button" aria-pressed={g === null} onClick={() => setG(null)}>All nine</button>
-        {hrmsGains.map((x, i) => (
-          <button key={x.id} type="button" data-g={i} aria-pressed={g === i} onClick={() => setG(g === i ? null : i)}>
+        {hrmsMeasures.map((x, i) => (
+          <button key={x.label} type="button" data-g={i} aria-pressed={g === i} onClick={() => setG(g === i ? null : i)}>
             <span>{i + 1}</span>
-            {GROUP_LABEL[i]}
+            {x.label}
           </button>
         ))}
       </div>
       <ul className="ms-grid">
-        {hrmsGains.flatMap((gain, gi) =>
-          gain.points.map((p) => {
+        {hrmsMeasures.flatMap((group, gi) =>
+          group.items.map((p) => {
             const i = n++;
             return (
-              <li key={p} data-g={gi} data-on={g === null || g === gi} data-big={[0, 1, 5, 6, 7, 8].includes(i)} style={{ '--i': i } as CSSProperties}>
+              <li key={p.title} data-g={gi} data-on={g === null || g === gi} data-big={[0, 1, 5, 6, 7, 8].includes(i)} style={{ '--i': i } as CSSProperties}>
                 <svg viewBox="0 0 120 64" aria-hidden="true">{ART[i]}</svg>
-                <small>{GROUP_LABEL[gi]}</small>
-                <b>{hrmsMeasureTitles[i]}</b>
-                <p>{p}</p>
+                <small>{group.label}</small>
+                <b>{p.title}</b>
+                <p>{p.text}</p>
               </li>
             );
           }),

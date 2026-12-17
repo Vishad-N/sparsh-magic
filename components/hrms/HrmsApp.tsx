@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { hrmsName } from '@/lib/hrms';
 import { TABS } from './demo/data';
 import { Icon } from './demo/icons';
 import { useDemo } from './demo/useDemo';
@@ -20,11 +21,11 @@ export default function HrmsApp() {
   const [note, setNote] = useState(false);
   const pending = d.approvals.length;
   return (
-    <figure className="ha" aria-label="Sample AHRMS dashboard, interactive demo">
+    <figure className="ha" aria-label={`Sample ${hrmsName} dashboard, interactive demo`}>
       <div className="ha-bar">
         <b>
           <Image src="/brand/ahrms/ahrms-tile.png" alt="" width={24} height={24} />
-          AHRMS
+          {hrmsName}
         </b>
         <span className="ha-tabs" role="tablist" aria-label="Dashboard sections">
           {TABS.map((t) => (

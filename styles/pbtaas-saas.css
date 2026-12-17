@@ -180,3 +180,36 @@
 .pbt.pb .pbt-plan[data-plan="trial"]{position:relative;overflow:hidden}
 .pbt.pb .pbt-plan[data-plan="trial"]::after{content:"";position:absolute;right:-28px;bottom:-24px;width:150px;height:140px;background:url("/brand/pbtaas/pbtaas-mark-white.png") center/contain no-repeat;opacity:.09;pointer-events:none}
 .pbt.pb .pbt-plan[data-plan="trial"]>*{position:relative;z-index:1}
+
+/* complementary layer. Raspberry is opposite the brand green on the wheel (and is in the Sparsh Magic mark).
+   60 light neutrals, 30 green, 10 raspberry. Raspberry = the problem and the next action; green = the solution. */
+:root{--pb-rose:#B4235F;--pb-rose-deep:#8E1749;--pb-rose-soft:#FCEEF4;--pb-rose-light:#F79BC0;--pb-rose-pool:rgb(180 35 95 / .11)}
+
+/* actions */
+.pbt.pb .btn-lime,.pbt.pb .pb-hero .btn-lime,.pbt.pb .pbt-plan[data-plan="trial"] .btn,.pbt.pb #start form .btn{--bg:var(--pb-rose);--fg:var(--pb-solid);--fill:var(--pb-rose-deep);--fill-fg:var(--pb-solid)}
+
+/* section rhythm: blush where the page names a problem, one deep band for the results */
+.pbt.pb .pb-hero{background:radial-gradient(42% 38% at 12% 16%,var(--pb-pool-a),transparent),radial-gradient(40% 46% at 92% 80%,var(--pb-rose-pool),transparent),var(--pb-solid)}
+.pbt.pb .pb-rings i:nth-child(3)::after{border-right-color:var(--pb-rose)}
+.pbt.pb .pbt-sec:has(.cc-body),.pbt.pb .pbt-sec:has(.pc-fixes),.pbt.pb .pc-faq{background:radial-gradient(44% 48% at 8% 12%,var(--pb-rose-pool),transparent),radial-gradient(40% 46% at 94% 90%,var(--pb-pool-b),transparent),var(--pb-rose-soft)}
+.pbt.pb .pbt-sec:has(.cc-cta){background:var(--pb-solid)}
+.pbt.pb .pbt-sec:has(.cc-tiles){background:radial-gradient(42% 70% at 88% 10%,rgb(180 35 95 / .32),transparent),radial-gradient(46% 70% at 8% 96%,rgb(79 195 137 / .24),transparent),var(--pb-deep)}
+.pbt.pb .pbt-sec:has(.cc-tiles) h2{color:var(--pb-solid)}
+.pbt.pb .cc-tiles>div{background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14)}
+.pbt.pb .cc-tiles dd{color:var(--pb-rose-light)}
+.pbt.pb .cc-tiles dt{color:var(--pb-solid)}
+.pbt.pb #start{background:radial-gradient(48% 70% at 6% 100%,rgb(180 35 95 / .38),transparent),linear-gradient(150deg,var(--pb-deep),var(--pb-brand))}
+
+/* on blush, muted text is warmed and darkened to hold 4.5:1 */
+.pbt.pb .pbt-sec:is(:has(.cc-body),:has(.pc-fixes),.pc-faq){--p-muted:#5F5359}
+
+/* problem signals */
+.pbt.pb .cc-body .cc-strong{color:var(--pb-rose)}
+.pbt.pb .pc-fixes dt svg{background:var(--pb-rose-soft);color:var(--pb-rose)}
+.pbt.pb .pc-col:not(.pc-col-good) li::before{color:var(--pb-rose)}
+.pbt.pb .pc-col:not(.pc-col-good){background:var(--pb-rose-soft)}
+.pbt.pb .pc-col:not(.pc-col-good) li{color:#5F5359}
+@media (hover:hover) and (pointer:fine){.pbt.pb .pc-fixes dl>div:hover svg{background:var(--pb-rose);color:var(--pb-solid)}}
+.pbt.pb .pc-doubts details[open]{background:var(--pb-rose-soft)}
+.pbt.pb .pc-doubts details[open] summary i{background:var(--pb-rose)}
+.pbt.pb .pc-doubts details[open] summary i::before,.pbt.pb .pc-doubts details[open] summary i::after{background:var(--pb-solid)}
