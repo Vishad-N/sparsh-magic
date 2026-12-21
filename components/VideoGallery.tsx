@@ -54,6 +54,56 @@ function Facade({ id, title, onPlay, eager }: { id: string; title: string; onPla
   );
 }
 
+/** Some uploads have no 720p still: YouTube then sends a 120px grey card, so take the smaller size instead. */
+const smallThumb = (img: HTMLImageElement, id: string) => {
+  if (img.naturalWidth === 120) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+};
+
+/** The first few Shorts on their own, for pages that only want a taste of the channel. */
+export function ShortsRow({ count = 5 }: { count?: number }) {
+  const [playing, setPlaying] = useState<string | null>(null);
+
+  return (
+    <section className="sec-tight home-shorts" aria-labelledby="home-shorts-h">
+      <div className="wrap">
+        <header className="vg-head">
+          <h2 id="home-shorts-h" className="h3">
+            YouTube Shorts
+          </h2>
+          <p>Quick, one-idea clips. Swipe through on mobile.</p>
+        </header>
+        <ul className="sh-track" aria-label="YouTube Shorts">
+          {shorts.slice(0, count).map((s) => (
+            <li key={s.id} className="sh-card">
+              {playing === s.id ? (
+                <Embed id={s.id} title={s.title} />
+              ) : (
+                <button type="button" className="sh-btn" onClick={() => setPlaying(s.id)} aria-label={`Play short: ${s.title}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={thumb(s.id)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    ref={(img) => {
+                      if (img?.complete) smallThumb(img, s.id);
+                    }}
+                    onLoad={(e) => smallThumb(e.currentTarget, s.id)}
+                  />
+                  <span className="vg-play sm" aria-hidden="true">
+                    <PlayGlyph />
+                  </span>
+                  <span className="sh-t">{s.title}</span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function VideoGallery() {
   const [filter, setFilter] = useState<Filter>('all');
   const [featured, setFeatured] = useState<Video>(featuredVideo);

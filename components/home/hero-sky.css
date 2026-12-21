@@ -1,0 +1,24 @@
+/* Hallmark · redesign (custom, brand tokens kept) · hero backdrop: aurora, threads, pointer grid */
+:root{--sky-teal:rgb(66 202 162 / .42);--sky-rose:rgb(250 0 130 / .2);--sky-blue:rgb(25 93 158 / .22);--sky-grid:rgb(7 23 34 / .16);--sky-s1:#2E94A0;--sky-s2:#195D9E;--sky-s3:#C4006A;--sky-mask:#000;--sky-faint:rgb(0 0 0 / .3)}
+.sky{--mx:30%;--my:40%;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,var(--sky-mask) 120px);mask-image:linear-gradient(transparent,var(--sky-mask) 120px)}
+.sky-glow{position:absolute;width:56vw;aspect-ratio:1;border-radius:50%;will-change:transform}
+.sky-glow.teal{left:44%;top:-22%;background:radial-gradient(closest-side,var(--sky-teal),transparent);animation:sky-a 16s ease-in-out infinite alternate}
+.sky-glow.rose{left:66%;top:34%;background:radial-gradient(closest-side,var(--sky-rose),transparent);animation:sky-b 19s ease-in-out infinite alternate}
+.sky-glow.blue{left:-22%;top:38%;background:radial-gradient(closest-side,var(--sky-blue),transparent);animation:sky-c 22s ease-in-out infinite alternate}
+.sky-grid{position:absolute;inset:0;background-image:linear-gradient(var(--sky-grid) 1px,transparent 1px),linear-gradient(90deg,var(--sky-grid) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(340px circle at var(--mx) var(--my),var(--sky-mask),transparent);mask-image:radial-gradient(340px circle at var(--mx) var(--my),var(--sky-mask),transparent)}
+.sky-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:1.2;-webkit-mask-image:linear-gradient(90deg,var(--sky-faint) 30%,var(--sky-mask) 62%);mask-image:linear-gradient(90deg,var(--sky-faint) 30%,var(--sky-mask) 62%)}
+.sky-lines .s1{stop-color:var(--sky-s1)}
+.sky-lines .s2{stop-color:var(--sky-s2)}
+.sky-lines .s3{stop-color:var(--sky-s3)}
+/* the gradient repeats every 1200 units, so each slide covers exactly that */
+.sky-lines .run{animation:sky-run 26s linear infinite}
+.sky-lines .slow{opacity:.36}
+.sky-lines .fast{opacity:.28;animation-duration:18s}
+.an.paused .sky *{animation-play-state:paused}
+@media (max-width:899px){.sky-grid{opacity:.4}.sky-glow{width:120vw}.sky-lines .slow{opacity:.24}.sky-lines .fast{opacity:.18}}
+@media (prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+@keyframes sky-run{from{transform:translateX(0)}to{transform:translateX(-1200px)}}
+@keyframes sky-a{to{transform:translate(-14%,18%) scale(1.15)}}
+@keyframes sky-b{to{transform:translate(-22%,-20%) scale(.85)}}
+@keyframes sky-c{to{transform:translate(26%,-16%) scale(1.2)}}

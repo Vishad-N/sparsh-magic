@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
+import CtaLinks from './CtaLinks';
 import { waLink } from '@/lib/data';
 import type { Problem } from '@/lib/pbtaas-problems';
 // type only: the solutions themselves stay on the server until the API sends them
@@ -97,6 +98,11 @@ export default function Results({ chosen, lang, startWith }: Props) {
           Thank you. Our team will contact you to explain each problem and how PBTaaS solves it.
         </p>
       )}
+
+      <CtaLinks
+        line={`Want help fixing ${chosen.length === 1 ? 'this leak' : `these ${chosen.length} leaks`}?`}
+        note={`Quiz: ${chosen.length} profit leak(s), start with ${startWith}`}
+      />
     </>
   );
 }

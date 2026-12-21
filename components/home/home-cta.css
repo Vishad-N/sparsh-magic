@@ -1,0 +1,45 @@
+/* Hallmark · redesign (custom, brand tokens kept) · home asks: glass-lit ink band, rose action */
+:root{--hc-fg:#FFFFFF;--hc-ink:#071722;--hc-dim:rgb(255 255 255 / .8);--hc-rose:#C4006A;--hc-rose-hi:#E0007A;--hc-mint:#5BE0BC;--hc-teal:rgb(46 148 160 / .5);--hc-wine:rgb(157 0 81 / .55);--hc-edge:rgb(255 255 255 / .16);--hc-pulse:rgb(224 0 122 / .6);--hc-pulse-off:rgb(224 0 122 / 0);--hc-shade:rgb(7 23 34 / .5);--hc-mist:#E6EEF2}
+.hc-band{padding:24px 16px;font-family:var(--font-display)}
+.hc-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:24px;width:min(1120px,100%);margin-inline:auto;padding:24px 32px;border-radius:28px;color:var(--hc-fg);text-align:left;
+  background:radial-gradient(45% 130% at 100% 0%,var(--hc-wine),transparent),radial-gradient(45% 140% at 0% 100%,var(--hc-teal),transparent),var(--hc-ink);box-shadow:inset 0 0 0 1px var(--hc-edge),0 28px 52px -28px var(--hc-shade)}
+.hc-card::before{content:"";position:absolute;z-index:-1;right:-48px;bottom:-128px;width:232px;height:232px;border-radius:50%;border:1.500px dashed var(--hc-edge);animation:hc-turn 30s linear infinite}
+.hc-art{flex:none;width:88px;height:88px;overflow:visible}
+.hc-teal{fill:var(--hc-teal)}
+.hc-rose{fill:var(--hc-wine)}
+.hc-dot{fill:var(--hc-rose-hi);animation:hc-bob 1.8s ease-in-out infinite alternate}
+.hc-art path{fill:none;stroke:var(--hc-mint);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:hc-draw 3.2s cubic-bezier(.23,1,.32,1) infinite}
+.hc-copy{flex:1;min-width:0}
+.hc-copy p{margin:0;color:var(--hc-fg);font-size:clamp(20px,2.1vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.hc-copy span{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--hc-dim)}
+.hc-asks{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px}
+.hc-asks a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:700;text-align:center;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease}
+.hc-go{position:relative;color:var(--hc-fg);background:var(--hc-rose);animation:hc-pulse 2.2s cubic-bezier(.23,1,.32,1) infinite}
+.hc-go svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:hc-nudge 1.1s ease-in-out infinite alternate}
+.hc-talk{color:var(--hc-ink);background:var(--hc-fg)}
+.hc-asks a:active{transform:scale(.97)}
+.hc-card :focus-visible{outline:2px solid var(--hc-mint);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .hc-go:hover{background:var(--hc-rose-hi);transform:translateY(-2px)}
+  .hc-talk:hover{background:var(--hc-mint);transform:translateY(-2px)}
+}
+/* the band rises as it scrolls in, where the browser can tie motion to scroll */
+@supports (animation-timeline:view()){
+  .hc-card{animation:hc-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}
+@media (max-width:860px){
+  .hc-card{flex-direction:column;gap:16px;padding:24px 20px;text-align:center}
+  .hc-asks{align-self:stretch;justify-content:center}
+}
+@media (max-width:560px){.hc-asks{flex-direction:column;align-items:stretch}}
+
+/* the pain card borrows the same colours on this page */
+aside.nudge.on-home{--pb-solid:var(--hc-fg);--pb-rose:var(--hc-rose);--pb-bg:var(--hc-mist);--pb-line:var(--hc-mist);--pb-ink:var(--hc-ink);--pb-deep:var(--hc-ink);--pb-muted:var(--ink-3);--pb-ease:cubic-bezier(.23,1,.32,1);--cta-pulse:224 0 122;font-family:var(--font-display)}
+aside.nudge.on-home .btn{--bg:var(--hc-rose);--fg:var(--hc-fg);--fill:var(--hc-ink);--fill-fg:var(--hc-fg)}
+@media (prefers-reduced-motion:reduce){.hc-card,.hc-card *,.hc-card::before{animation:none!important}}
+@keyframes hc-in{from{opacity:.2;transform:translateY(36px) scale(.96)}}
+@keyframes hc-turn{to{rotate:360deg}}
+@keyframes hc-bob{to{transform:translateY(-6px)}}
+@keyframes hc-draw{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes hc-pulse{0%{box-shadow:0 0 0 0 var(--hc-pulse)}70%,100%{box-shadow:0 0 0 14px var(--hc-pulse-off)}}
+@keyframes hc-nudge{to{transform:translateX(4px)}}

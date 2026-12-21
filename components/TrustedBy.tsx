@@ -6,9 +6,10 @@ import { clients } from '@/lib/clients';
  * static wrapped grid for anyone who prefers reduced motion. The duplicate
  * set that makes the loop seamless is hidden from assistive tech.
  */
-export default function TrustedBy() {
+export default function TrustedBy({ bare }: { bare?: boolean } = {}) {
   return (
-    <section className="trusted" aria-labelledby="trusted-h">
+    <section className={bare ? 'trusted trusted-bare' : 'trusted'} aria-label={bare ? 'Trusted by brands' : undefined} aria-labelledby={bare ? undefined : 'trusted-h'}>
+      {!bare && (
       <div className="wrap">
         <div className="center">
           <span className="eyebrow rv">Trusted by brands</span>
@@ -17,6 +18,7 @@ export default function TrustedBy() {
           </h2>
         </div>
       </div>
+      )}
 
       <div className="trusted-mask rv" style={{ ['--rd' as string]: '.12s' }}>
         <div className="trusted-rail">

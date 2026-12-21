@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Button from '@/components/Button';
+import CtaLinks from '@/components/pbtaas/CtaLinks';
+import PainNudge from '@/components/pbtaas/PainNudge';
 import RequestSection from '@/components/pbtaas/RequestSection';
 import Plans from '@/components/pbtaas/Plans';
 import OwnerCheck from '@/components/vchro/OwnerCheck';
@@ -11,6 +13,7 @@ import Pillars from '@/components/vchro/Pillars';
 import { ChoiceArt, FaqArt, IndustryIcon, PhoneArt, RaceArt } from '@/components/vchro/SectionArt';
 import ScrollTilt from '@/components/vchro/ScrollTilt';
 import PlanetBackdrop from '@/components/vchro/PlanetBackdrop';
+import VideoCard from '@/components/vchro/VideoCard';
 import Shifts from '@/components/vchro/Shifts';
 import '@/components/vchro/chroxpert.css';
 import {
@@ -20,8 +23,10 @@ import {
   cxProfit,
   vchroLeadProduct,
   vchroPath,
+  vchroPillars,
   vchroPlans,
 } from '@/lib/vchro';
+import type { Plan } from '@/lib/pbtaas';
 
 export const metadata: Metadata = {
   title: 'CHROxpert: Virtual CHRO. Save ₹30 lakh yearly',
@@ -29,6 +34,12 @@ export const metadata: Metadata = {
   alternates: { canonical: vchroPath },
   icons: { icon: '/brand/vchro/vchro-tile.png', apple: '/brand/vchro/vchro-tile.png' },
 };
+
+/* the form also takes a session booking, from the banners and the popup */
+const formPlans: Plan[] = [...vchroPlans, { id: 'session', name: 'Session with our team', price: '', note: '', features: [] }];
+
+/* the popup shows one HR gap at a time, in the words used on this page */
+const gaps = vchroPillars.map((p) => ({ id: p.id, name: p.benefit, problems: [{ title: p.name, body: p.challenge, cost: `With CHROxpert: ${p.outcome}` }] }));
 
 export default function VirtualChroPage() {
   return (
@@ -64,6 +75,8 @@ export default function VirtualChroPage() {
         </div>
       </section>
 
+      <VideoCard id="gTYAj9jlslY" title="HR is Profit Centre. Why HR is MUST for any Business" length="2:57" />
+
       <section className="pbt-sec" id="problem">
         <div className="wrap">
           <h2>Who Is Really Running HR in Your Company Today? Owner as a HR Head, CHRO.</h2>
@@ -82,6 +95,7 @@ export default function VirtualChroPage() {
             <OwnerCheck />
           </div>
           <p className="cx-bridge">So why haven’t you fixed it yet? Because both obvious fixes hurt.</p>
+          <CtaLinks line="Still the one whose phone rings? Give HR a system." note="HR runs on the owner" />
         </div>
       </section>
 
@@ -137,6 +151,7 @@ export default function VirtualChroPage() {
           </div>
           <p className="cx-pull">Choice 1 eats your profit. Choice 2 eats your growth. Choice 3 is why this page exists.</p>
           <p className="cx-bridge">What if you could get Choice 1’s results at Choice 2’s cost?</p>
+          <CtaLinks line="Want Choice 3? Put CHROxpert to work." note="Interested in HR executive + CHROxpert" />
         </div>
       </section>
 
@@ -175,6 +190,7 @@ export default function VirtualChroPage() {
           <p className="cx-decision">Selling ₹3 crore more is hard work. Saving ₹30 lakh is a decision.</p>
           <Shifts />
           <p className="cx-pull">MNCs don’t grow because they spend more on HR. They grow because their HR runs on systems. Now yours can too.</p>
+          <CtaLinks line="Move that ₹30 lakh back into your profit." note="Wants to save the HR head salary" />
         </div>
       </section>
 
@@ -232,7 +248,8 @@ export default function VirtualChroPage() {
 
       <Plans product="virtual-chro" plans={vchroPlans} plain />
 
-      <RequestSection logo="/brand/vchro/vchro-tile.png" product={vchroLeadProduct} plans={vchroPlans} feedbackHref={`${vchroPath}/feedback`} />
+      <RequestSection logo="/brand/vchro/vchro-tile.png" product={vchroLeadProduct} plans={formPlans} feedbackHref={`${vchroPath}/feedback`} />
+      <PainNudge industries={gaps} label="HR gap" />
     </>
   );
 }

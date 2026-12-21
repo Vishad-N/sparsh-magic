@@ -20,8 +20,9 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
   // Plan cards carry data-pick-plan, so choosing one preselects it here.
   useEffect(() => {
     const pick = (e: MouseEvent) => {
-      const plan = (e.target as Element).closest<HTMLElement>('[data-pick-plan]')?.dataset.pickPlan;
-      if (plan) setV((s) => ({ ...s, plan }));
+      const { pickPlan: plan, pickNote: note } = (e.target as Element).closest<HTMLElement>('[data-pick-plan]')?.dataset ?? {};
+      // the note never overwrites something the visitor has typed
+      if (plan) setV((s) => ({ ...s, plan, message: s.message || note || '' }));
     };
     document.addEventListener('click', pick);
     return () => document.removeEventListener('click', pick);

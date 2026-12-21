@@ -7,7 +7,7 @@ import { meetings, walls, wallTitles, WALLS } from '@/lib/meetings';
 const STEP = 360 / WALLS;
 const AUTO_MS = 5200;
 
-export default function MeetingsGallery() {
+export default function MeetingsGallery({ roomOnly }: { roomOnly?: boolean } = {}) {
   const [idx, setIdx] = useState(0); // unbounded so the room never spins backwards
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [lb, setLb] = useState<number | null>(null);
@@ -146,6 +146,8 @@ export default function MeetingsGallery() {
         </div>
       </div>
 
+      {!roomOnly && (
+      <>
       <div className="mg-head">
         <span className="eyebrow">Every photo</span>
         <h2>{meetings.length} moments with founders.</h2>
@@ -159,6 +161,8 @@ export default function MeetingsGallery() {
           </li>
         ))}
       </ul>
+      </>
+      )}
 
       <dialog ref={dlg} className="mg-lb" onClose={() => setLb(null)} onClick={(e) => e.target === dlg.current && close()} aria-label="Photo viewer">
         {lb !== null && (

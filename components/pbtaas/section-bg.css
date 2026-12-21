@@ -1,0 +1,33 @@
+/*
+ * Backgrounds for every PBTaaS and Virtual CHRO section between the hero and the footer: shapes taken
+ * from the Sparsh Magic mark, rupee coins and profit/loss signs. All art sits behind
+ * the content, in pseudo-elements, so no markup changes and nothing can be clicked.
+ */
+.pbt:is(.pb,.vc) .pbt-sec{isolation:isolate;overflow:clip;--bg:url("/brand/pbtaas/bg/coin.svg");--bg-rose:url("/brand/pbtaas/bg/coin-rose.svg");--up:url("/brand/pbtaas/bg/profit.svg");--down:url("/brand/pbtaas/bg/loss.svg");--sign:url("/brand/pbtaas/bg/signs.svg");--orbit:url("/brand/pbtaas/bg/orbit.svg")}
+/* dark sections take the light drawings */
+.pbt:is(.pb,.vc) .pbt-sec:is(:has(.cc-tiles),.rq){--bg:url("/brand/pbtaas/bg/coin-w.svg");--bg-rose:url("/brand/pbtaas/bg/coin-rose-w.svg");--up:url("/brand/pbtaas/bg/profit-w.svg");--down:url("/brand/pbtaas/bg/loss-w.svg");--sign:url("/brand/pbtaas/bg/signs-w.svg");--orbit:url("/brand/pbtaas/bg/orbit-w.svg")}
+
+/* Virtual CHRO: the same shapes in its purple and gold */
+.pbt.vc .pbt-sec{--bg:url("/brand/vchro/bg/coin.svg");--bg-rose:url("/brand/vchro/bg/coin-rose.svg");--up:url("/brand/vchro/bg/profit.svg");--down:url("/brand/vchro/bg/loss.svg");--sign:url("/brand/vchro/bg/signs.svg");--orbit:url("/brand/vchro/bg/orbit.svg")}
+.pbt.vc .pbt-sec:is(.rq,#proof){--bg:url("/brand/vchro/bg/coin-w.svg");--bg-rose:url("/brand/vchro/bg/coin-rose-w.svg");--up:url("/brand/vchro/bg/profit-w.svg");--down:url("/brand/vchro/bg/loss-w.svg");--sign:url("/brand/vchro/bg/signs-w.svg");--orbit:url("/brand/vchro/bg/orbit-w.svg")}
+
+/* the mark and its orbits, drifting. .rq keeps its own rings on ::before */
+.pbt:is(.pb,.vc) .pbt-sec:not(.rq)::before,.pbt:is(.pb,.vc) .pbt-sec::after{content:"";position:absolute;inset:-12px 0;z-index:-1;pointer-events:none;background-repeat:no-repeat}
+.pbt:is(.pb,.vc) .pbt-sec:not(.rq)::before{background-image:url("/brand/pbtaas/bg/mark.svg"),var(--orbit);background-position:right -70px top 24px,left -150px bottom -40px;background-size:300px,420px;animation:sec-drift 14s ease-in-out infinite alternate}
+.pbt:is(.pb,.vc) .pbt-sec:nth-of-type(even):not(.rq)::before{background-position:left -80px bottom 20px,right -170px top -30px}
+.pbt:is(.pb,.vc) .pbt-sec:has(.cc-tiles)::before{background-image:var(--orbit),var(--orbit);background-position:right -130px top -40px,left -200px bottom -90px;background-size:440px,400px}
+
+/* rupees, profit and loss, floating in the side margins */
+.pbt:is(.pb,.vc) .pbt-sec::after{background-image:var(--bg),var(--up),var(--down),var(--bg-rose),var(--sign);background-position:left 4% top 11%,right 2.5% top 46%,left 2% top 58%,right 6% bottom 8%,left 9% bottom 6%;background-size:58px,118px,108px,42px,92px;animation:sec-float 8s ease-in-out infinite alternate}
+.pbt:is(.pb,.vc) .pbt-sec:nth-of-type(even)::after{background-position:right 5% top 9%,left 2% top 34%,right 2% top 62%,left 6% bottom 12%,right 11% bottom 4%}
+.pbt:is(.pb,.vc) .pbt-sec:nth-of-type(3n)::after{animation-delay:-3s;background-size:46px,128px,96px,54px,84px}
+
+@keyframes sec-float{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@keyframes sec-drift{from{transform:translateY(8px) scale(1)}to{transform:translateY(-8px) scale(1.02)}}
+
+/* no side margins on small screens: keep to the padding bands above and below */
+@media (max-width:1240px){
+  .pbt:is(.pb,.vc) .pbt-sec::after,.pbt:is(.pb,.vc) .pbt-sec:nth-of-type(n)::after{background-position:left 16px top 14px,right 12px top 8px,left 14px bottom 6px,right 24px bottom 18px,right 38% bottom 0;background-size:38px,70px,66px,28px,0}
+  .pbt:is(.pb,.vc) .pbt-sec:not(.rq)::before,.pbt:is(.pb,.vc) .pbt-sec:nth-of-type(n):not(.rq)::before{background-size:170px,260px;background-position:right -60px top -10px,left -130px bottom -60px}
+}
+@media (prefers-reduced-motion:reduce){.pbt:is(.pb,.vc) .pbt-sec::before,.pbt:is(.pb,.vc) .pbt-sec::after{animation:none!important}}

@@ -7,9 +7,11 @@ import RequestSection from '@/components/pbtaas/RequestSection';
 import ProblemSolver from '@/components/pbtaas/ProblemSolver';
 import FieldGuide from '@/components/pbtaas/FieldGuide';
 import Diagnostic from '@/components/pbtaas/Diagnostic';
+import CtaLinks from '@/components/pbtaas/CtaLinks';
+import PainNudge from '@/components/pbtaas/PainNudge';
 import { Doubts, ProfitCentre, ProfitProof, ProfitShift } from '@/components/pbtaas/ProfitSections';
 import { industries } from '@/lib/data';
-import { pbtaasPath, pbtaasPillars, pbtaasPlans, pbtaasRoles, pbtaasShifts } from '@/lib/pbtaas';
+import { pbtaasPath, pbtaasPillars, pbtaasPlans, pbtaasRoles, pbtaasShifts, type Plan } from '@/lib/pbtaas';
 
 export const metadata: Metadata = {
   title: 'PBTaaS: run your business without being in the middle of it',
@@ -27,12 +29,15 @@ const byIndustry = industries.map((i) => ({
   measures: i.kpis,
   href: `/industries/${i.slug}`,
 }));
+const formPlans: Plan[] = [...pbtaasPlans, { id: 'session', name: 'Session with our team', price: '', note: '', features: [] }];
 const byRole = pbtaasRoles.map((r) => ({ ...r, problems: r.problems.map((title) => ({ title, body: '' })) }));
 
 export default function PbtaasPage() {
   return (
     <>
-      <PbtHero lines={byIndustry.map((i) => ({ name: i.name, href: i.href }))} />
+      <PbtHero />
+
+      <Diagnostic />
 
       <ProfitCentre />
 
@@ -50,6 +55,7 @@ export default function PbtaasPage() {
           <h2>Your problem, and how PBTaaS solves it</h2>
           <p className="pbt-lead">Tap the one that sounds like you.</p>
           <ProblemSolver pillars={pbtaasPillars} />
+          <CtaLinks line="Recognise yours? Let’s work on it together." />
         </div>
       </section>
 
@@ -59,6 +65,7 @@ export default function PbtaasPage() {
         <div className="wrap">
           <h2>See it in your line of work</h2>
           <FieldGuide industry={byIndustry} role={byRole} />
+          <CtaLinks line="Seen your problem? Try PBTaaS on it." />
         </div>
       </section>
 
@@ -70,13 +77,13 @@ export default function PbtaasPage() {
         </div>
       </section>
 
-      <Diagnostic />
-
       <Doubts />
 
       <Plans product="pbtaas" plans={pbtaasPlans} plain />
 
-      <RequestSection logo="/brand/pbtaas/pbtaas-tile.png" product="PBTaaS" plans={pbtaasPlans} feedbackHref={`${pbtaasPath}/feedback`} />
+      <RequestSection logo="/brand/pbtaas/pbtaas-tile.png" product="PBTaaS" plans={formPlans} feedbackHref={`${pbtaasPath}/feedback`} />
+
+      <PainNudge industries={byIndustry} />
     </>
   );
 }

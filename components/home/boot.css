@@ -1,0 +1,67 @@
+/* Hallmark · redesign (custom, brand tokens kept) · intro scan: errors, sweep, fixed, open */
+:root{--bt-c1:#EAF2F5;--bt-c2:#9FB4C0;--bt-c3:#FF5C7A;--bt-c4:#43D6A6;--bt-c5:rgb(255 255 255 / .06);--bt-c6:rgb(255 255 255 / .12);--bt-c7:rgb(46 148 160 / .35);--bt-c8:rgb(157 0 81 / .45);--bt-c9:rgb(255 92 122 / .12);--bt-c10:rgb(67 214 166 / .45);--bt-c11:rgb(67 214 166 / .16)}
+.boot{--boot-bg:var(--ink);--boot-fg:var(--bt-c1);--boot-dim:var(--bt-c2);--boot-err:var(--bt-c3);--boot-ok:var(--bt-c4);--boot-card:var(--bt-c5);--boot-edge:var(--bt-c6);--boot-ease:cubic-bezier(.23,1,.32,1);display:none}
+.js .boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;color:var(--boot-fg);animation:boot-out .2s 6s forwards}
+.js.boot-seen .boot{display:none}
+/* the dark splits in two and slides away */
+.boot-half{position:absolute;left:0;right:0;height:50.5%;background:var(--boot-bg);animation:boot-up .75s 5.4s var(--boot-ease) forwards}
+.boot-half.top{top:0;background:radial-gradient(60% 90% at 15% 0%,var(--bt-c7),transparent),var(--boot-bg)}
+.boot-half.bottom{bottom:0;background:radial-gradient(60% 90% at 90% 100%,var(--bt-c8),transparent),var(--boot-bg);animation-name:boot-down}
+.boot-in{position:relative;width:min(1080px,calc(100% - 32px));animation:boot-fade .35s 5.15s forwards}
+.boot-title{position:relative;display:grid;margin:0 0 24px;text-align:center;font:700 clamp(24px,3.4vw,40px)/1.15 var(--font-display);letter-spacing:-.025em}
+.boot-title span{grid-area:1/1}
+.boot-a{animation:boot-fade .3s 3.5s forwards}
+.boot-a::after{content:"…";animation:boot-blink 1s steps(2) infinite}
+.boot-b{color:var(--boot-ok);opacity:0;animation:boot-rise .5s 3.8s var(--boot-ease) forwards}
+.boot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.boot-grid li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:14px;border-radius:18px;background:var(--boot-card);box-shadow:inset 0 0 0 1px var(--boot-edge);opacity:0;
+  animation:boot-rise .45s calc(.1s + var(--i) * .11s) var(--boot-ease) forwards,boot-shake .4s calc(1.4s + var(--i) * .09s) 3}
+.boot-grid li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--boot-err),0 0 28px -6px var(--boot-err);opacity:0;
+  animation:boot-flash .3s calc(.55s + var(--i) * .11s) forwards,boot-fade .3s calc(3.35s + var(--i) * .1s) forwards}
+.boot-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--boot-edge)}
+.boot-ico svg,.boot-badge svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.boot-grid b{font-size:15px;line-height:1.25}
+.boot-state{grid-column:1/-1;display:grid;min-height:36px;font-size:13px;line-height:1.35}
+.boot-state span{grid-area:1/1}
+.boot-err{color:var(--boot-err);opacity:0;animation:boot-glitch .4s calc(.55s + var(--i) * .11s) forwards,boot-fade .25s calc(3.35s + var(--i) * .1s) forwards}
+.boot-ok{color:var(--boot-ok);font-weight:600;opacity:0;animation:boot-rise .35s calc(3.45s + var(--i) * .1s) var(--boot-ease) forwards}
+.boot-badge{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--boot-bg);background:var(--boot-err);transform:scale(.5);opacity:0;
+  animation:boot-pop .35s calc(.6s + var(--i) * .11s) var(--boot-ease) forwards,boot-heal .3s calc(3.45s + var(--i) * .1s) forwards}
+.boot-badge svg{width:18px;height:18px;stroke-width:2.6}
+.boot-badge .tick{opacity:0;animation:boot-show .1s calc(3.5s + var(--i) * .1s) forwards}
+.boot-badge .x{animation:boot-fade .1s calc(3.5s + var(--i) * .1s) forwards}
+.boot-alerts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.boot-alerts li{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--boot-err);background:var(--bt-c9);opacity:0;animation:boot-glitch .4s calc(1.5s + var(--i) * .13s) forwards,boot-strike .45s calc(3.4s + var(--i) * .06s) var(--boot-ease) forwards}
+.boot-inds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:20px 0 0;font-size:13px;color:var(--boot-dim)}
+.boot-inds span{opacity:0;animation:boot-show .3s calc(.3s + var(--i) * .2s) forwards}
+.boot-beam{position:absolute;left:-4%;right:-4%;top:0;height:100%;pointer-events:none;opacity:0;animation:boot-sweep .9s 3.15s ease-in-out forwards}
+.boot-beam::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--boot-ok);box-shadow:0 0 32px 10px var(--bt-c10)}
+.boot-skip{position:absolute;z-index:2;right:16px;bottom:16px;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:600 14px/1 var(--font-display);color:var(--boot-fg);background:var(--boot-card);box-shadow:inset 0 0 0 1px var(--boot-edge);cursor:pointer}
+.boot-skip:focus-visible{outline:2px solid var(--boot-ok);outline-offset:2px}
+.boot-skip:active{transform:scale(.97)}
+@media (max-width:760px){
+  .boot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .boot-grid li{padding:10px;gap:6px 8px}
+  .boot-ico{width:30px;height:30px;border-radius:9px}
+  .boot-grid b{font-size:13px}
+  .boot-state{font-size:12px;min-height:32px}
+  .boot-title{margin-bottom:16px}
+  .boot-alerts li:nth-child(n+5){display:none}
+  .boot-inds{display:none}
+}
+@media (max-height:640px){.boot-alerts,.boot-inds{display:none}}
+@media (prefers-reduced-motion:reduce){.js .boot{display:none}}
+@keyframes boot-rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes boot-fade{to{opacity:0;visibility:hidden}}
+@keyframes boot-show{to{opacity:1}}
+@keyframes boot-flash{0%{opacity:0}50%{opacity:1}100%{opacity:.75}}
+@keyframes boot-glitch{0%{opacity:0;transform:translateX(-10px) skewX(-18deg)}35%{opacity:1;transform:translateX(6px) skewX(12deg)}65%{transform:translateX(-3px)}100%{opacity:1;transform:none}}
+@keyframes boot-shake{0%,100%{translate:0}25%{translate:-4px}75%{translate:4px}}
+@keyframes boot-pop{to{opacity:1;transform:none}}
+@keyframes boot-heal{to{background:var(--boot-ok)}}
+@keyframes boot-strike{40%{opacity:1;transform:scale(1.08);color:var(--boot-ok);background:var(--bt-c11)}100%{opacity:0;transform:translateY(-16px) scale(.9);color:var(--boot-ok);background:var(--bt-c11)}}
+@keyframes boot-blink{50%{opacity:0}}
+@keyframes boot-sweep{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
+@keyframes boot-up{to{transform:translateY(-101%)}}
+@keyframes boot-down{to{transform:translateY(101%)}}
+@keyframes boot-out{to{visibility:hidden;pointer-events:none}}

@@ -200,11 +200,11 @@ export function IconTile({ name }: { name: IconName }) {
 
 /* ---------- Portrait ---------- */
 
-export function Portrait() {
+export function Portrait({ eager }: { eager?: boolean } = {}) {
   return (
     <div className="portrait rv" role="img" aria-label={`${founder.name}, founder of Sparsh Magic`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="portrait-img" src="/brand/rupak-aich.jpg" width={960} height={1200} alt="" loading="lazy" decoding="async" />
+      <img className="portrait-img" src="/brand/rupak-aich.jpg" width={960} height={1200} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       <div className="cap">
         <b>{founder.name}</b>
         <span>{founder.role}</span>

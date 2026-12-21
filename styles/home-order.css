@@ -1,0 +1,5 @@
+/* The blocks borrowed from other pages that now open the homepage. */
+.trusted.trusted-bare{padding:8px 0 40px}
+.trusted-bare .trusted-mask{margin-top:0}
+.home-shorts .vg-head{margin-top:0}
+@media (min-width:760px) and (max-width:1099px){.home-shorts .sh-card:nth-child(5){display:none}}

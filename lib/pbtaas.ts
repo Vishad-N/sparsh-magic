@@ -101,7 +101,7 @@ export const pbtaasRoles = [
   },
 ];
 
-export type PlanId = 'trial' | 'basic' | 'pro' | 'advanced';
+export type PlanId = 'trial' | 'basic' | 'pro' | 'advanced' | 'session';
 
 /**
  * The client has not supplied prices, trial length or plan contents yet.

@@ -2,22 +2,31 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Link from 'next/link';
 import Button from '@/components/Button';
+import MeetingsGallery from '@/components/MeetingsGallery';
+import TrustedBy from '@/components/TrustedBy';
+import { ShortsRow } from '@/components/VideoGallery';
 import CountUp from '@/components/CountUp';
 import Icon from '@/components/Icon';
 import Steps from '@/components/group/Steps';
 import { HabitViz, ToolViz } from '@/components/group/Viz';
 import LossCalc from '@/components/group/LossCalc';
 import Quiz from '@/components/group/Quiz';
+import Analyst from '@/components/home/Analyst';
+import Boot from '@/components/home/Boot';
+import HomeCta from '@/components/home/HomeCta';
+import PainNudge from '@/components/pbtaas/PainNudge';
 import Floors from '@/components/home/Floors';
 import HeroLines from '@/components/home/HeroLines';
 import HeroStage from '@/components/home/HeroStage';
+import ResultsBand from '@/components/home/ResultsBand';
 import Matrix from '@/components/home/Matrix';
 import ProfitWord from '@/components/home/ProfitWord';
 import { clients } from '@/lib/clients';
-import { founder, stats } from '@/lib/data';
+import { industries as floors, founder, stats } from '@/lib/data';
 import { faqs, industries, riskStats, secrets, testimonials, toolIds, toolLogos, tools } from '@/lib/group';
 import '@/styles/home.css';
 import '@/styles/group.css';
+import '@/styles/home-order.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-home', display: 'swap' });
 
@@ -56,6 +65,19 @@ export default function Home() {
     ));
 
   return (
+    <>
+      {/* the opening scan, then the hero it opens onto */}
+      <Boot industries={industries} />
+      <Analyst />
+
+      <TrustedBy bare />
+
+      <ResultsBand />
+
+      <HomeCta title="Want numbers like these in your business?" text="Answer 3 questions and see your biggest people problem in 2 minutes." />
+
+      <ShortsRow />
+
     <div className={`hm ${inter.variable}`}>
       {/* hero */}
       <section className="hm-hero">
@@ -90,6 +112,13 @@ export default function Home() {
             </div>
           </div>
           <HeroStage />
+        </div>
+      </section>
+
+      {/* client meetings room */}
+      <section className="sec-tight home-gallery" aria-label="Client meetings">
+        <div className="wrap">
+          <MeetingsGallery roomOnly />
         </div>
       </section>
 
@@ -169,6 +198,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeCta title="Still spending 4+ hours a day chasing your team?" text="Find the one problem that keeps everything coming back to you." action="See What Keeps Me Chasing" />
+
       <div className="sg">
         <section className="sg-sec sg-tight" aria-label="What the risk costs">
           <div className="sg-wrap">
@@ -216,6 +247,8 @@ export default function Home() {
         </section>
       </div>
 
+      <HomeCta title="People leaving is a cost you can cut." text="Start with the problem that hurts most. 3 questions, no payment needed." action="Find Where We Lose Money" />
+
       {/* framework */}
       <section className="hm-sec" id="matrix" aria-labelledby="matrix-h">
         <div className="hm-wrap">
@@ -229,6 +262,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <HomeCta title="Which level is your team on today?" text="Three questions show where your climb should start." action="Check My Team’s Level" />
 
       <div className="sg">
         <section className="sg-sec" id="tools-detail" aria-labelledby="tools-h">
@@ -391,6 +426,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeCta title="These owners built their team first." text="Find the gap in yours, or talk it through with our team." />
+
       <div className="sg">
         <section className="sg-sec" id="faq" aria-labelledby="faq-h">
           <div className="sg-wrap sg-faq">
@@ -449,5 +486,15 @@ export default function Home() {
         </div>
       </section>
     </div>
+
+      {/* one real pain at a time, hidden wherever the page is already asking */}
+      <PainNudge
+        className="on-home"
+        industries={floors.map((i) => ({ id: i.slug, name: i.title, problems: i.pains }))}
+        primary={{ label: 'Find my growth gap', href: '#quiz' }}
+        secondary={{ label: 'Talk to our team', href: '/contact' }}
+        quiet=".an, #quiz, .hm-final, .hc-band, footer"
+      />
+    </>
   );
 }

@@ -439,3 +439,5 @@
   .grid-4{grid-template-columns:repeat(4,1fr)}
   .phero-grid{grid-template-columns:1.2fr .8fr;gap:56px}
 }
+/* the counting number is a span of its own: keep it the size of the figure, not of the label */
+.f-stats b span{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit}
