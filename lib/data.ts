@@ -17,7 +17,7 @@ export const site = {
     'No more chasing teams. No more daily instructions. Just smooth systems, focused execution and founder freedom.',
   email: 'info@sparshmagic.com',
   founderEmail: 'rupak@sparshmagic.com',
-  phones: ['+91 96309 21905', '+91 90390 09180', '+91 91099 04752', '+91 98067 78048'],
+  phones: ['+91 96309 21905', '+91 90390 09180', '+91 91099 04752'],
   /** Number used for WhatsApp links (digits only, with country code). */
   whatsapp: '919630921905',
   locations: [

@@ -68,17 +68,7 @@ export default function Home() {
     <>
       {/* the opening scan, then the hero it opens onto */}
       <Boot industries={industries} />
-      <Analyst />
-
-      <TrustedBy bare />
-
-      <ResultsBand />
-
-      <HomeCta title="Want numbers like these in your business?" text="Answer 3 questions and see your biggest people problem in 2 minutes." />
-
-      <ShortsRow />
-
-    <div className={`hm ${inter.variable}`}>
+      <div className={`hm hm-top ${inter.variable}`}>
       {/* hero */}
       <section className="hm-hero">
         <HeroLines />
@@ -114,7 +104,19 @@ export default function Home() {
           <HeroStage />
         </div>
       </section>
+      </div>
 
+      <Analyst />
+
+      <TrustedBy bare />
+
+      <ResultsBand />
+
+      <HomeCta title="Want numbers like these in your business?" text="Answer 3 questions and see your biggest people problem in 2 minutes." />
+
+      <ShortsRow />
+
+    <div className={`hm ${inter.variable}`}>
       {/* client meetings room */}
       <section className="sec-tight home-gallery" aria-label="Client meetings">
         <div className="wrap">
@@ -493,7 +495,7 @@ export default function Home() {
         industries={floors.map((i) => ({ id: i.slug, name: i.title, problems: i.pains }))}
         primary={{ label: 'Find my growth gap', href: '#quiz' }}
         secondary={{ label: 'Talk to our team', href: '/contact' }}
-        quiet=".an, #quiz, .hm-final, .hc-band, footer"
+        quiet=".hm-hero, .an, #quiz, .hm-final, .hc-band, footer"
       />
     </>
   );

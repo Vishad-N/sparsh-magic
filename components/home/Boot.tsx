@@ -1,18 +1,29 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useState } from 'react';
+import BootSky from './BootSky';
 import './boot.css';
 
-/* problem wording follows the PBTaaS checklist and the industry pages */
+/* problem wording follows the PBTaaS checklist and the industry pages.
+   c/r: the card's seat around the scanner, which is also the side of the screen it is pulled in from.
+   tint is the soft layer of the icon, icon is the line drawn over it. */
 const DEPTS = [
-  { name: 'Sales', problem: 'Sales depend on a few people', fix: 'Targets with owners', icon: 'M4 18l5-6 4 3 7-9M15 6h5v5' },
-  { name: 'Marketing', problem: 'Leads go cold', fix: 'Follow-up on time', icon: 'M4 10v4l11 4V6zM15 9a3 3 0 010 6M7 15l1 5h3l-1-4' },
-  { name: 'Operations', problem: 'Unowned downtime', fix: 'One owner per stoppage', icon: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2' },
-  { name: 'HR & Admin', problem: 'Right hire comes too late', fix: 'Manpower planned ahead', icon: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 7M18 15c2.5.8 4 2.8 4 6' },
-  { name: 'Stores & Purchase', problem: 'Stock surprises', fix: 'Reorder owner named', icon: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10' },
-  { name: 'Customer Service', problem: 'Complaints keep escalating', fix: 'Closed by their owner', icon: 'M4 14v-2a8 8 0 0116 0v2M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-7 3' },
-  { name: 'Finance', problem: 'Profit needs your push', fix: 'Each team adds profit', icon: 'M7 5h10M7 9h10M7 5c7 0 7 9 0 9l8 7' },
-  { name: 'Management', problem: 'Every decision returns to you', fix: 'Heads decide', icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5' },
+  { name: 'Sales', problem: 'Sales depend on a few people', fix: 'Targets with owners', c: -1, r: -1, angle: -150, hue: '#43D6A6',
+    tint: 'M5 27V19h5v8zM13.5 27V14h5v13zM22 27V9h5v18z', icon: 'M5 27h22M5 15l7-6 5 4 9-8M20 5h6v6' },
+  { name: 'Marketing', problem: 'Leads go cold', fix: 'Follow-up on time', c: 0, r: -1, angle: -90, hue: '#FF8FC7',
+    tint: 'M6 12h6l12-6v18l-12-6H6z', icon: 'M6 12h6l12-6v18l-12-6H6zM9 18l2 8h4l-2-8M27 12a5 5 0 010 6' },
+  { name: 'Operations', problem: 'Unowned downtime', fix: 'One owner per stoppage', c: 1, r: -1, angle: -30, hue: '#6FB4FF',
+    tint: 'M16 8a8 8 0 100 16 8 8 0 000-16z', icon: 'M16 8a8 8 0 100 16 8 8 0 000-16zM16 13a3 3 0 100 6 3 3 0 000-6zM16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.5 21.5L25 25M25 7l-3.5 3.5M10.5 21.5L7 25' },
+  { name: 'HR & Admin', problem: 'Right hire comes too late', fix: 'Manpower planned ahead', c: -1, r: 0, angle: 180, hue: '#FFC46B',
+    tint: 'M12 5a5.5 5.500 0 100 11 5.5 5.500 0 000-11zM2.5 27c0-5 4-8 9.500-8s9.500 3 9.500 8z', icon: 'M12 5a5.5 5.500 0 100 11 5.5 5.500 0 000-11zM2.5 27c0-5 4-8 9.500-8s9.500 3 9.500 8M21.500 6a5 5 0 010 9.500M24 20c3.500 1 5.500 3.500 5.500 7' },
+  { name: 'Stores & Purchase', problem: 'Stock surprises', fix: 'Reorder owner named', c: 1, r: 0, angle: 0, hue: '#B79CFF',
+    tint: 'M16 4l11 6-11 6-11-6z', icon: 'M16 4l11 6v12l-11 6-11-6V10zM5 10l11 6 11-6M16 16v12M10.500 7l11 6v5' },
+  { name: 'Customer Service', problem: 'Complaints keep escalating', fix: 'Closed by their owner', c: -1, r: 1, angle: 150, hue: '#5FD9E8',
+    tint: 'M5 18h5v8H7a2 2 0 01-2-2zM22 18h5v6a2 2 0 01-2 2h-3z', icon: 'M5 20v-4a11 11 0 0122 0v4M5 18h5v8H7a2 2 0 01-2-2zM22 18h5v6a2 2 0 01-2 2h-3zM25 26c0 2.500-3 3.500-8 3.500' },
+  { name: 'Finance', problem: 'Profit needs your push', fix: 'Each team adds profit', c: 0, r: 1, angle: 90, hue: '#9BE564',
+    tint: 'M16 3a13 13 0 100 26 13 13 0 000-26z', icon: 'M16 3a13 13 0 100 26 13 13 0 000-26zM11.500 10h10M11.500 14h10M11.500 10c8 0 8 9 0 9l7.500 6' },
+  { name: 'Management', problem: 'Every decision returns to you', fix: 'Heads decide', c: 1, r: 1, angle: 30, hue: '#FF9E7A',
+    tint: 'M16 4l12 6.500L16 17 4 10.500z', icon: 'M16 4l12 6.500L16 17 4 10.500zM4 16.500L16 23l12-6.500M4 22l12 6.500L28 22' },
 ];
 
 /* one more wave of alerts, straight from the industry pages */
@@ -32,7 +43,8 @@ const ALERTS = [
 const KEY = 'sm-boot';
 
 /**
- * The opening scan: departments throw errors, a sweep fixes them, the page opens.
+ * The opening scan: departments are pulled in from off screen and throw errors, a sweep
+ * fixes them, the scanner draws them back in and the page opens.
  * The whole timeline is CSS, so it ends on its own even if scripts are slow; with
  * scripting off or reduced motion it never shows. It plays once per visit.
  */
@@ -74,6 +86,32 @@ export default function Boot({ industries }: { industries: string[] }) {
     };
   }, [gone]);
 
+  const card = (d: (typeof DEPTS)[number], i: number) => (
+    <li
+      key={d.name}
+      className="boot-card"
+      style={{ ['--i' as string]: i, ['--c' as string]: d.c, ['--r' as string]: d.r, ['--a' as string]: `${d.angle}deg`, ['--hue' as string]: d.hue }}
+    >
+      <span className="boot-ico" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <path className="tint" d={d.tint} />
+          <path d={d.icon} />
+        </svg>
+      </span>
+      <b>{d.name}</b>
+      <span className="boot-state">
+        <span className="boot-err">{d.problem}</span>
+        <span className="boot-ok">{d.fix}</span>
+      </span>
+      <span className="boot-badge" aria-hidden="true">
+        <svg viewBox="0 0 20 20">
+          <path className="x" d="M6 6l8 8M14 6l-8 8" />
+          <path className="tick" d="M5 10.500l3.500 3.500L15 7" />
+        </svg>
+      </span>
+    </li>
+  );
+
   return (
     <>
       {/* runs while the page is parsed, so a repeat visit never flashes the scan */}
@@ -82,32 +120,28 @@ export default function Boot({ industries }: { industries: string[] }) {
         <div className="boot" role="dialog" aria-label="Scanning the business for problems" onAnimationEnd={(e) => e.animationName === 'boot-out' && done()}>
           <div className="boot-half top" aria-hidden="true" />
           <div className="boot-half bottom" aria-hidden="true" />
+          <BootSky />
           <div className="boot-in">
             <p className="boot-title">
               <span className="boot-a">Scanning your business</span>
               <span className="boot-b">Every problem has a system fix</span>
             </p>
             <ul className="boot-grid">
-              {DEPTS.map((d, i) => (
-                <li key={d.name} style={{ ['--i' as string]: i }}>
-                  <span className="boot-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d={d.icon} />
-                    </svg>
-                  </span>
-                  <b>{d.name}</b>
-                  <span className="boot-state">
-                    <span className="boot-err">{d.problem}</span>
-                    <span className="boot-ok">{d.fix}</span>
-                  </span>
-                  <span className="boot-badge" aria-hidden="true">
-                    <svg viewBox="0 0 20 20">
-                      <path className="x" d="M6 6l8 8M14 6l-8 8" />
-                      <path className="tick" d="M5 10.500l3.500 3.500L15 7" />
-                    </svg>
-                  </span>
-                </li>
-              ))}
+              {DEPTS.slice(0, 4).map(card)}
+              <li className="boot-core" aria-hidden="true">
+                <span className="boot-pull" />
+                <span className="boot-pull late" />
+                <span className="boot-radar" />
+                <svg viewBox="0 0 160 160">
+                  <circle className="boot-ticks" cx="80" cy="80" r="72" />
+                  <circle className="boot-track" cx="80" cy="80" r="56" />
+                  <circle className="boot-progress" cx="80" cy="80" r="56" pathLength={100} />
+                  <circle className="boot-disc" cx="80" cy="80" r="40" />
+                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/sparsh-mark-on-dark.svg" alt="" width={52} height={52} />
+              </li>
+              {DEPTS.slice(4).map((d, i) => card(d, i + 4))}
             </ul>
             <ul className="boot-alerts" aria-hidden="true">
               {ALERTS.map((a, i) => (
