@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Button from '@/components/Button';
+import TrialPopup from '@/components/TrialPopup';
 import CtaLinks from '@/components/pbtaas/CtaLinks';
-import PainNudge from '@/components/pbtaas/PainNudge';
 import RequestSection from '@/components/pbtaas/RequestSection';
 import Plans from '@/components/pbtaas/Plans';
 import OwnerCheck from '@/components/vchro/OwnerCheck';
@@ -35,11 +35,8 @@ export const metadata: Metadata = {
   icons: { icon: '/brand/vchro/vchro-tile.png', apple: '/brand/vchro/vchro-tile.png' },
 };
 
-/* the form also takes a session booking, from the banners and the popup */
+/* the form also takes a session booking, from the banners */
 const formPlans: Plan[] = [...vchroPlans, { id: 'session', name: 'Session with our team', price: '', note: '', features: [] }];
-
-/* the popup shows one HR gap at a time, in the words used on this page */
-const gaps = vchroPillars.map((p) => ({ id: p.id, name: p.benefit, problems: [{ title: p.name, body: p.challenge, cost: `With CHROxpert: ${p.outcome}` }] }));
 
 export default function VirtualChroPage() {
   return (
@@ -249,7 +246,13 @@ export default function VirtualChroPage() {
       <Plans product="virtual-chro" plans={vchroPlans} plain />
 
       <RequestSection logo="/brand/vchro/vchro-tile.png" product={vchroLeadProduct} plans={formPlans} feedbackHref={`${vchroPath}/feedback`} />
-      <PainNudge industries={gaps} label="HR gap" />
+      <TrialPopup
+        product="CHROxpert"
+        logo="/brand/vchro/vchro-tile.png"
+        title="Still the one whose phone rings? Give HR a system."
+        points={vchroPillars.slice(0, 3).map((p) => p.outcome)}
+        plans={vchroPlans}
+      />
     </>
   );
 }

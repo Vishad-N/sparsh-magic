@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import TrialPopup from '@/components/TrialPopup';
 import PbtDashboard from '@/components/pbtaas/PbtDashboard';
 import PbtHero from '@/components/pbtaas/PbtHero';
 import Plans from '@/components/pbtaas/Plans';
@@ -8,7 +9,6 @@ import ProblemSolver from '@/components/pbtaas/ProblemSolver';
 import FieldGuide from '@/components/pbtaas/FieldGuide';
 import Diagnostic from '@/components/pbtaas/Diagnostic';
 import CtaLinks from '@/components/pbtaas/CtaLinks';
-import PainNudge from '@/components/pbtaas/PainNudge';
 import { Doubts, ProfitCentre, ProfitProof, ProfitShift } from '@/components/pbtaas/ProfitSections';
 import { industries } from '@/lib/data';
 import { pbtaasPath, pbtaasPillars, pbtaasPlans, pbtaasRoles, pbtaasShifts, type Plan } from '@/lib/pbtaas';
@@ -83,7 +83,13 @@ export default function PbtaasPage() {
 
       <RequestSection logo="/brand/pbtaas/pbtaas-tile.png" product="PBTaaS" plans={formPlans} feedbackHref={`${pbtaasPath}/feedback`} />
 
-      <PainNudge industries={byIndustry} />
+      <TrialPopup
+        product="PBTaaS"
+        logo="/brand/pbtaas/pbtaas-tile.png"
+        title="Run your business without being in the middle of it"
+        points={pbtaasPillars.slice(0, 3).map((p) => p.outcome)}
+        plans={pbtaasPlans}
+      />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
+import { sendToCrm } from '@/lib/crm';
 
 /**
  * Receives AURA Scan, contact, career, product trial and trial-feedback submissions.
@@ -98,6 +99,22 @@ export async function POST(req: Request) {
       console.error('[lead] webhook delivery failed', err);
     }
   }
+
+  if (
+    await sendToCrm({
+      name,
+      phone,
+      email,
+      title: `${lead.product ? `${lead.product} ` : ''}${type}`,
+      sales: type !== 'career' && type !== 'feedback',
+      details: [
+        ['Business', lead.business], ['City', lead.city], ['Role', lead.role], ['Plan', lead.plan],
+        ['Rating', lead.rating], ['Message', lead.message], ['Health score', lead.health],
+        ['Profile', lead.profile], ['Scores', lead.scores],
+      ],
+    })
+  )
+    saved = true;
 
   // Local development with nothing configured: log it so the forms can still be tried.
   if (!saved && !db && !hook && process.env.NODE_ENV !== 'production') {

@@ -141,7 +141,7 @@ export default function AuraScan() {
               Scan received. Your system health report is on its way.
             </h2>
             <p className="aura-sub">
-              Thank you, {contact.name.split(' ')[0]}. The Sparsh Magic team will review your answers and call you within one working day to book your
+              Thank you, <span data-clarity-mask="True">{contact.name.split(' ')[0]}</span>. The Sparsh Magic team will review your answers and call you within one working day to book your
               debrief.
             </p>
             <ol className="next-steps">

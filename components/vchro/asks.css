@@ -1,11 +1,10 @@
-/* Virtual CHRO colours for the shared ask banner and popup (components/pbtaas/nudge.css). */
+/* Virtual CHRO colours for the shared ask banner (components/pbtaas/nudge.css). */
 .pbt.vc{--pb-ink:var(--p-ink);--pb-muted:var(--p-muted);--pb-line:var(--p-line);--pb-bg:var(--p-bg);--pb-deep:var(--p-deep);--pb-solid:#FFFFFF;--pb-rose:var(--p-brand);--pb-ease:var(--vc-ease)}
 .pbt.vc .cta-row{color:#FFFFFF;background:radial-gradient(40% 120% at 100% 0%,rgb(123 79 216 / .75),transparent),radial-gradient(40% 130% at 0% 100%,rgb(180 35 95 / .45),transparent),var(--p-deep);box-shadow:0 28px 56px -24px rgb(43 22 80 / .6)}
 .pbt.vc .cta-row::after{border-color:rgb(255 211 90 / .35)}
 .pbt.vc .cta-bar{fill:#A183E3}
 .pbt.vc .cta-trend{stroke:#FFD35A}
 .pbt.vc .cta-row .cta-go{--bg:var(--vc-gold);--fg:var(--p-deep)}
-.pbt.vc .nudge{background:linear-gradient(180deg,#F2EDFB,#FFFFFF 55%);box-shadow:0 0 0 2px var(--p-brand),0 32px 64px -20px rgb(43 22 80 / .45)}
 /* gold to a deeper gold was too faint to notice: hover turns the page's own violet. The pulse is gold, not pink. */
 .pbt.vc{--cta-pulse:245 182 66}
 .pbt.vc .btn-lime,.pbt.vc .pbt-plan[data-plan="trial"] .btn,.pbt.vc #start form .btn{--fill:var(--p-brand);--fill-fg:#FFFFFF}

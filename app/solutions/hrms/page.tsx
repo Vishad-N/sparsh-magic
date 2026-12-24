@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Button from '@/components/Button';
+import TrialPopup from '@/components/TrialPopup';
 import Finder from '@/components/hrms/Finder';
 import GainExplorer from '@/components/hrms/GainExplorer';
 import HeroLife from '@/components/hrms/HeroLife';
@@ -274,6 +275,14 @@ export default function HrmsPage() {
       <Plans product="hrms" plans={hrmsPlans} plain />
 
       <RequestSection logo="/brand/ahrms/ahrms-tile.png" product={hrmsLeadProduct} plans={hrmsPlans} feedbackHref={`${hrmsPath}/feedback`} />
+
+      <TrialPopup
+        product={hrmsName}
+        logo="/brand/ahrms/ahrms-tile.png"
+        title="Your Business Will Grow. Will Your People Management Take That Forward?"
+        points={hrmsOutcomes.cards.slice(0, 3).map((c) => c.outcome)}
+        plans={hrmsPlans}
+      />
     </>
   );
 }

@@ -6,6 +6,7 @@ import '@/styles/pages.css';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import SiteEffects from '@/components/SiteEffects';
+import Clarity from '@/components/Clarity';
 import { JsonLd } from '@/components/Blocks';
 import { founder, site } from '@/lib/data';
 
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <SiteEffects />
+        <Clarity />
       </body>
     </html>
   );

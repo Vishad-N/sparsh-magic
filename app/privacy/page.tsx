@@ -3,6 +3,7 @@ import { PageHero } from '@/components/Blocks';
 import { site } from '@/lib/data';
 import Backdrop from '@/components/Backdrop';
 import { bd } from '@/lib/backdrops';
+import { clarityId } from '@/lib/clarity';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -32,8 +33,29 @@ export default function PrivacyPage() {
           <p>
             You can ask us to see, correct or delete your information at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
-          <h2>Cookies</h2>
-          <p>This website does not use advertising or tracking cookies.</p>
+          {clarityId ? (
+            <>
+              <h2>Website analytics</h2>
+              <p>
+                We use Microsoft Clarity to understand how visitors use this website, so that we can improve it and our services. Clarity records interactions such as clicks, scrolling,
+                mouse movement and pages visited, along with device, browser and approximate location information, and shows them to us as heatmaps and session replays.
+              </p>
+              <h2>Cookies</h2>
+              <p>
+                Microsoft Clarity uses first-party and third-party cookies and similar technologies to collect this information. Microsoft processes it and may also use it for its own
+                purposes, including advertising, as described in the{' '}
+                <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">
+                  Microsoft Privacy Statement
+                </a>
+                . You can block or delete cookies in your browser settings.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>Cookies</h2>
+              <p>This website does not use advertising or tracking cookies.</p>
+            </>
+          )}
           <p className="byline">This is a summary policy and should be reviewed by the Sparsh Magic team before publication.</p>
         </div>
       </section>

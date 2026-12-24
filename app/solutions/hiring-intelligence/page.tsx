@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Button from '@/components/Button';
+import TrialPopup from '@/components/TrialPopup';
 import Benefits from '@/components/hiring/Benefits';
 import BeforeAfter from '@/components/hiring/BeforeAfter';
 import Dashboard from '@/components/hiring/Dashboard';
@@ -8,7 +9,7 @@ import HeroDashboard from '@/components/hiring/HeroDashboard';
 import Journey from '@/components/hiring/Journey';
 import PbtForm from '@/components/pbtaas/PbtForm';
 import Plans from '@/components/pbtaas/Plans';
-import { hiringDashboard, hiringPath, hiringPlans } from '@/lib/hiring';
+import { hiringBenefits, hiringDashboard, hiringPath, hiringPlans } from '@/lib/hiring';
 
 export const metadata: Metadata = {
   title: 'E-Recruiter: PRO-fit hiring intelligence',
@@ -105,6 +106,14 @@ export default function HiringPage() {
           <PbtForm kind="trial" product="E-Recruiter" plans={hiringPlans} />
         </div>
       </section>
+
+      <TrialPopup
+        product="E-Recruiter"
+        logo="/brand/erecruiter/erecruiter-tile.svg"
+        title="Hire the right candidate for the right role, with clarity and confidence"
+        points={hiringBenefits.slice(0, 3).map((b) => b.title)}
+        plans={hiringPlans}
+      />
     </>
   );
 }

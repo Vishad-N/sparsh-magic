@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
+import { sendToCrm } from '@/lib/crm';
 import { problemGroups, problems } from '@/lib/pbtaas-problems';
 import { solutions } from '@/lib/pbtaas-solutions';
 
@@ -88,6 +89,22 @@ export async function POST(req: Request) {
       console.error('[diagnostic] webhook delivery failed', err);
     }
   }
+
+  if (
+    await sendToCrm({
+      name,
+      phone,
+      email,
+      title: 'PBTaaS diagnostic',
+      sales: true,
+      details: [
+        ['Business', business],
+        ['Start with', startArea],
+        ['Problems', answered.map((a) => `${a.n}. ${a.area}: ${a.problem}`).join('; ')],
+      ],
+    })
+  )
+    saved = true;
 
   // Local development with nothing configured: log it so the flow can still be tried.
   if (!saved && !db && !hook && process.env.NODE_ENV !== 'production') {
