@@ -22,7 +22,7 @@ import ResultsBand from '@/components/home/ResultsBand';
 import Matrix from '@/components/home/Matrix';
 import ProfitWord from '@/components/home/ProfitWord';
 import { clients } from '@/lib/clients';
-import { industries as floors, founder, stats } from '@/lib/data';
+import { industries as floors, stats } from '@/lib/data';
 import { faqs, industries, riskStats, secrets, testimonials, toolIds, toolLogos, tools } from '@/lib/group';
 import '@/styles/home.css';
 import '@/styles/group.css';
@@ -65,7 +65,8 @@ export default function Home() {
     ));
 
   return (
-    <>
+    // one typeface across the whole page, see home-order.css
+    <div className={`home-type ${inter.variable}`}>
       {/* the opening scan, then the hero it opens onto */}
       <Boot industries={industries} />
       <div className={`hm hm-top ${inter.variable}`}>
@@ -74,7 +75,9 @@ export default function Home() {
         <HeroLines />
         <div className="hm-wrap hm-hero-grid">
           <div>
-            <p className="hm-eyebrow">Hiring · HR · Productivity · Growth</p>
+            <p className="hm-eyebrow">
+              <b>MSME founders</b> Team first. Then growth.
+            </p>
             <h1>
               <span className="hm-h1-lead">Are you sure that you are not risking crores?</span> Planning Growth Without a Capable Team and <ProfitWord word="System" tail="" end="?" />
             </h1>
@@ -383,37 +386,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* founder and proof */}
-      <section className="hm-sec" aria-labelledby="founder-h">
+      {/* what owners say */}
+      <section className="hm-sec" aria-label="What owners say">
         <div className="hm-wrap">
-          <h2 id="founder-h">The face behind Sparsh</h2>
-          <div className="hm-proof" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
-            <div className="hm-glass hm-founder rv">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/rupak-aich.jpg" alt={founder.name} width={160} height={160} loading="lazy" />
-              <div>
-                <h3>Rupak Aich</h3>
-                <p>India’s Team Productivity Expert and inventor of the One Page Business Dashboard. Known for permanent solutions and a deep understanding of people.</p>
-                <dl>
-                  <div>
-                    <dd>{stats.years}</dd>
-                    <dt>years inside businesses</dt>
-                  </div>
-                  <div>
-                    <dd>{stats.msmes}+</dd>
-                    <dt>founders and MSMEs</dt>
-                  </div>
-                  <div>
-                    <dd>32,000+</dd>
-                    <dt>team members analysed</dt>
-                  </div>
-                </dl>
-                <Link className="hm-link" href="/about">
-                  Read Rupak’s story
-                </Link>
-              </div>
-            </div>
-          </div>
           <div className="sg-quotes2">
             {testimonials.map((t) => (
               <blockquote className="hm-glass hm-quote rv" key={t.name}>
@@ -422,9 +397,6 @@ export default function Home() {
               </blockquote>
             ))}
           </div>
-          <ul className="hm-logos" aria-label="Client logos">
-            {logos(clients)}
-          </ul>
         </div>
       </section>
 
@@ -497,6 +469,6 @@ export default function Home() {
         secondary={{ label: 'Talk to our team', href: '/contact' }}
         quiet=".hm-hero, .an, #quiz, .hm-final, .hc-band, footer"
       />
-    </>
+    </div>
   );
 }

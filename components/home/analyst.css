@@ -1,6 +1,6 @@
 /* Hallmark · redesign (custom, brand tokens kept) · analyst hero: promise beside the person, one proof strip */
 :root{--an-bg:var(--mist);--an-card:var(--paper);--an-ink:var(--ink);--an-muted:var(--ink-3);--an-teal:var(--teal-deep);--an-rose:#9D0051;--an-mint:#5BE0BC;--an-green:#42CAA2;--an-blue:#195D9E;--an-pink:#FA0082;--an-wine:#6B0037;--an-line:rgb(7 23 34 / .12);--an-ring:rgb(12 108 126 / .28);--an-wash:rgb(66 202 162 / .18);--an-was:rgb(255 255 255 / .55);--an-white:#FFFFFF;--an-shade:rgb(7 23 34 / .25);--an-glass-teal:rgb(12 108 126 / .72);--an-glass-ink:rgb(7 23 34 / .62);--an-glass-rose:rgb(157 0 81 / .7);--an-glass-lit:rgb(255 255 255 / .5);--an-glass-edge:rgb(255 255 255 / .2);--an-glass-shade:rgb(7 23 34 / .55)}
-.an{--wait:0s;--ease:cubic-bezier(.23,1,.32,1);position:relative;isolation:isolate;overflow:clip;padding-bottom:32px;color:var(--an-ink);font-family:var(--an-face),var(--font-body)}
+.an{--wait:0s;--ease:cubic-bezier(.23,1,.32,1);position:relative;isolation:isolate;overflow:clip;padding-bottom:32px;color:var(--an-ink);font-family:var(--font-body)}
 .js:not(.boot-seen) .an{--wait:5.45s}
 .an-hero{--h:clamp(540px,calc(100svh - 72px - 64px),760px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;width:min(1200px,100% - 48px);height:var(--h);margin-inline:auto;position:relative;isolation:isolate}
 .an-hero .sky{inset:0 calc(50% - 50vw)}
@@ -10,7 +10,7 @@
 .an-copy>:nth-child(2){animation-delay:calc(var(--wait) + .15s)}
 .an-copy>:nth-child(3){animation-delay:calc(var(--wait) + .25s)}
 .an-copy>:nth-child(4){animation-delay:calc(var(--wait) + .35s)}
-.an h2{margin:0;font-family:var(--an-face),var(--font-display);font-size:clamp(36px,min(4.8vw,8.6svh),68px);font-weight:800;line-height:1.12;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
+.an h2{margin:0;font-family:var(--font-display);font-size:clamp(36px,min(4.8vw,8.6svh),68px);font-weight:800;line-height:1.12;letter-spacing:-.035em;overflow-wrap:break-word;text-wrap:balance}
 .an h2 span{position:relative;display:inline-block;white-space:nowrap;color:var(--an-rose)}
 .an h2 svg{position:absolute;left:0;bottom:-.1em;width:96%;height:.16em;fill:none;stroke:var(--an-green);stroke-width:5;stroke-linecap:round}
 .an h2 path{stroke-dasharray:1;animation:an-draw .8s calc(var(--wait) + .8s) var(--ease) both}

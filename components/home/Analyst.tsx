@@ -1,6 +1,5 @@
 'use client';
 
-import { Plus_Jakarta_Sans } from 'next/font/google';
 import Link from 'next/link';
 import { useState } from 'react';
 import Button from '@/components/Button';
@@ -8,9 +7,6 @@ import CountUp from '@/components/CountUp';
 import HeroSky from '@/components/home/HeroSky';
 import { founder, stats } from '@/lib/data';
 import './analyst.css';
-
-/* hero face only; the rest of the site keeps its own stack */
-const face = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--an-face' });
 
 const DEPTS = [
   { name: 'Sales', was: 'Depends on you', now: 'Has owners' },
@@ -26,7 +22,7 @@ export default function Analyst() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className={`an ${face.variable}${paused ? ' paused' : ''}`} aria-labelledby="an-h">
+    <section className={`an${paused ? ' paused' : ''}`} aria-labelledby="an-h">
       <div className="an-hero">
         <HeroSky />
         <div className="an-copy">

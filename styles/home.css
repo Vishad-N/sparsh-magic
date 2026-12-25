@@ -60,8 +60,8 @@
 .hm-trust span{color:var(--muted)}
 .hm-trust strong{color:var(--green-ink);font-size:18px}
 .hm-trust ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
-.hm-trust li,.hm-logos li{display:grid;place-items:center;height:52px;padding:8px;border-radius:12px;background:var(--solid)}
-.hm-trust img,.hm-logos img{max-height:40px;width:auto;object-fit:contain}
+.hm-trust li{display:grid;place-items:center;height:52px;padding:8px;border-radius:12px;background:var(--solid)}
+.hm-trust img{max-height:40px;width:auto;object-fit:contain}
 @media (min-width:980px){.hm-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 
 /* problem */
@@ -117,24 +117,12 @@
   .hm-steps li:not(:last-child)::after{content:"";position:absolute;left:100%;top:46px;width:16px;height:2px;background:var(--green)}
 }
 
-/* founder and proof */
-.hm-proof{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px}
-.hm-founder{display:flex;flex-wrap:wrap;gap:24px;padding:24px}
-.hm-founder img{width:160px;height:160px;object-fit:cover;border-radius:16px}
-.hm-founder>div{flex:1;min-width:220px}
-.hm-founder h3{font-size:24px}
-.hm-founder h3+p{font-size:14px;color:var(--muted)}
-.hm-founder dl{display:flex;flex-wrap:wrap;gap:16px 28px;margin:20px 0 8px}
-.hm-founder dd{font-size:26px;font-weight:600}
-.hm-founder dt{font-size:12px;color:var(--muted)}
+/* owner quotes */
 .hm-quote{display:flex;flex-direction:column;padding:24px}
 .hm-quote b{font-size:56px;line-height:1;letter-spacing:-.035em;color:var(--green-ink)}
 .hm-quote span{font-size:14px;color:var(--muted)}
 .hm-quote p{margin:20px 0 12px!important;font-size:17px}
 .hm-quote cite{margin-top:auto;font-style:normal;font-size:13px;color:var(--muted)}
-.hm-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:16px!important}
-.hm-logos li{height:64px}
-@media (min-width:900px){.hm-proof{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 
 /* final call */
 .hm-final{padding-bottom:96px}

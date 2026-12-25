@@ -83,7 +83,7 @@ export const toolLogos: Record<ToolId, string> = {
   hrms: '/brand/ahrms/ahrms-tile.png',
 };
 
-export const toolIds: ToolId[] = ['recruiter', 'chro', 'pbtaas', 'hrms'];
+export const toolIds: ToolId[] = ['pbtaas', 'recruiter', 'chro', 'hrms'];
 
 export const riskStats = [
   { number: '18%', label: 'Of employees in Indian companies left their jobs in 2026, nearly 1 in 5' },

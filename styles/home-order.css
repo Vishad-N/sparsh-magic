@@ -5,3 +5,9 @@
 @media (min-width:760px) and (max-width:1099px){.home-shorts .sh-card:nth-child(5){display:none}}
 /* The hero has its own short .hm wrapper, so keep only the two light pools that sat behind it. */
 .hm.hm-top::before{background:radial-gradient(640px 480px at 88% 260px,var(--pool-a),transparent 70%),radial-gradient(560px 520px at 4% 640px,var(--pool-b),transparent 70%)}
+
+/* One typeface and one heading weight down the home page. The nav and footer are shared with every page, so they keep theirs. */
+.home-type{--font-display:var(--font-home),system-ui,sans-serif;--font-body:var(--font-display);font-family:var(--font-body)}
+.home-type .an h2{font-weight:600}
+.home-type :is(.rb,.home-shorts) h2{font-size:clamp(28px,3.8vw,44px);font-weight:600;line-height:1.12;letter-spacing:-.025em}
+.home-type .rb h3{font-weight:600}

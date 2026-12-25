@@ -23,14 +23,15 @@
 .sg .btn:focus-visible{border-radius:999px}
 
 /* hero eyebrow and the four tiles under the hero */
-.hm .hm-eyebrow{margin-bottom:16px!important;font-size:14px;font-weight:600;color:var(--hm-green-ink)}
+.hm .hm-eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:20px!important;padding:5px 16px 5px 5px;border-radius:999px;background:var(--solid);box-shadow:0 0 0 1px var(--line),0 12px 28px -16px var(--hm-shadow);font-size:15px;font-weight:600;color:var(--ink)}
+.hm-eyebrow b{padding:5px 12px;border-radius:999px;background:var(--hc-rose);color:var(--hc-fg);font-size:13px;font-weight:600}
 .sg-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 auto!important}
 .sg-tile-logo{display:block;width:52px;height:52px;border-radius:13px;box-shadow:0 10px 20px -10px var(--hm-shadow);transition:transform 240ms var(--sg-ease);margin-bottom:6px}
 @media (hover:hover) and (pointer:fine){.sg-tiles>li:hover .sg-tile-logo{transform:translateY(-3px) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.sg-tile-logo{transition:none}}
 .sg-tiles>li{display:grid;grid-template-rows:auto auto 1fr auto auto;justify-items:start;gap:10px;padding:20px}
-.sg-tile-pain{font-size:14px;line-height:1.45;color:var(--muted)}
-.sg .sg-tiles h3{font-size:17px}
+.sg-tile-pain{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.sg .sg-tiles h3{font-size:18px}
 .sg-tile-name{font-size:14px;font-weight:600;color:var(--hm-green-ink)}
 @media (min-width:640px){.sg-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.sg-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -76,7 +77,7 @@
 .sg-panel-secret{font-size:14px;color:var(--ink-3)}
 .sg-panel h3{font-size:clamp(22px,2.5vw,30px);line-height:1.2;letter-spacing:-.02em;max-width:32ch}
 .sg-panel-copy>p:not([class]){color:var(--ink-2);max-width:60ch}
-.sg-panel-key{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:650;color:var(--hm-green-ink);font-variant-numeric:tabular-nums;margin-top:4px!important;margin-bottom:8px!important;text-wrap:balance}
+.sg-panel-key{font-size:clamp(22px,2.5vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:650;color:var(--hm-green-ink);font-variant-numeric:tabular-nums;margin-top:4px!important;margin-bottom:8px!important;text-wrap:balance}
 
 /* steps: five cards in the home step strip */
 .hm .hm-steps .hm-when{font-variant-numeric:tabular-nums}
