@@ -214,7 +214,7 @@ section{position:relative}
 /* ---------- Forms ---------- */
 .form{display:grid;gap:14px}
 .form-row{display:grid;gap:14px}
-.field{display:grid;gap:7px}
+.field{display:grid;gap:7px;align-content:start}
 .field label,.field .lab{font:600 13px/1.2 var(--font-display);color:var(--ink-2)}
 .field .opt{font-weight:500;color:var(--ink-3)}
 .input,.select,.textarea{width:100%;min-height:52px;padding:14px 16px;border-radius:var(--radius-sm);border:0;background:var(--paper);color:var(--ink);
@@ -223,6 +223,8 @@ section{position:relative}
 .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2334495A' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px;padding-right:40px}
 .input:hover,.select:hover,.textarea:hover{box-shadow:inset 0 0 0 1.5px rgba(46,148,160,.6)}
 .input:focus,.select:focus,.textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--teal-deep),0 0 0 4px var(--teal-soft)}
+.phone-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}
+.phone-row .select{padding-left:12px;padding-right:30px;background-position:right 10px center}
 .field-err{font-size:13px;color:#A3324A}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-status{font-size:14px;padding:12px 14px;border-radius:12px}

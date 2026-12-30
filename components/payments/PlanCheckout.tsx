@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
+import PhoneField from '@/components/PhoneField';
 import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import { formatPrice, prices, productNames, type PaidPlanId, type ProductId } from '@/lib/payments/catalog';
@@ -37,7 +38,6 @@ async function post(url: string, body: unknown) {
 const FIELDS = [
   ['name', 'Your name', 'text', 'name'],
   ['email', 'Email', 'email', 'email'],
-  ['phone', 'Phone', 'tel', 'tel'],
   ['business', 'Business name (optional)', 'text', 'organization'],
 ] as const;
 
@@ -110,6 +110,7 @@ export default function PlanCheckout({ product, plan, label }: { product: Produc
                 <input className="input" name={key} type={type} autoComplete={auto} required={key !== 'business'} />
               </label>
             ))}
+            <PhoneField name="phone" label="Phone" required />
             <IndustrySelect />
             {error && <p role="alert">{error}</p>}
             <button type="submit" className="btn btn-lime" disabled={state === 'busy'}>

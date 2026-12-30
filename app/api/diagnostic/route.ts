@@ -1,3 +1,4 @@
+import { isPhone } from '@/lib/phone';
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
 import { syncLead } from '@/lib/crm-sync';
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
 
   const errors: string[] = [];
   if (name.length < 2) errors.push('name');
-  if (!/^[+\d][\d\s-]{7,15}$/.test(phone)) errors.push('phone');
+  if (!isPhone(phone)) errors.push('phone');
   if (email && !/^\S+@\S+\.\S+$/.test(email)) errors.push('email');
   if (!yes.length) errors.push('yes');
   if (errors.length) return NextResponse.json({ ok: false, errors }, { status: 422 });

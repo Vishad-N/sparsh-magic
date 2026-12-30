@@ -3,8 +3,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const { createHmac } = require('node:crypto');
-const { accountFor, allAccounts } = require('../.test-build/config.js');
-const { startCheckout, confirmCheckout, handleWebhook } = require('../.test-build/service.js');
+const { accountFor, allAccounts } = require('../.test-build/payments/config.js');
+const { startCheckout, confirmCheckout, handleWebhook } = require('../.test-build/payments/service.js');
 
 const keys = (p, tag) => ({ [`${p}_KEY_ID`]: `id_${tag}`, [`${p}_KEY_SECRET`]: `secret_${tag}`, [`${p}_WEBHOOK_SECRET`]: `hook_${tag}` });
 const sign = (data, secret) => createHmac('sha256', secret).update(data).digest('hex');
@@ -104,4 +104,15 @@ test('a failed notification is retried by the next webhook', async () => {
   await startCheckout(customer, deps);
   await assert.rejects(handleWebhook(...hook('order.paid', { status: 'captured' }), deps));
   assert.equal(orders.get('order_1').notified_at, null);
+});
+
+test('phone numbers follow their country, and India is the default', () => {
+  const { isPhone, nationalDigits } = require('../.test-build/phone.js');
+  for (const ok of ['+91 9876543210', '+91 90000 00000', '9876543210', '+971 501234567', '+65 81234567', '+44 7911123456']) assert.ok(isPhone(ok), ok);
+  for (const bad of ['+91 987654321', '+91 98765432100', '987654321', '+971 5012345678', '+65 812345678', '+999 9876543210', '45416512032lsj', '']) assert.ok(!isPhone(bad), bad);
+  assert.equal(nationalDigits('+91 98765 43210', '+91'), '9876543210');
+  assert.equal(nationalDigits('919876543210', '+91'), '9876543210');
+  assert.equal(nationalDigits('91987654321', '+91'), '9198765432'); // an extra digit does not eat the start
+  assert.equal(nationalDigits('050 123 4567', '+971'), '501234567');
+  assert.equal(nationalDigits('+971 50 123 4567', '+971'), '501234567');
 });

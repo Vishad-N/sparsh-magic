@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
+import PhoneField from '@/components/PhoneField';
+import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
@@ -34,7 +36,7 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
     e.preventDefault();
     const next: typeof errors = {};
     if (v.name.trim().length < 2) next.name = 'Enter your name.';
-    if (!/^[+\d][\d\s-]{7,15}$/.test(v.phone.trim())) next.phone = 'Enter a phone number we can reach.';
+    if (!isPhone(v.phone)) next.phone = phoneError(v.phone);
     if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) next.email = 'Check the email address.';
     if (feedback && !v.rating) next.rating = 'Pick a rating from 1 to 5.';
     if (feedback && v.message.trim().length < 5) next.message = 'Tell us a little about your experience.';
@@ -88,7 +90,7 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
     <form className="form" onSubmit={submit} noValidate>
       <div className="form-row">
         {field('name', 'Your name', 'text', 'name')}
-        {field('phone', 'Phone or WhatsApp', 'tel', 'tel')}
+        <PhoneField id={`${kind}-phone`} label="Phone or WhatsApp" value={v.phone} error={errors.phone} onChange={(phone) => set('phone', phone)} />
       </div>
       <div className="form-row">
         {field('email', 'Email (optional)', 'email', 'email')}

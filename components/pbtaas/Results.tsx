@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
+import PhoneField from '@/components/PhoneField';
+import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import CtaLinks from './CtaLinks';
@@ -157,7 +159,7 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
     e.preventDefault();
     const next: typeof errors = {};
     if (v.name.trim().length < 2) next.name = 'Enter your name.';
-    if (!/^[+\d][\d\s-]{7,15}$/.test(v.phone.trim())) next.phone = 'Enter a phone number we can reach.';
+    if (!isPhone(v.phone)) next.phone = phoneError(v.phone);
     if (v.email && !/^\S+@\S+\.\S+$/.test(v.email.trim())) next.email = 'Check the email address.';
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -196,7 +198,7 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
       <p>Leave your details. Our team will walk you through each problem and its solution.</p>
       <div className="rs-fields">
         {field('name', 'Your name', 'text', 'name')}
-        {field('phone', 'Phone or WhatsApp', 'tel', 'tel')}
+        <PhoneField id="rs-phone" label="Phone or WhatsApp" value={v.phone} error={errors.phone} onChange={(phone) => setV((s) => ({ ...s, phone }))} />
         {field('email', 'Email (optional)', 'email', 'email')}
         {field('business', 'Business name (optional)', 'text', 'organization')}
         <IndustrySelect value={v.industry} onChange={(e) => setV((s) => ({ ...s, industry: e.target.value }))} />

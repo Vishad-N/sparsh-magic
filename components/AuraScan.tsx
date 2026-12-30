@@ -1,5 +1,7 @@
 'use client';
 
+import PhoneField from '@/components/PhoneField';
+import { isPhone, phoneError } from '@/lib/phone';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { attribution } from '@/lib/attribution';
 import { levels, pillars, waLink } from '@/lib/data';
@@ -46,7 +48,7 @@ export default function AuraScan() {
   const validate = () => {
     const e: typeof errors = {};
     if (contact.name.trim().length < 2) e.name = 'Please enter your name.';
-    if (!/^[+\d][\d\s-]{7,15}$/.test(contact.phone.trim())) e.phone = 'Please enter a valid phone number.';
+    if (!isPhone(contact.phone)) e.phone = phoneError(contact.phone);
     if (contact.email && !/^\S+@\S+\.\S+$/.test(contact.email)) e.email = 'Please check this email address.';
     if (contact.business.trim().length < 2) e.business = 'Please enter your business name.';
     setErrors(e);
@@ -283,7 +285,7 @@ export default function AuraScan() {
               <h3>Where should we send your full report?</h3>
               <div className="form-row">
                 {field('name', 'Your name', { auto: 'name' })}
-                {field('phone', 'Phone / WhatsApp', { type: 'tel', auto: 'tel' })}
+                <PhoneField label="Phone / WhatsApp" value={contact.phone} error={errors.phone} onChange={(phone) => setContact((c) => ({ ...c, phone }))} />
               </div>
               <div className="form-row">
                 {field('business', 'Business name', { auto: 'organization' })}

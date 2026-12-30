@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Button from '@/components/Button';
+import PhoneField from '@/components/PhoneField';
+import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
@@ -76,7 +78,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
     if (status === 'sending') return;
     const next: typeof errors = {};
     if (v.name.trim().length < 2) next.name = 'Enter your name.';
-    if (!/^[+\d][\d\s-]{7,15}$/.test(v.phone.trim())) next.phone = 'Enter a WhatsApp number we can reach.';
+    if (!isPhone(v.phone)) next.phone = phoneError(v.phone);
     if (v.email.trim() && !/^\S+@\S+\.\S+$/.test(v.email.trim())) next.email = 'Check the email address.';
     setErrors(next);
     const first = (Object.keys(next) as Field[])[0];
@@ -258,7 +260,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
           </div>
           <form className="form" onSubmit={submit} noValidate>
             {field('name', 'Your name', 'text', 'name', true)}
-            {field('phone', 'WhatsApp number', 'tel', 'tel', true)}
+            <PhoneField id="sg-quiz-phone" label="WhatsApp number" required value={v.phone} error={errors.phone} onChange={(phone) => set('phone', phone)} />
             {field('email', 'Email (optional)', 'email', 'email', false)}
             <IndustrySelect value={v.industry} onChange={(e) => set('industry', e.target.value)} />
             <div className="sg-hp" aria-hidden="true">

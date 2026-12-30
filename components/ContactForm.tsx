@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import Button from './Button';
+import PhoneField from '@/components/PhoneField';
+import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from './IndustrySelect';
 
 type Kind = 'contact' | 'career';
@@ -20,7 +22,7 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
   const validate = () => {
     const e: typeof errors = {};
     if (v.name.trim().length < 2) e.name = 'Please enter your name.';
-    if (!/^[+\d][\d\s-]{7,15}$/.test(v.phone.trim())) e.phone = 'Please enter a valid phone number.';
+    if (!isPhone(v.phone)) e.phone = phoneError(v.phone);
     if (kind === 'career' ? !/^\S+@\S+\.\S+$/.test(v.email) : v.email && !/^\S+@\S+\.\S+$/.test(v.email)) e.email = 'Please enter a valid email.';
     if (v.message.trim().length < 10) e.message = kind === 'career' ? 'Tell us a little about yourself.' : 'Tell us a little about what you need.';
     setErrors(e);
@@ -77,7 +79,7 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
     <form className="form" onSubmit={submit} noValidate>
       <div className="form-row">
         {input('name', 'Your name', { auto: 'name' })}
-        {input('phone', 'Phone / WhatsApp', { type: 'tel', auto: 'tel' })}
+        <PhoneField id={id('phone')} label="Phone / WhatsApp" value={v.phone} error={errors.phone} onChange={(phone) => setV((s) => ({ ...s, phone }))} />
       </div>
       <div className="form-row">
         {input('email', 'Email', { type: 'email', optional: kind !== 'career', auto: 'email' })}

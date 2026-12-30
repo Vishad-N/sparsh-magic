@@ -1,3 +1,4 @@
+import { isPhone } from '@/lib/phone';
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
 import { syncLead } from '@/lib/crm-sync';
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
   const errors: string[] = [];
   if (!TYPES.has(type)) errors.push('type');
   if (name.length < 2) errors.push('name');
-  if (!/^[+\d][\d\s-]{7,15}$/.test(phone)) errors.push('phone');
+  if (!isPhone(phone)) errors.push('phone');
   if (email && !/^\S+@\S+\.\S+$/.test(email)) errors.push('email');
   const rating = str(body.rating, 1);
   if (type === 'feedback' && !/^[1-5]$/.test(rating)) errors.push('rating');

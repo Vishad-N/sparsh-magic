@@ -1,4 +1,5 @@
 /** Checkout, confirmation and webhook logic, independent of Next.js. */
+import { isPhone } from '../phone';
 import { CURRENCY, isPaidPlan, isProduct, prices, productNames } from './catalog';
 import { accountFor, allAccounts, type Env } from './config';
 import { createOrder, fetchPayment, validCheckoutSignature, validWebhookSignature, type RazorpayPayment } from './razorpay';
@@ -21,7 +22,7 @@ export async function startCheckout(input: Record<string, unknown>, { db, env, f
   // both already checked by the order route
   const industry = str(input.industry);
   const utm = (input.utm ?? {}) as Record<string, string>;
-  if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !/^[+\d][\d\s-]{7,15}$/.test(phone)) {
+  if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !isPhone(phone)) {
     return fail(422, 'Check your name, email and phone number.');
   }
 
