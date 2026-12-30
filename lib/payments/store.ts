@@ -21,13 +21,16 @@ export type Order = {
   business: string;
 };
 
-export type NewOrder = Pick<Order, 'order_id' | 'product' | 'plan' | 'account' | 'amount' | 'currency' | 'name' | 'email' | 'phone' | 'business'>;
+export type NewOrder = Pick<Order, 'order_id' | 'product' | 'plan' | 'account' | 'amount' | 'currency' | 'name' | 'email' | 'phone' | 'business'> & {
+  industry?: string;
+  utm?: Record<string, string>;
+};
 
 export async function insertOrder(db: Db, o: NewOrder) {
   await db.query(
-    `INSERT INTO payment_orders (order_id, product, plan, account, amount, currency, name, email, phone, business)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-    [o.order_id, o.product, o.plan, o.account, o.amount, o.currency, o.name, o.email, o.phone, o.business],
+    `INSERT INTO payment_orders (order_id, product, plan, account, amount, currency, name, email, phone, business, industry, utm)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+    [o.order_id, o.product, o.plan, o.account, o.amount, o.currency, o.name, o.email, o.phone, o.business, o.industry ?? '', JSON.stringify(o.utm ?? {})],
   );
 }
 

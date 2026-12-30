@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node", "react/canary"],
+    "rootDir": "lib",
+    "outDir": ".test-build-insights",
+    "baseUrl": ".",
+    "paths": { "@/*": ["./*"] }
+  },
+  "files": [
+    "lib/insights/types.ts",
+    "lib/insights/clock.ts",
+    "lib/insights/journey.ts",
+    "lib/insights/export.ts",
+    "lib/insights/reports.ts",
+    "lib/insights/clarity-parse.ts",
+    "lib/insights/clarity-sample.ts",
+    "lib/insights/clarity.ts",
+    "lib/admin-auth.ts",
+    "lib/insights/sync.ts",
+    "lib/insights/data.ts",
+    "lib/crm-sync.ts"
+  ]
+}

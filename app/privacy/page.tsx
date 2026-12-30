@@ -20,6 +20,7 @@ export default function PrivacyPage() {
         <div className="prose wrap wrap-narrow">
           <h2>What we collect</h2>
           <p>When you fill in the AURA Scan, contact form or career form, we collect what you enter: typically your name, phone number, email, business name, and your answers to the scan questions.</p>
+          <p>We record which website or campaign brought you here, for the length of your visit, and save it with any form you send.</p>
           <h2>How we use it</h2>
           <ul>
             <li>To contact you about your enquiry, scan results or application.</li>

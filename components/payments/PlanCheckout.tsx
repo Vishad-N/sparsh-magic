@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
+import IndustrySelect from '@/components/IndustrySelect';
+import { attribution } from '@/lib/attribution';
 import { formatPrice, prices, productNames, type PaidPlanId, type ProductId } from '@/lib/payments/catalog';
 
 type Handler = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
@@ -57,7 +59,7 @@ export default function PlanCheckout({ product, plan, label }: { product: Produc
     setState('busy');
     try {
       const Razorpay = await loadCheckout();
-      const order = await post('/api/payments/order', { ...customer, product, plan });
+      const order = await post('/api/payments/order', { ...customer, product, plan, utm: attribution() });
       dialog.current?.close(); // an open modal dialog would sit above Razorpay's window
       new Razorpay({
         key: order.keyId,
@@ -108,6 +110,7 @@ export default function PlanCheckout({ product, plan, label }: { product: Produc
                 <input className="input" name={key} type={type} autoComplete={auto} required={key !== 'business'} />
               </label>
             ))}
+            <IndustrySelect />
             {error && <p role="alert">{error}</p>}
             <button type="submit" className="btn btn-lime" disabled={state === 'busy'}>
               {state === 'busy' ? 'Opening payment' : 'Continue to payment'}

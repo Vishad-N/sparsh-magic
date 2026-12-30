@@ -5,6 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .test-build
+.test-build-insights
 !.env.example
 
 # playwright-cli snapshots

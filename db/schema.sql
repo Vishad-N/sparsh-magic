@@ -46,3 +46,31 @@ ALTER TABLE leads ADD COLUMN IF NOT EXISTS rating  text  NOT NULL DEFAULT '';
 ALTER TABLE leads ADD COLUMN IF NOT EXISTS message text  NOT NULL DEFAULT '';
 -- AURA Scan answers and scores
 ALTER TABLE leads ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '{}';
+
+-- Delivery to the CRM. Empty crm_synced_at, or a crm_status behind status, means it still has to be sent.
+ALTER TABLE leads          ADD COLUMN IF NOT EXISTS crm_synced_at timestamptz;
+ALTER TABLE leads          ADD COLUMN IF NOT EXISTS crm_refusals  integer NOT NULL DEFAULT 0;
+ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS crm_status    text;
+ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS crm_refusals  integer NOT NULL DEFAULT 0;
+
+-- Industry and where the visitor came from.
+ALTER TABLE leads          ADD COLUMN IF NOT EXISTS industry text  NOT NULL DEFAULT '';
+ALTER TABLE leads          ADD COLUMN IF NOT EXISTS utm      jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS industry text  NOT NULL DEFAULT '';
+ALTER TABLE payment_orders ADD COLUMN IF NOT EXISTS utm      jsonb NOT NULL DEFAULT '{}';
+
+-- Copy of the CRM's leads for reports. The CRM stays the source of truth.
+CREATE TABLE IF NOT EXISTS crm_leads (
+  id uuid PRIMARY KEY, data jsonb NOT NULL, journey jsonb NOT NULL DEFAULT '{}',
+  pushed_contact timestamptz, updated_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm_touches (
+  id uuid PRIMARY KEY, lead_id uuid NOT NULL, at timestamptz NOT NULL,
+  member_id uuid, kind text NOT NULL, stage_from text, stage_to text
+);
+CREATE INDEX IF NOT EXISTS crm_touches_lead ON crm_touches (lead_id, at);
+CREATE TABLE IF NOT EXISTS insight_state (key text PRIMARY KEY, value jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS clarity_snapshots (
+  day date NOT NULL, dimension text NOT NULL, fetched_at timestamptz NOT NULL, on_schedule boolean NOT NULL,
+  raw jsonb NOT NULL, PRIMARY KEY (day, dimension)
+);

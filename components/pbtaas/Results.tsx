@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
+import IndustrySelect from '@/components/IndustrySelect';
+import { attribution } from '@/lib/attribution';
 import CtaLinks from './CtaLinks';
 import { waLink } from '@/lib/data';
 import type { Problem } from '@/lib/pbtaas-problems';
@@ -143,7 +145,7 @@ function Lock() {
   );
 }
 
-const empty = { name: '', phone: '', email: '', business: '', website: '' };
+const empty = { name: '', phone: '', email: '', business: '', industry: '', website: '' };
 type Key = keyof typeof empty;
 
 function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUnlock: (s: Solution[]) => void }) {
@@ -161,7 +163,7 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
     if (Object.keys(next).length) return;
     setStatus('sending');
     try {
-      onUnlock(await post({ ...v, yes }));
+      onUnlock(await post({ ...v, yes, utm: attribution() }));
     } catch {
       setStatus('error');
     }
@@ -197,6 +199,7 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
         {field('phone', 'Phone or WhatsApp', 'tel', 'tel')}
         {field('email', 'Email (optional)', 'email', 'email')}
         {field('business', 'Business name (optional)', 'text', 'organization')}
+        <IndustrySelect value={v.industry} onChange={(e) => setV((s) => ({ ...s, industry: e.target.value }))} />
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="rs-website">Website</label>

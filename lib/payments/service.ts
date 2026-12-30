@@ -18,6 +18,9 @@ export async function startCheckout(input: Record<string, unknown>, { db, env, f
   const email = str(input.email);
   const phone = str(input.phone, 20);
   const business = str(input.business);
+  // both already checked by the order route
+  const industry = str(input.industry);
+  const utm = (input.utm ?? {}) as Record<string, string>;
   if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !/^[+\d][\d\s-]{7,15}$/.test(phone)) {
     return fail(422, 'Check your name, email and phone number.');
   }
@@ -31,7 +34,7 @@ export async function startCheckout(input: Record<string, unknown>, { db, env, f
     { amount, currency: CURRENCY, receipt: `${product}-${plan}-${Date.now()}`.slice(0, 40), notes: { product, plan } },
     fetcher,
   );
-  await insertOrder(db, { order_id: order.id, product, plan, account: account.id, amount, currency: CURRENCY, name, email, phone, business });
+  await insertOrder(db, { order_id: order.id, product, plan, account: account.id, amount, currency: CURRENCY, name, email, phone, business, industry, utm });
 
   return {
     status: 200,

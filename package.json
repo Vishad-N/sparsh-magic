@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "sync:videos": "node scripts/sync-youtube.mjs",
     "db:setup": "node scripts/db-setup.mjs",
-    "test:payments": "tsc -p tsconfig.test.json && node --test tests/payments.test.cjs"
+    "test:payments": "tsc -p tsconfig.test.json && node --test tests/payments.test.cjs",
+    "test:insights": "tsc -p tsconfig.insights-test.json && node --test tests/insights.test.cjs"
   },
   "dependencies": {
     "next": "^14.2.25",

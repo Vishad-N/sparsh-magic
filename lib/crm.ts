@@ -1,95 +1,113 @@
 /**
- * Copies website leads into Twenty CRM (https://twenty.com) over its REST API. Server only.
+ * Sends one website submission to Twenty CRM over its REST API. Server only.
  *
- * Each submission finds or creates a Person, adds a Note with everything the visitor sent and,
- * for sales enquiries, an Opportunity in the NEW stage.
- * Does nothing unless TWENTY_API_URL and TWENTY_API_KEY are set.
+ * Each submission becomes one "Website Lead" record, linked to a Person (found by phone or email,
+ * otherwise created). `submissionId` is unique in Twenty, so sending the same submission again
+ * updates its record instead of adding a second one.
  */
 
 export type CrmLead = {
+  submissionId: string;
   name: string;
   phone: string;
   email: string;
-  /** e.g. "PBTaaS contact" */
-  title: string;
-  /** false for career applications and feedback, which are not sales enquiries */
-  sales: boolean;
-  details: [string, unknown][];
+  business: string;
+  city: string;
+  formType: string;
+  product: string;
+  leadPlan: string;
+  paymentStatus?: string;
+  details: string;
+  submittedAt: string;
+  /** left out when unknown, so a resend cannot overwrite what staff chose */
+  industry?: string;
+  trafficSource?: string;
+  trafficMedium?: string;
+  utmCampaign?: string;
 };
+
+/** `rejected` means Twenty refused the data itself; anything else is worth retrying later. */
+export class CrmError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+  get rejected() {
+    return [400, 409, 422].includes(this.status);
+  }
+}
 
 export const crmConfigured = () => Boolean(process.env.TWENTY_API_URL && process.env.TWENTY_API_KEY);
 
-async function call(path: string, body?: unknown): Promise<any> {
+async function call(path: string, signal: AbortSignal, body?: unknown): Promise<any> {
   const res = await fetch(`${process.env.TWENTY_API_URL!.replace(/\/+$/, '')}/rest/${path}`, {
     method: body ? 'POST' : 'GET',
-    headers: { Authorization: `Bearer ${process.env.TWENTY_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `Bearer ${process.env.TWENTY_API_KEY}`,
+      'Content-Type': 'application/json',
+      // only needed when the CRM is locked to your team (guide, step 9)
+      ...(process.env.TWENTY_SITE_KEY && { 'X-Site-Key': process.env.TWENTY_SITE_KEY }),
+    },
     body: body ? JSON.stringify(body) : undefined,
     cache: 'no-store',
-    // the visitor is waiting on this request
-    signal: AbortSignal.timeout(5000),
+    signal,
   });
-  if (!res.ok) throw new Error(`Twenty ${path.split('?')[0]} responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) throw new CrmError(`Twenty ${path.split('?')[0]} responded ${res.status}: ${(await res.text()).slice(0, 300)}`, res.status);
   return (await res.json()).data;
 }
 
-/** Splits a typed number into Twenty's fields. A bare 10-digit number is taken as Indian. */
-function phones(raw: string) {
-  let digits = raw.replace(/\D/g, '');
-  const indian = digits.length === 10 || (digits.length === 12 && digits.startsWith('91')) || (digits.length === 11 && digits.startsWith('0'));
-  if (indian) digits = digits.slice(-10);
-  return {
-    primaryPhoneNumber: digits,
-    primaryPhoneCallingCode: indian ? '+91' : '',
-    primaryPhoneCountryCode: indian ? 'IN' : '',
-  };
+/** Ten digits, or ten digits after 0 / 91, is an Indian number. Anything else keeps its country code. */
+function parsePhone(raw: string) {
+  const digits = raw.replace(/\D/g, '');
+  const indian = /^(?:0|91)?(\d{10})$/.exec(digits)?.[1];
+  if (indian && (!raw.startsWith('+') || digits.startsWith('91'))) {
+    return { national: indian, phones: { primaryPhoneNumber: indian, primaryPhoneCallingCode: '+91', primaryPhoneCountryCode: 'IN' } };
+  }
+  return { national: undefined, phones: { primaryPhoneNumber: `+${digits}` } };
 }
 
-async function findPerson(field: string, value: string): Promise<string | undefined> {
-  const data = await call(`people?limit=1&filter=${encodeURIComponent(`${field}[eq]:${JSON.stringify(value)}`)}`);
+async function findPerson(field: string, value: string, signal: AbortSignal): Promise<string | undefined> {
+  const data = await call(`people?limit=1&filter=${encodeURIComponent(`${field}[eq]:${JSON.stringify(value)}`)}`, signal);
   return data.people[0]?.id;
 }
 
-async function findOrCreatePerson(lead: CrmLead): Promise<string> {
-  const phone = phones(lead.phone);
+async function findOrCreatePerson(lead: CrmLead, signal: AbortSignal): Promise<string | undefined> {
+  const { national, phones } = parsePhone(lead.phone);
   const email = lead.email.toLowerCase();
   const existing =
-    (await findPerson('phones.primaryPhoneNumber', phone.primaryPhoneNumber)) ??
-    (email ? await findPerson('emails.primaryEmail', email) : undefined);
+    (national && (await findPerson('phones.primaryPhoneNumber', national, signal))) ||
+    (email && (await findPerson('emails.primaryEmail', email, signal)));
   if (existing) return existing;
 
-  const [firstName, ...rest] = lead.name.split(/\s+/);
-  const person = {
-    name: { firstName, lastName: rest.join(' ') },
-    ...(email && { emails: { primaryEmail: email } }),
-  };
-  try {
-    return (await call('people', { ...person, phones: phone })).createPerson.id;
-  } catch (err) {
-    // Twenty rejects numbers it cannot validate; the number is still in the note.
-    console.warn('[crm] person rejected with phone, retrying without', err);
-    return (await call('people', person)).createPerson.id;
+  const [firstName, ...rest] = lead.name.trim().split(/\s+/);
+  const person = { name: { firstName, lastName: rest.join(' ') }, ...(email && { emails: { primaryEmail: email } }) };
+  // Twenty refuses numbers it cannot validate. The number as typed is always on the lead itself.
+  for (const body of [{ ...person, phones }, person]) {
+    try {
+      return (await call('people', signal, body)).createPerson.id;
+    } catch (err) {
+      if (!(err instanceof CrmError && err.rejected)) throw err;
+      console.warn('[crm] person refused:', err.message);
+    }
   }
+  return undefined;
 }
 
-/** Returns true when the lead reached the CRM. Never throws. */
-export async function sendToCrm(lead: CrmLead): Promise<boolean> {
-  if (!crmConfigured()) return false;
-  try {
-    const personId = await findOrCreatePerson(lead);
-    const opportunityId: string | undefined = lead.sales
-      ? (await call('opportunities', { name: `${lead.title}: ${lead.name}`, stage: 'NEW', pointOfContactId: personId })).createOpportunity.id
-      : undefined;
+/**
+ * A later change to a submission that was already delivered. Only these fields are sent, so staff edits stay.
+ * A record that is no longer in the CRM is left alone: an upsert would make a new one with no name.
+ */
+export async function updateLead(update: Pick<CrmLead, 'submissionId' | 'paymentStatus' | 'details'>, timeout = 15_000): Promise<void> {
+  const signal = AbortSignal.timeout(timeout);
+  const filter = encodeURIComponent(`submissionId[eq]:${JSON.stringify(update.submissionId)}`);
+  const data = await call(`websiteLeads?limit=1&filter=${filter}`, signal);
+  if (!data.websiteLeads.length) return console.warn(`[crm] ${update.submissionId} is no longer in the CRM; the change was not sent`);
+  await call('websiteLeads?upsert=true', signal, update);
+}
 
-    const markdown = [['Phone', lead.phone], ['Email', lead.email], ...lead.details]
-      .filter(([, v]) => v !== undefined && v !== null && String(v).trim())
-      .map(([k, v]) => `**${k}:** ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`)
-      .join('\n\n');
-    const noteId: string = (await call('notes', { title: `Website: ${lead.title}`, bodyV2: { markdown } })).createNote.id;
-    await call('noteTargets', { noteId, targetPersonId: personId });
-    if (opportunityId) await call('noteTargets', { noteId, targetOpportunityId: opportunityId });
-    return true;
-  } catch (err) {
-    console.error('[crm] delivery failed', err);
-    return false;
-  }
+/** Throws when the lead did not reach the CRM. */
+export async function pushLead(lead: CrmLead, timeout = 15_000): Promise<void> {
+  const signal = AbortSignal.timeout(timeout);
+  const personId = await findOrCreatePerson(lead, signal);
+  // `stage` is left out on purpose: Twenty starts it at New, and a resend must not undo the sales team's work.
+  await call('websiteLeads?upsert=true', signal, { ...lead, ...(personId && { personId }) });
 }

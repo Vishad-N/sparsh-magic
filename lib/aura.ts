@@ -1,4 +1,5 @@
-import { industries, pillars, type PillarKey } from './data';
+import { pillars, type PillarKey } from './data';
+import { INDUSTRIES } from './industry';
 
 /**
  * AURA Scan: question set and scoring.
@@ -29,7 +30,7 @@ const four = (a: string, b: string, c: string, d: string): Option[] => [
 ];
 
 export const profileOptions = {
-  industry: [...industries.map((i) => i.title), 'Other'],
+  industry: INDUSTRIES,
   teamSize: ['10–25', '26–50', '51–150', '150+'],
 };
 

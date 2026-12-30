@@ -1,11 +1,9 @@
 import { isAdmin } from '@/lib/admin-auth';
+import { cell } from '@/lib/insights/export';
 import { getLeads } from '@/lib/leads';
 import { applyFilter, KINDS } from '@/lib/lead-filter';
 
 export const dynamic = 'force-dynamic';
-
-/** A cell Excel will show as text. Visitors typed these, so anything that looks like a formula is defused. */
-const cell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `\t${value}` : value).replace(/"/g, '""')}"`;
 
 /** The dashboard's current filters arrive as query parameters, so the file matches the screen. */
 export async function GET(req: Request) {

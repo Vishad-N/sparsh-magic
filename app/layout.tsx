@@ -7,6 +7,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import SiteEffects from '@/components/SiteEffects';
 import Clarity from '@/components/Clarity';
+import Attribution from '@/components/Attribution';
 import { JsonLd } from '@/components/Blocks';
 import { founder, site } from '@/lib/data';
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <SiteEffects />
         <Clarity />
+        <Attribution />
       </body>
     </html>
   );

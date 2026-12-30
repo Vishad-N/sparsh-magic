@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
-import { sendToCrm } from '@/lib/crm';
+import { syncLead } from '@/lib/crm-sync';
+import { asIndustry } from '@/lib/industry';
 import { problemGroups, problems } from '@/lib/pbtaas-problems';
 import { solutions } from '@/lib/pbtaas-solutions';
+import { cleanUtm } from '@/lib/utm';
 
 /**
  * Serves the PBTaaS diagnostic's solutions.
@@ -53,14 +55,16 @@ export async function POST(req: Request) {
   const startArea = problemGroups[inArea.indexOf(Math.max(...inArea))].en;
 
   let saved = false;
+  let row: unknown;
   const db = getDb();
   if (db) {
     try {
-      await db.query(
-        'INSERT INTO leads (product, name, phone, email, business, start_area, problems) VALUES ($1, $2, $3, $4, $5, $6, $7)',
-        ['PBTaaS', name, phone, email, business, startArea, JSON.stringify(answered)],
+      const { rows } = await db.query(
+        'INSERT INTO leads (product, name, phone, email, business, start_area, problems, industry, utm) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *',
+        ['PBTaaS', name, phone, email, business, startArea, JSON.stringify(answered), asIndustry(body.industry), JSON.stringify(cleanUtm(body.utm))],
       );
       saved = true;
+      row = rows[0];
     } catch (err) {
       console.error('[diagnostic] database insert failed', err);
     }
@@ -90,27 +94,13 @@ export async function POST(req: Request) {
     }
   }
 
-  if (
-    await sendToCrm({
-      name,
-      phone,
-      email,
-      title: 'PBTaaS diagnostic',
-      sales: true,
-      details: [
-        ['Business', business],
-        ['Start with', startArea],
-        ['Problems', answered.map((a) => `${a.n}. ${a.area}: ${a.problem}`).join('; ')],
-      ],
-    })
-  )
-    saved = true;
-
   // Local development with nothing configured: log it so the flow can still be tried.
   if (!saved && !db && !hook && process.env.NODE_ENV !== 'production') {
     console.info('[diagnostic] lead (set DATABASE_URL to store it):', { name, phone, email, business, startArea, yes });
     saved = true;
   }
+
+  if (db && row) await syncLead(db, row);
 
   if (!saved) return NextResponse.json({ ok: false, error: 'Could not save your details' }, { status: 502 });
   return NextResponse.json({ ok: true, solutions });

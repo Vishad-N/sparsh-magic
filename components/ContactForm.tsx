@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import Button from './Button';
+import IndustrySelect from './IndustrySelect';
 
 type Kind = 'contact' | 'career';
 
-const empty = { name: '', phone: '', email: '', business: '', role: '', message: '', website: '' };
+const empty = { name: '', phone: '', email: '', business: '', role: '', industry: '', message: '', website: '' };
 
 /** Contact / career application form. Posts to /api/lead. */
 export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: Kind; roles?: string[] }) {
@@ -30,7 +32,7 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
     if (!validate()) return;
     setStatus('sending');
     try {
-      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: kind, ...v }) });
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: kind, ...v, utm: attribution() }) });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('done');
     } catch {
@@ -93,6 +95,17 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
           input('business', 'Business name', { optional: true, auto: 'organization' })
         )}
       </div>
+      {kind === 'contact' && (
+        <IndustrySelect
+          label={
+            <>
+              Industry <span className="opt">(optional)</span>
+            </>
+          }
+          value={v.industry}
+          onChange={(e) => setV((s) => ({ ...s, industry: e.target.value }))}
+        />
+      )}
       <div className="field">
         <label htmlFor={id('message')}>{kind === 'career' ? 'Why Sparsh Magic? (and a link to your CV or LinkedIn)' : 'How can we help?'}</label>
         <textarea

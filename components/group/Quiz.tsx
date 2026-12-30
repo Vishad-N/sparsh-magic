@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Button from '@/components/Button';
+import IndustrySelect from '@/components/IndustrySelect';
+import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import { quiz, toolIds, toolLogos, tools } from '@/lib/group';
 import './quiz.css';
@@ -14,7 +16,7 @@ const questions = [
 ];
 
 const emptyAnswers: (number | null)[] = [null, null, null];
-const emptyFields = { name: '', phone: '', email: '', website: '' };
+const emptyFields = { name: '', phone: '', email: '', industry: '', website: '' };
 type Field = keyof typeof emptyFields;
 
 /** Three questions, then the matching tool and a short lead form. */
@@ -93,6 +95,8 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
           phone: v.phone,
           email: v.email.trim(),
           website: v.website,
+          industry: v.industry,
+          utm: attribution(),
           product: tool.leadKey,
           message: `Home quiz. Team size: ${quiz.sizes[answers[0] ?? 0]}. Hurts most: ${pain.label}. Next 12 months: ${quiz.goals[answers[2] ?? 0]}. Suggested tool: ${tool.name}.`,
         }),
@@ -256,6 +260,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
             {field('name', 'Your name', 'text', 'name', true)}
             {field('phone', 'WhatsApp number', 'tel', 'tel', true)}
             {field('email', 'Email (optional)', 'email', 'email', false)}
+            <IndustrySelect value={v.industry} onChange={(e) => set('industry', e.target.value)} />
             <div className="sg-hp" aria-hidden="true">
               <label htmlFor="sg-quiz-website">Website</label>
               <input id="sg-quiz-website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set('website', e.target.value)} />

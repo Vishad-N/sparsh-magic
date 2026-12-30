@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/payments/db';
-import { sendToCrm } from '@/lib/crm';
+import { syncLead } from '@/lib/crm-sync';
+import { asIndustry } from '@/lib/industry';
+import { cleanUtm } from '@/lib/utm';
 
 /**
  * Receives AURA Scan, contact, career, product trial and trial-feedback submissions.
@@ -12,6 +14,13 @@ import { sendToCrm } from '@/lib/crm';
 
 const TYPES = new Set(['aura', 'contact', 'career', 'trial', 'feedback']);
 const str = (v: unknown, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+/** Questions only one form asks: { "Team size": "20", … }. Shown on the lead without any change here. */
+function extraFields(v: unknown): Record<string, string> | undefined {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+  const kept = Object.entries(v).slice(0, 20).map(([k, x]) => [str(k, 60), str(String(x ?? ''), 500)]).filter(([k, x]) => k && x);
+  return kept.length ? Object.fromEntries(kept) : undefined;
+}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -54,22 +63,28 @@ export async function POST(req: Request) {
     answers: type === 'aura' ? body.answers : undefined,
     scores: type === 'aura' ? body.scores : undefined,
     health: type === 'aura' && typeof body.health === 'number' ? body.health : undefined,
+    fields: extraFields(body.fields),
     receivedAt: new Date().toISOString(),
   };
 
   let saved = false;
+  let row: unknown;
   const db = getDb();
   if (db) {
     try {
-      const extra = JSON.stringify({ profile: lead.profile, answers: lead.answers, scores: lead.scores, health: lead.health });
-      await db.query(
-        `INSERT INTO leads (type, product, name, phone, email, business, city, role, plan, rating, message, details)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      const extra = JSON.stringify({ profile: lead.profile, answers: lead.answers, scores: lead.scores, health: lead.health, fields: lead.fields });
+      // the scan asks for the industry in its profile step
+      const industry = asIndustry(body.industry) || asIndustry((lead.profile as { industry?: unknown } | undefined)?.industry);
+      const { rows } = await db.query(
+        `INSERT INTO leads (type, product, name, phone, email, business, city, role, plan, rating, message, details, industry, utm)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+         RETURNING *`,
         [type, lead.product ?? '', name, phone, email, lead.business, lead.city, lead.role, lead.plan ?? '', lead.rating ?? '', lead.message,
           // a real scan is a few kilobytes; anything far larger is not one
-          extra.length < 20_000 ? extra : '{}'],
+          extra.length < 20_000 ? extra : '{}', industry, JSON.stringify(cleanUtm(body.utm))],
       );
       saved = true;
+      row = rows[0];
     } catch (err) {
       console.error('[lead] database insert failed', err);
     }
@@ -85,6 +100,7 @@ export async function POST(req: Request) {
       profile: lead.profile === undefined ? undefined : JSON.stringify(lead.profile),
       answers: lead.answers === undefined ? undefined : JSON.stringify(lead.answers),
       scores: lead.scores === undefined ? undefined : JSON.stringify(lead.scores),
+      fields: lead.fields && JSON.stringify(lead.fields),
       _subject: `New ${lead.product ? `${lead.product} ` : ''}${type.toUpperCase()} lead: ${name}${lead.business ? ` (${lead.business})` : ''}`,
     };
     try {
@@ -100,27 +116,13 @@ export async function POST(req: Request) {
     }
   }
 
-  if (
-    await sendToCrm({
-      name,
-      phone,
-      email,
-      title: `${lead.product ? `${lead.product} ` : ''}${type}`,
-      sales: type !== 'career' && type !== 'feedback',
-      details: [
-        ['Business', lead.business], ['City', lead.city], ['Role', lead.role], ['Plan', lead.plan],
-        ['Rating', lead.rating], ['Message', lead.message], ['Health score', lead.health],
-        ['Profile', lead.profile], ['Scores', lead.scores],
-      ],
-    })
-  )
-    saved = true;
-
   // Local development with nothing configured: log it so the forms can still be tried.
   if (!saved && !db && !hook && process.env.NODE_ENV !== 'production') {
     console.info('[lead] received (set DATABASE_URL to store it):', JSON.stringify(lead));
     saved = true;
   }
+  if (db && row) await syncLead(db, row);
+
   // The visitor is told it failed only if it reached neither place.
   if (!saved) return NextResponse.json({ ok: false, error: 'Delivery failed' }, { status: 502 });
 

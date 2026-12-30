@@ -3,10 +3,10 @@ import { getDb } from '@/lib/payments/db';
 import { formatPrice, productNames, type ProductId } from '@/lib/payments/catalog';
 import { KINDS, SOLUTIONS, type Kind, type Lead, type Solution } from '@/lib/lead-filter';
 
-const asSolution = (name: string): Solution => (SOLUTIONS as readonly string[]).find((s) => s === name) as Solution | undefined ?? 'General website';
+export const asSolution = (name: string): Solution => (SOLUTIONS as readonly string[]).find((s) => s === name) as Solution | undefined ?? 'General website';
 
 /** Checkout stores product ids; the forms send the names shown on the pages. */
-const checkoutSolution: Record<ProductId, Solution> = {
+export const checkoutSolution: Record<ProductId, Solution> = {
   pbtaas: 'PBTaaS',
   'virtual-chro': 'Virtual CHRO',
   'hiring-intelligence': 'E-Recruiter',
@@ -15,7 +15,16 @@ const checkoutSolution: Record<ProductId, Solution> = {
 
 const when = (d: Date) => d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
 
-function formDetails(row: any): [string, string][] {
+/** Source and campaign, for the rows that have them. */
+function arrival(row: any): [string, string][] {
+  const { source, medium, campaign } = row.utm ?? {};
+  const d: [string, string][] = [];
+  if (source || medium) d.push(['Source', [source, medium].filter(Boolean).join(' / ')]);
+  if (campaign) d.push(['Campaign', String(campaign)]);
+  return d;
+}
+
+export function formDetails(row: any): [string, string][] {
   const d: [string, string][] = [];
   const add = (label: string, value: unknown) => {
     if (value !== undefined && value !== null && String(value).trim()) d.push([label, String(value)]);
@@ -32,12 +41,11 @@ function formDetails(row: any): [string, string][] {
   // AURA Scan: these came from the browser, so check their shape before reading them
   const extra = row.details ?? {};
   add('Health score', extra.health);
-  if (extra.profile && typeof extra.profile === 'object') {
-    add('Industry', extra.profile.industry);
-    add('Team size', extra.profile.teamSize);
-  }
+  add('Industry', row.industry || extra.profile?.industry);
+  add('Team size', extra.profile?.teamSize);
   if (Array.isArray(extra.scores)) add('Pillar levels', extra.scores.map((s: any) => `${s?.pillar}: ${s?.level}`).join('\n'));
-  return d;
+  if (extra.fields && typeof extra.fields === 'object') Object.entries(extra.fields).forEach(([label, value]) => add(label, value));
+  return [...d, ...arrival(row)];
 }
 
 /** Newest first. Returns null when no database is configured. */
@@ -78,6 +86,8 @@ export async function getLeads(): Promise<Lead[] | null> {
       ['Plan', r.plan],
       ['Amount', formatPrice(r.amount)],
       ['Payment status', r.status === 'created' ? 'Not completed' : r.status],
+      ...(r.industry ? [['Industry', r.industry] as [string, string]] : []),
+      ...arrival(r),
     ],
   }));
 

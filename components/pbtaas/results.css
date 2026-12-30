@@ -22,7 +22,7 @@
 .pbt.pb .rs-form h4{font-size:22px}
 .rs-form>p{color:var(--p-muted)}
 .rs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.rs-form .input{background:var(--p-surface)}
+.rs-form .input,.rs-form .select{background:var(--p-surface)}
 .rs-done{margin-top:24px;padding:16px;border-radius:12px;background:var(--p-bg);font-weight:600}
 @media (max-width:760px){
   .dg-result{padding:20px}

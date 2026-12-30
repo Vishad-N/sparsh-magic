@@ -2,11 +2,13 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@/components/Button';
+import IndustrySelect from '@/components/IndustrySelect';
+import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import type { Plan } from '@/lib/pbtaas';
 import { Face } from './art';
 
-const empty = { name: '', phone: '', email: '', business: '', plan: 'trial', rating: '', message: '', website: '' };
+const empty = { name: '', phone: '', email: '', business: '', industry: '', plan: 'trial', rating: '', message: '', website: '' };
 type Key = keyof typeof empty;
 
 /** Trial / plan request, or end-of-trial feedback. Both post to /api/lead. */
@@ -43,7 +45,7 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...v, type: kind, product }),
+        body: JSON.stringify({ ...v, type: kind, product, utm: attribution() }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('done');
@@ -92,15 +94,18 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
         {field('email', 'Email (optional)', 'email', 'email')}
         {field('business', 'Business name (optional)', 'text', 'organization')}
       </div>
-      <div className="field">
-        <label htmlFor={`${kind}-plan`}>{feedback ? 'Plan you are interested in' : 'Plan'}</label>
-        <select id={`${kind}-plan`} className="select" value={v.plan} onChange={(e) => set('plan', e.target.value)}>
-          {plans.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
+      <div className={feedback ? undefined : 'form-row'}>
+        <div className="field">
+          <label htmlFor={`${kind}-plan`}>{feedback ? 'Plan you are interested in' : 'Plan'}</label>
+          <select id={`${kind}-plan`} className="select" value={v.plan} onChange={(e) => set('plan', e.target.value)}>
+            {plans.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        {!feedback && <IndustrySelect value={v.industry} onChange={(e) => set('industry', e.target.value)} />}
       </div>
       {feedback && (
         <fieldset aria-describedby={errors.rating ? 'rating-err' : undefined}>

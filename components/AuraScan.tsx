@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { attribution } from '@/lib/attribution';
 import { levels, pillars, waLink } from '@/lib/data';
 import { allQuestions, healthBand, profileOptions, scorePillars, steps, systemHealth, weakest, type Answers } from '@/lib/aura';
 import Button from './Button';
@@ -67,6 +68,7 @@ export default function AuraScan() {
           answers,
           scores: scores.map((s) => ({ pillar: s.name, level: s.level })),
           health,
+          utm: attribution(),
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
