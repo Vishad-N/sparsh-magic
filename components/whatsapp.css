@@ -1,0 +1,23 @@
+/* WhatsApp button, bottom right. The height it takes is --wa-clear, which other
+   bottom-anchored things (the home page card, toasts, the footer) stand clear of. */
+:root{--wa-clear:88px}
+.wa-fab{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:41;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;color:#fff;background:#0F7F43;box-shadow:0 0 0 2px #fff,0 14px 30px -10px rgb(7 23 34 / .5);transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease}
+.wa-fab svg{width:30px;height:30px;fill:currentColor}
+/* the words show on hover or keyboard focus, beside the circle, so nothing moves */
+.wa-fab span{position:absolute;right:calc(100% + 10px);padding:6px 12px;border-radius:999px;color:#fff;background:#071722;font:600 13px/1.4 var(--font-body);white-space:nowrap;opacity:0;transform:translateX(4px);pointer-events:none;transition:opacity .15s ease,transform .15s cubic-bezier(.23,1,.32,1)}
+.wa-fab:focus-visible{outline:3px solid #071722;outline-offset:4px;border-radius:999px}
+.wa-fab:focus-visible span{opacity:1;transform:none}
+.wa-fab:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){
+  .wa-fab:hover{background:#0B6B38}
+  .wa-fab:hover span{opacity:1;transform:none}
+}
+@media (max-width:560px){
+  :root{--wa-clear:76px}
+  .wa-fab{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:52px;height:52px}
+}
+/* until the screen has a clear margin beside the 1200px column, the footer's
+   last links can scroll out from under the button */
+@media (max-width:1399px){footer.foot{padding-bottom:var(--wa-clear)}}
+@media (prefers-reduced-motion:reduce){.wa-fab,.wa-fab span{transition:none}}
+@media print{.wa-fab{display:none}}

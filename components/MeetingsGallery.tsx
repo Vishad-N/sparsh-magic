@@ -150,13 +150,13 @@ export default function MeetingsGallery({ roomOnly }: { roomOnly?: boolean } = {
       <>
       <div className="mg-head">
         <span className="eyebrow">Every photo</span>
-        <h2>{meetings.length} moments with founders.</h2>
+        <h2>Moments with Founders</h2>
       </div>
       <ul className="mg-grid" role="list">
         {meetings.map((m, i) => (
           <li key={m.src} className="mg-item">
             <button type="button" onClick={() => open(i)} aria-label={`Enlarge photo ${i + 1}: ${m.alt}`}>
-              <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" loading="lazy" />
+              <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes="(max-width: 760px) 50vw, (max-width: 999px) 33vw, 320px" loading="lazy" style={{ objectPosition: m.focus }} />
             </button>
           </li>
         ))}
@@ -171,7 +171,7 @@ export default function MeetingsGallery({ roomOnly }: { roomOnly?: boolean } = {
               <Image src={meetings[lb].src} alt={meetings[lb].alt} fill sizes="100vw" style={{ objectFit: 'contain' }} priority />
             </div>
             <figcaption>
-              {lb + 1} / {meetings.length} · {meetings[lb].alt}
+              {meetings[lb].alt}
             </figcaption>
           </figure>
         )}

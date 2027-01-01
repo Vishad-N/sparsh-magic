@@ -145,7 +145,7 @@
 .dm-appr li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px;border-radius:14px;box-shadow:0 0 0 1px var(--p-line);font-size:14px;animation:dm-in .35s var(--ease-out)}
 
 /* toast */
-.ha-toast{position:fixed;left:50%;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;margin:0;padding:11px 18px;border-radius:14px;background:var(--p-deep);color:var(--p-on-deep);font-size:14px;box-shadow:0 18px 40px -12px color-mix(in srgb,var(--p-deep) 70%,transparent);opacity:0;translate:-50% 14px;pointer-events:none;transition:opacity .25s ease,translate .25s var(--ease-out)}
+.ha-toast{position:fixed;left:50%;bottom:var(--wa-clear,24px);z-index:60;display:flex;align-items:center;gap:10px;margin:0;padding:11px 18px;border-radius:14px;background:var(--p-deep);color:var(--p-on-deep);font-size:14px;box-shadow:0 18px 40px -12px color-mix(in srgb,var(--p-deep) 70%,transparent);opacity:0;translate:-50% 14px;pointer-events:none;transition:opacity .25s ease,translate .25s var(--ease-out)}
 .ha-toast[data-on="true"]{opacity:1;translate:-50% 0}
 .ha-toast .ic{color:var(--p-mint)}
 

@@ -63,11 +63,9 @@ export default function Results({ chosen, lang, startWith }: Props) {
           const s = solutionFor(p.n);
           return (
             <li key={p.n}>
-              <Walkthrough video={s?.video ?? null} title={p.en.area} />
-              <div>
-                <h4 lang={lang}>{p[lang].problem}</h4>
-                {s && (
-                  <>
+              <h4 lang={lang}>{p[lang].problem}</h4>
+              {s && (
+                <div>
                     <p>
                       <strong>What it costs you:</strong> {s.impact}
                     </p>
@@ -76,9 +74,8 @@ export default function Results({ chosen, lang, startWith }: Props) {
                         <li key={m}>{m}</li>
                       ))}
                     </ul>
-                  </>
-                )}
-              </div>
+                </div>
+              )}
             </li>
           );
         })}
@@ -108,33 +105,6 @@ export default function Results({ chosen, lang, startWith }: Props) {
         note={`Quiz: ${chosen.length} profit leak(s), start with ${startWith}`}
       />
     </>
-  );
-}
-
-/** The panel recording for one problem, or its placeholder until the client delivers it. */
-function Walkthrough({ video, title }: { video: string | null; title: string }) {
-  const youtube = video?.match(/(?:youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/)?.[1];
-  return (
-    <figure className="rs-video">
-      {youtube ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${youtube}`}
-          title={`PBTaaS walkthrough: ${title}`}
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          loading="lazy"
-        />
-      ) : video ? (
-        <video src={video} controls playsInline preload="metadata" aria-label={`PBTaaS walkthrough: ${title}`} />
-      ) : (
-        <div className="rs-soon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5.5v13l11-6.5z" />
-          </svg>
-          <span>Panel walkthrough coming soon</span>
-        </div>
-      )}
-      <figcaption>How the PBTaaS panel solves {title.toLowerCase()}</figcaption>
-    </figure>
   );
 }
 

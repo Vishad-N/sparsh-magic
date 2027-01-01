@@ -248,6 +248,7 @@ export default function VirtualChroPage() {
       <RequestSection logo="/brand/vchro/vchro-tile.png" product={vchroLeadProduct} plans={formPlans} feedbackHref={`${vchroPath}/feedback`} />
       <TrialPopup
         product="CHROxpert"
+        leadProduct={vchroLeadProduct}
         logo="/brand/vchro/vchro-tile.png"
         title="Still the one whose phone rings? Give HR a system."
         points={vchroPillars.slice(0, 3).map((p) => p.outcome)}

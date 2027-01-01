@@ -5,14 +5,7 @@
  * Impact and modules are from the Solution tab of the client's sheet.
  */
 
-export type Solution = { n: number; impact: string; modules: string[]; video: string | null };
-
-/**
- * Walkthrough recordings of the PBTaaS panel, keyed by problem number (1 to 34).
- * Add each one as the client delivers it: a file in /public (for example
- * '/videos/pbtaas/01.mp4') or a YouTube link. Problems without an entry show "coming soon".
- */
-const videos: Record<number, string> = {};
+export type Solution = { n: number; impact: string; modules: string[] };
 
 const rows: [number, string, string[]][] = [
   [1, "Work is missed or duplicated; decisions and delivery are delayed.", ["Organisation hierarchy and levels", "ORM (5 Pillars)", "Core DRM–ORM Linkage", "DRM across 8 functions + analysis"]],
@@ -51,4 +44,4 @@ const rows: [number, string, string[]][] = [
   [34, "Expansion becomes difficult and operational risk increases.", ["Organisation hierarchy and levels", "Profit Building Activities", "Talent Intelligence & Organisational Effectiveness", "TNI & Training"]],
 ];
 
-export const solutions: Solution[] = rows.map(([n, impact, modules]) => ({ n, impact, modules, video: videos[n] ?? null }));
+export const solutions: Solution[] = rows.map(([n, impact, modules]) => ({ n, impact, modules }));

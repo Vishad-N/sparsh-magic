@@ -4,7 +4,10 @@
  * alt text describes the setting only. To add a photo, drop a webp in /public/meetings and
  * append a row; the first WALLS * PER_WALL landscape photos fill the 3D room.
  */
-export type Meeting = { src: string; w: number; h: number; alt: string };
+export type Meeting = { src: string; w: number; h: number; alt: string; focus?: string };
+
+/* where the faces are in the tall photos, so the even grid crops around them */
+const FOCUS: Record<string, string> = { '20': '50% 30%', '22': '50% 29%', '33': '50% 31%', '34': '50% 21%', '35': '50% 25%' };
 
 const rows: [string, number, number, string][] = [
   ['01', 1100, 619, 'Sparsh Magic team members at a client event, exchanging an award'],
@@ -44,7 +47,7 @@ const rows: [string, number, number, string][] = [
   ['35', 619, 1100, 'Participants gathered around a whiteboard'],
 ];
 
-export const meetings: Meeting[] = rows.map(([n, w, h, alt]) => ({ src: `/meetings/${n}.webp`, w, h, alt }));
+export const meetings: Meeting[] = rows.map(([n, w, h, alt]) => ({ src: `/meetings/${n}.webp`, w, h, alt, focus: FOCUS[n] }));
 
 export const WALLS = 6;
 export const PER_WALL = 4;

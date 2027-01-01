@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Button from '@/components/Button';
-import { problemGroups, problems } from '@/lib/pbtaas-problems';
+import { problemGroups, problems, quizQuestions } from '@/lib/pbtaas-problems';
 import LeakMap from './LeakMap';
 import Results from './Results';
 import './profit.css';
@@ -10,8 +10,10 @@ import './diagnostic.css';
 
 type Lang = 'en' | 'hi';
 
+const groups = problemGroups.map((g) => ({ ...g, items: quizQuestions.filter((n) => g.items.includes(n)) }));
 /** Question order: area by area. */
-const order = problemGroups.flatMap((g, area) => g.items.map((n) => ({ n, area })));
+const order = groups.flatMap((g, area) => g.items.map((n) => ({ n, area })));
+const total = order.length;
 
 const words = {
   en: { yes: 'Yes, that’s us', no: 'No, we’re fine', think: 'Ask yourself', back: 'Previous', skip: 'Skip' },
@@ -30,12 +32,12 @@ export default function Diagnostic() {
   const p = problems[n - 1];
   const t = words[lang];
   const chosen = problems.filter((q) => answers[q.n]);
-  const counts = problemGroups.map((g) => g.items.filter((i) => answers[i]).length);
+  const counts = groups.map((g) => g.items.filter((i) => answers[i]).length);
   const answered = Object.keys(answers).length;
-  const done = answered === problems.length;
+  const done = answered === total;
   const inArea = order.filter((q) => q.area === area);
   // "Start here" = the area with the most "yes" answers.
-  const first = problemGroups[counts.indexOf(Math.max(...counts))];
+  const first = groups[counts.indexOf(Math.max(...counts))];
   // the two open solutions come from that area
   const ranked = [...chosen].sort((a, b) => Number(first.items.includes(b.n)) - Number(first.items.includes(a.n)));
 
@@ -67,7 +69,7 @@ export default function Diagnostic() {
     <section className="pbt-sec pbt-fieldsec" id="check">
       <div className="wrap">
         <h2>Check your department profit score</h2>
-        <p className="pbt-lead">One question at a time, yes or no. See your results whenever you like.</p>
+        <p className="pbt-lead">Ten quick questions, yes or no. See your results whenever you like.</p>
 
         <div className="dg">
           <div className="dg-map">
@@ -77,7 +79,7 @@ export default function Diagnostic() {
             </p>
             <LeakMap counts={counts} active={area} onPick={jump} />
             <div className="dg-areas" role="group" aria-label="Problem areas">
-              {problemGroups.map((g, i) => {
+              {groups.map((g, i) => {
                 const seen = g.items.filter((q) => answers[q] !== undefined).length;
                 return (
                   <button key={g.en} type="button" lang={lang} aria-pressed={area === i} onClick={() => jump(i)}>
@@ -95,7 +97,7 @@ export default function Diagnostic() {
           <div className="dg-ask">
             <div className="dg-head">
               <p>
-                <span lang={lang}>{problemGroups[area][lang]}</span>, question {inArea.findIndex((q) => q.n === n) + 1} of {inArea.length}
+                <span lang={lang}>{groups[area][lang]}</span>, question {inArea.findIndex((q) => q.n === n) + 1} of {inArea.length}
               </p>
               <div className="dg-lang" role="group" aria-label="Language">
                 {(['en', 'hi'] as Lang[]).map((l) => (
@@ -134,11 +136,11 @@ export default function Diagnostic() {
             </div>
 
             <div className="dg-foot">
-              <div className="dg-progress" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={problems.length} aria-valuenow={answered}>
-                <i style={{ transform: `scaleX(${answered / problems.length})` }} />
+              <div className="dg-progress" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered}>
+                <i style={{ transform: `scaleX(${answered / total})` }} />
               </div>
               <p>
-                {done ? (chosen.length ? 'All answered. Your results are ready.' : 'All answered. No leaks found.') : `${answered} of ${problems.length} answered`}
+                {done ? (chosen.length ? 'All answered. Your results are ready.' : 'All answered. No leaks found.') : `${answered} of ${total} answered`}
               </p>
               <Button variant="lime" disabled={!chosen.length} onClick={reveal}>
                 See my results

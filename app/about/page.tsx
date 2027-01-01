@@ -22,7 +22,6 @@ export default function AboutPage() {
           name: founder.name,
           jobTitle: founder.title,
           worksFor: { '@type': 'Organization', name: site.name },
-          email: site.founderEmail,
         }}
       />
       <PageHero

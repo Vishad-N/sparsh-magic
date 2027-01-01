@@ -4,9 +4,11 @@ import '@/styles/base.css';
 import '@/styles/components.css';
 import '@/styles/pages.css';
 import Nav from '@/components/Nav';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import Footer from '@/components/Footer';
 import SiteEffects from '@/components/SiteEffects';
 import Clarity from '@/components/Clarity';
+import MetaPixel from '@/components/MetaPixel';
 import Attribution from '@/components/Attribution';
 import { JsonLd } from '@/components/Blocks';
 import { founder, site } from '@/lib/data';
@@ -76,8 +78,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <SiteEffects />
         <Clarity />
+        <MetaPixel />
         <Attribution />
       </body>
     </html>

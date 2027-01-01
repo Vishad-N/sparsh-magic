@@ -4,6 +4,7 @@ import { site } from '@/lib/data';
 import Backdrop from '@/components/Backdrop';
 import { bd } from '@/lib/backdrops';
 import { clarityId } from '@/lib/clarity';
+import { anyPixel } from '@/lib/pixels';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -52,9 +53,20 @@ export default function PrivacyPage() {
               </p>
             </>
           ) : (
+            !anyPixel && (
+              <>
+                <h2>Cookies</h2>
+                <p>This website does not use advertising or tracking cookies.</p>
+              </>
+            )
+          )}
+          {anyPixel && (
             <>
-              <h2>Cookies</h2>
-              <p>This website does not use advertising or tracking cookies.</p>
+              <h2>Advertising measurement</h2>
+              <p>
+                Our home page and solution pages use the Meta Pixel to measure how our advertisements perform. It can set cookies and tells Meta that a page was viewed, along with
+                device and browser information. You can block or delete cookies in your browser settings, and manage ad preferences in your Meta account.
+              </p>
             </>
           )}
           <p className="byline">This is a summary policy and should be reviewed by the Sparsh Magic team before publication.</p>

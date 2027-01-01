@@ -13,6 +13,12 @@ export const problemGroups: { en: string; hi: string; items: number[] }[] = [
   {"en": "Systems and growth", "hi": "सिस्टम और विस्तार", "items": [26, 29, 30, 31, 32, 33, 34]},
 ];
 
+/**
+ * The ten the quiz asks: the client wants only the common ones that hold attention.
+ * Order matters within an area, and the first is the opening question.
+ */
+export const quizQuestions = [5, 3, 2, 23, 6, 9, 25, 18, 31, 34];
+
 export const problems: Problem[] = [
   {"n": 1, "en": {"area": "Role clarity", "problem": "My team is unclear about who is responsible for what.", "question": "If a customer complaint comes in, can you identify the person responsible within one hour?"}, "hi": {"area": "भूमिका की स्पष्टता", "problem": "मेरी टीम को यह स्पष्ट नहीं है कि किस काम की जिम्मेदारी किसकी है।", "question": "यदि ग्राहक की कोई शिकायत आती है, तो क्या आप एक घंटे के भीतर जिम्मेदार व्यक्ति की पहचान कर सकते हैं?"}},
   {"n": 2, "en": {"area": "Department ownership", "problem": "I have HODs, but no department runs independently without me.", "question": "Which department would achieve its targets next week if you did not call or follow up?"}, "hi": {"area": "विभागीय स्वामित्व", "problem": "मेरे पास विभागाध्यक्ष (HOD) हैं, लेकिन मेरी अनुपस्थिति में कोई भी विभाग स्वतंत्र रूप से काम नहीं करता।", "question": "यदि आप फोन करके या फॉलो-अप किए बिना रहें, तो अगले सप्ताह कौन-सा विभाग अपने लक्ष्य हासिल कर पाएगा?"}},

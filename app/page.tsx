@@ -19,7 +19,7 @@ import Floors from '@/components/home/Floors';
 import HeroLines from '@/components/home/HeroLines';
 import HeroStage from '@/components/home/HeroStage';
 import ResultsBand from '@/components/home/ResultsBand';
-import Matrix from '@/components/home/Matrix';
+import Stages from '@/components/home/Stages';
 import ProfitWord from '@/components/home/ProfitWord';
 import { clients } from '@/lib/clients';
 import { industries as floors, stats } from '@/lib/data';
@@ -38,6 +38,10 @@ export const metadata: Metadata = {
 };
 
 const CTA = 'Find My Team’s Growth Gap. Free.';
+
+/* hidden on request: the five-habits section and the question that leads into it */
+const SHOW_HABITS = false;
+const SHOW_SCORECARD = false;
 
 const CHASE = [
   ['09:12', 'Dispatch for Sharma order gone?', false],
@@ -226,30 +230,32 @@ export default function Home() {
               </div>
               <LossCalc />
             </div>
-            <p className="sg-bridge">So what do the companies that never stop growing do differently?</p>
+            {SHOW_HABITS && <p className="sg-bridge">So what do the companies that never stop growing do differently?</p>}
           </div>
         </section>
 
-        <section className="sg-sec" id="secret" aria-labelledby="secret-h">
-          <div className="sg-wrap">
-            <div className="sg-head">
-              <h2 id="secret-h">What Great Profitable Brands Do Differently With People.</h2>
-              <p>Decades of research on companies that keep growing point to the same five habits. None of them is about products. All of them are about people.</p>
+        {SHOW_HABITS && (
+          <section className="sg-sec" id="secret" aria-labelledby="secret-h">
+            <div className="sg-wrap">
+              <div className="sg-head">
+                <h2 id="secret-h">What Great Profitable Brands Do Differently With People.</h2>
+                <p>Decades of research on companies that keep growing point to the same five habits. None of them is about products. All of them are about people.</p>
+              </div>
+              <ol className="sg-secrets">
+                {secrets.map((s, i) => (
+                  <li key={s.title}>
+                    <span aria-hidden="true">{i + 1}</span>
+                    <HabitViz index={i} />
+                    <h3>{s.title}</h3>
+                    <p>{s.found}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="sg-pull">These aren’t secrets of big companies. They are habits any company can build, if it has the right system.</p>
+              <p className="sg-bridge">Sparsh turns each of these habits into a tool you can use today.</p>
             </div>
-            <ol className="sg-secrets">
-              {secrets.map((s, i) => (
-                <li key={s.title}>
-                  <span aria-hidden="true">{i + 1}</span>
-                  <HabitViz index={i} />
-                  <h3>{s.title}</h3>
-                  <p>{s.found}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="sg-pull">These aren’t secrets of big companies. They are habits any company can build, if it has the right system.</p>
-            <p className="sg-bridge">Sparsh turns each of these habits into a tool you can use today.</p>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
 
       <HomeCta title="People leaving is a cost you can cut." text="Start with the problem that hurts most. 3 questions, no payment needed." action="Find Where We Lose Money" />
@@ -257,9 +263,9 @@ export default function Home() {
       {/* framework */}
       <section className="hm-sec" id="matrix" aria-labelledby="matrix-h">
         <div className="hm-wrap">
-          <h2 id="matrix-h">7 pillars, 7 levels, one climb</h2>
-          <p className="hm-lead">Pick a pillar, then a level, to see what it asks of your team</p>
-          <Matrix />
+          <h2 id="matrix-h" className="yb-h">Your business today?</h2>
+          <p className="hm-lead">Pick the step that sounds like you, and see what changes at the next one.</p>
+          <Stages />
           <p className="hm-more">
             <Link className="hm-link" href="/framework">
               Read the full framework
@@ -268,7 +274,7 @@ export default function Home() {
         </div>
       </section>
 
-      <HomeCta title="Which level is your team on today?" text="Three questions show where your climb should start." action="Check My Team’s Level" />
+      <HomeCta title="Which step is your business on today?" text="Three questions show where your climb should start." action="Find My Next Step" />
 
       <div className="sg">
         <section className="sg-sec" id="tools-detail" aria-labelledby="tools-h">
@@ -371,20 +377,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* industries */}
-      <section className="hm-sec" aria-labelledby="ind-h">
-        <div className="hm-wrap">
-          <h2 id="ind-h">Your floor, on one scorecard</h2>
-          <p className="hm-lead">{industries.join(' · ')}</p>
-          <Floors />
-          <p className="hm-note">Example figures, not client data</p>
-          <p className="hm-more">
-            <Link className="hm-link" href="/industries">
-              All industries
-            </Link>
-          </p>
-        </div>
-      </section>
+      {/* industries: hidden at the client's request; set SHOW_SCORECARD to true to bring it back */}
+      {SHOW_SCORECARD && (
+        <section className="hm-sec" aria-labelledby="ind-h">
+          <div className="hm-wrap">
+            <h2 id="ind-h">Your floor, on one scorecard</h2>
+            <p className="hm-lead">{industries.join(' · ')}</p>
+            <Floors />
+            <p className="hm-note">Example figures, not client data</p>
+            <p className="hm-more">
+              <Link className="hm-link" href="/industries">
+                All industries
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* what owners say */}
       <section className="hm-sec" aria-label="What owners say">

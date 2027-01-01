@@ -16,8 +16,7 @@ export const site = {
   heroSub:
     'No more chasing teams. No more daily instructions. Just smooth systems, focused execution and founder freedom.',
   email: 'info@sparshmagic.com',
-  founderEmail: 'rupak@sparshmagic.com',
-  phones: ['+91 96309 21905', '+91 90390 09180', '+91 91099 04752'],
+  phones: ['+91 96309 21905'],
   /** Number used for WhatsApp links (digits only, with country code). */
   whatsapp: '919630921905',
   locations: [

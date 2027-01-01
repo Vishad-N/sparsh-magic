@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Divider from '@/components/Divider';
 import MeetingsGallery from '@/components/MeetingsGallery';
 import { CtaBand, PageHero } from '@/components/Blocks';
-import { meetings } from '@/lib/meetings';
 
 export const metadata: Metadata = {
   title: 'Client Meetings Gallery',
@@ -23,7 +22,7 @@ export default function MeetingsPage() {
             <span className="purple">where the work starts.</span>
           </>
         }
-        lead={`${meetings.length} photos from expo floors, leadership programmes and founder workshops. Turn the room, or tap any photo to enlarge it.`}
+        lead="Photos from expo floors, leadership programmes and founder workshops. Turn the room, or tap any photo to enlarge it."
       />
 
       <section className="sec-tight" style={{ paddingTop: 0 }}>

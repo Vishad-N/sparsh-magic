@@ -64,8 +64,6 @@ export default function ContactPage() {
               <div>
                 <h2>Email</h2>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
-                <a href={`mailto:${site.founderEmail}`}>{site.founderEmail}</a>
-                <small>For founder enquiries</small>
               </div>
             </div>
             {site.locations.map((l) => (

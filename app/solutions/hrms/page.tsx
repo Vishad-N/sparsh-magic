@@ -278,6 +278,7 @@ export default function HrmsPage() {
 
       <TrialPopup
         product={hrmsName}
+        leadProduct={hrmsLeadProduct}
         logo="/brand/ahrms/ahrms-tile.png"
         title="Your Business Will Grow. Will Your People Management Take That Forward?"
         points={hrmsOutcomes.cards.slice(0, 3).map((c) => c.outcome)}

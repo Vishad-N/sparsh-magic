@@ -1,0 +1,168 @@
+/* Four-step staircase, light to navy. Phone: the stairs widen downwards and the
+   chosen step opens under itself. Wide screens: the stairs rise left to right. */
+.yb{--navy:#13294B;--hot:var(--magenta-deep,#C9006D);--gap:14px;border:0;margin:28px 0 0;padding:0;min-width:0}
+.yb legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hm h2.yb-h{color:var(--magenta-deep,#C9006D)}
+.yb .s0{--tile:#E6EDF8;--on:var(--navy);--mb:var(--navy);--ic:#fff}
+.yb .s1{--tile:#C8D8EF;--on:var(--navy);--mb:var(--navy);--ic:#fff}
+.yb .s2{--tile:#2A5A9B;--on:#fff;--mb:#fff;--ic:#2A5A9B}
+.yb .s3{--tile:var(--navy);--on:#fff;--mb:#fff;--ic:var(--navy)}
+
+.yb-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.yb-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.yb-item>input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0}
+
+/* ---------- the steps ---------- */
+.yb-step{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(128px,40%,240px);grid-template-areas:"medal art" "label art";align-content:center;align-items:center;column-gap:12px;row-gap:10px;width:calc(100% - (3 - var(--n)) * 10px);min-height:148px;padding:16px;border-radius:20px;background:var(--tile);color:var(--on);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease),box-shadow .2s ease,width .25s var(--ease)}
+.yb-step:active{transform:scale(.985)}
+.yb input:checked+.yb-step{box-shadow:0 0 0 3px var(--solid),0 0 0 6px var(--hot),0 18px 32px -20px var(--navy);width:100%}
+.yb input:focus-visible+.yb-step{outline:3px solid var(--hm-ink);outline-offset:9px}
+.yb-medal{grid-area:medal;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--mb);box-shadow:0 8px 18px -10px rgb(19 41 75 / .6)}
+.yb-medal svg{width:28px;height:28px;overflow:visible;fill:var(--ic)}
+.yb-medal .stroke{fill:none;stroke:var(--ic);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.yb-medal .sprig{fill:none;stroke:var(--ic);stroke-width:2;stroke-linecap:round}
+.yb-medal .cut{stroke:var(--mb);stroke-width:3}
+.yb-medal .on-cut{fill:none;stroke:var(--mb);stroke-width:3;stroke-linecap:round}
+.yb-label{grid-area:label;display:grid;gap:3px;min-width:0}
+.yb-label small{font-size:12px;font-weight:600}
+.yb-label b{font-size:17px;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.yb-label i{font-style:normal;font-size:13px;line-height:1.4}
+.yb-here{position:absolute;top:10px;right:10px;padding:5px 10px;border-radius:99px;background:var(--hot);color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(-4px) scale(.95);transition:opacity .2s ease,transform .2s var(--ease)}
+.yb input:checked+.yb-step .yb-here{opacity:1;transform:none}
+
+/* the pictures */
+.yb-mini{grid-area:art;width:100%;height:auto;max-height:128px;align-self:center;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.yb-mini .box{fill:#fff}
+.yb-mini .man{fill:var(--navy)}
+.yb-mini .rule{stroke:var(--navy);stroke-width:2.5}
+.yb-mini .ln{stroke:var(--on);stroke-width:2;opacity:.6}
+.yb-mini .dash{stroke-dasharray:3 6}
+.yb-mini .soft{opacity:.35}
+.yb-mini .hot{fill:var(--hot)}
+.yb-mini .trend{stroke:var(--hot);stroke-width:4.5}
+.yb-mini .good{fill:#0F8A5F}
+.yb-mini .tick{stroke:#fff;stroke-width:2}
+.yb-mini .sun{fill:#52DDB6;opacity:.3}
+.yb-mini .dove{fill:#fff}
+.yb-mini .sprig{fill:none;stroke:#fff;stroke-width:2}
+
+/* ---------- the detail panel ---------- */
+.yb-panel{display:none;grid-template-columns:minmax(0,1fr);overflow:hidden;margin:6px 0 14px;border-radius:24px;background:var(--solid);color:var(--ink);box-shadow:0 24px 56px -32px rgb(19 41 75 / .45),0 0 0 1px var(--line)}
+.yb input:checked+.yb-step+.yb-panel{display:grid}
+.yb-panel h4{margin:0;font:600 12.5px/1.3 var(--font);color:var(--muted)}
+
+.yb-art{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:20px;background:var(--tile);color:var(--on)}
+.yb-scene{--card:#fff;--fig:var(--navy);width:100%;max-width:420px;height:auto;margin:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.yb-scene .card{fill:var(--card)}
+.yb-scene .solid{fill:var(--fig)}
+.yb-scene>.solid,.yb-scene .yb-fly .solid{fill:var(--on)}
+.yb-scene .ink{stroke:var(--on);stroke-width:3}
+.yb-scene .yb-pop>.ink{stroke:var(--fig)}
+.yb-scene .faint{opacity:.3;stroke-width:2}
+.yb-scene .dash{stroke:var(--on);stroke-width:2;stroke-dasharray:4 7;opacity:.55}
+.yb-scene .dash-loop{stroke-width:2.5;stroke-dasharray:.025 .025}
+.yb-scene .line{stroke:var(--hot);stroke-width:5}
+.yb-scene .accent,.yb-scene .alert{fill:var(--hot)}
+.yb-scene .good{fill:#0F8A5F}
+.yb-scene .on-accent,.yb-scene .on-good{stroke:#fff;stroke-width:2.6}
+.yb-scene .yb-sun{fill:#52DDB6;opacity:.22}
+
+.yb-day{display:grid;gap:6px}
+.yb-day li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:9px 12px;border-radius:12px;background:#fff;color:var(--navy);font-size:13px;line-height:1.4}
+.yb-day time{color:var(--hm-muted);font-variant-numeric:tabular-nums}
+
+.yb-story,.yb-climb{display:flex;flex-direction:column;gap:12px;padding:24px 20px}
+.yb-count{font-size:13px;font-weight:600;color:var(--hot)}
+.yb-story h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-top:-6px!important}
+.yb-quote{font-size:18px;line-height:1.45;font-weight:500;text-wrap:balance}
+.yb-story h4{margin-top:8px}
+.yb-signs,.yb-gain{display:grid;gap:8px}
+.yb-signs li,.yb-gain li{position:relative;padding-left:24px;font-size:14px;line-height:1.5}
+.yb-signs li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:3px;background:var(--tile);box-shadow:0 0 0 2px var(--navy)}
+.yb-gain li::before{content:"";position:absolute;left:4px;top:4px;width:6px;height:11px;border:solid #07603F;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.yb-scene .sprig{fill:none}
+
+.yb-climb{background:#F6F8FC;border-top:1px solid var(--line)}
+.yb-pillars{display:flex;flex-wrap:wrap;gap:6px}
+.yb-pillars li{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 10px;border-radius:99px;border:1px dashed rgb(19 41 75 / .25);color:var(--muted);font-size:12.5px;line-height:1.2;white-space:nowrap}
+.yb-pillars li[data-on="true"]{border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.yb-pillars svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.yb-fixes{display:grid;gap:8px}
+.yb-fixes li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:13.5px;line-height:1.45}
+.yb-fixes b{font-size:12px;color:var(--hot)}
+.yb-fixes.standards{gap:0}
+.yb-fixes.standards li{grid-template-columns:112px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;border-radius:0;background:none;box-shadow:0 1px 0 var(--line)}
+.yb-go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:10px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:600;text-align:center;transition:transform .16s var(--ease),background-color .2s ease}
+.yb-go:active{transform:scale(.97)}
+
+/* ---------- phone ---------- */
+@media (max-width:639px){
+  /* the open step already has the large picture right under it */
+  .yb input:checked+.yb-step{min-height:0}
+  .yb input:checked+.yb-step .yb-mini{display:none}
+  .yb input:checked+.yb-step .yb-label{grid-column:1/-1}
+}
+/* narrow phones: the picture moves up beside the medal so the words keep the full width */
+@media (max-width:399px){
+  .yb-step{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"medal art" "label label"}
+  .yb-mini{max-height:104px;justify-self:end;max-width:186px}
+}
+
+/* ---------- tablet: two flights of two, art beside the story ---------- */
+@media (min-width:640px){
+  .yb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .yb-item{display:contents}
+  .yb-step,.yb input:checked+.yb-step{grid-column:calc(var(--c) + 1);grid-row:var(--r);align-self:end;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"medal ." "label label" "art art";grid-template-rows:auto auto 1fr;align-content:stretch;width:auto;min-height:calc(320px + var(--c) * 24px);padding:18px}
+  .yb-mini{height:100%;max-height:190px;align-self:center}
+  .yb-panel{grid-row:3;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
+  .yb-climb{grid-column:1/-1}
+}
+
+/* ---------- wide: the staircase ---------- */
+@media (min-width:980px){
+  .yb-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}
+  .yb-step,.yb input:checked+.yb-step{grid-row:1;grid-column:calc(var(--n) + 1);min-height:calc(326px + var(--n) * 34px)}
+  .yb-mini{max-height:190px}
+  .yb-medal{width:56px;height:56px}
+  .yb-medal svg{width:32px;height:32px}
+  .yb-label b{font-size:18px}
+  .yb input:checked+.yb-step{transform:translateY(-8px)}
+  .yb-panel{grid-row:2;margin:0}
+}
+@media (min-width:1080px){
+  .yb-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .yb-climb{grid-column:auto;border-top:0;border-left:1px solid var(--line)}
+}
+/* the low steps leave room above the high ones: the heading sits in it */
+@media (min-width:980px){
+  .yb{margin-top:-52px}
+  .hm #matrix h2.yb-h+.hm-lead{max-width:30ch}
+}
+@media (hover:hover) and (pointer:fine){
+  .yb input:not(:checked)+.yb-step:hover{transform:translateY(-4px);box-shadow:0 16px 28px -20px var(--navy)}
+  .yb-go:hover{background:var(--hot)}
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .yb .yb-step{transition:transform .2s var(--ease),box-shadow .2s ease,width .25s var(--ease),translate .6s var(--ease) calc(var(--n) * 70ms),opacity .4s ease calc(var(--n) * 70ms)}
+  .js .yb:not(.in) .yb-step{translate:0 28px;opacity:0}
+  .yb-pop{transform-box:fill-box;transform-origin:center;animation:yb-pop .45s var(--ease) both;animation-delay:calc(var(--n,0) * 60ms + 80ms)}
+  .yb-draw:not(.dash,.dash-loop){stroke-dasharray:1;animation:yb-draw 1.1s cubic-bezier(.77,0,.175,1) both}
+  .yb-draw:is(.dash,.dash-loop){animation:yb-fade .6s ease both;animation-delay:calc(var(--n,0) * 60ms)}
+  .yb-bar{transform-box:fill-box;transform-origin:bottom;animation:yb-grow .6s var(--ease) both;animation-delay:calc(var(--n) * 60ms)}
+  .yb-clock .hand{transform-origin:196px 150px;animation:yb-spin 1.6s cubic-bezier(.77,0,.175,1) 3 both}
+  .yb-fly{animation:yb-fly 1.3s var(--ease) .2s both}
+  .yb-sun{animation:yb-rise 1.2s var(--ease) both}
+  .yb-day li{animation:yb-in .4s var(--ease) both;animation-delay:calc(var(--n) * 90ms + 150ms)}
+  .yb-story,.yb-climb{animation:yb-in .35s var(--ease) both}
+  .js .yb:not(.in) .yb-panel *{animation-play-state:paused}
+}
+@keyframes yb-pop{from{opacity:0;transform:scale(.9)}}
+@keyframes yb-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes yb-fade{from{opacity:0}}
+@keyframes yb-grow{from{transform:scaleY(.15);opacity:0}}
+@keyframes yb-spin{to{transform:rotate(360deg)}}
+@keyframes yb-fly{from{opacity:0;transform:translate(-70px,46px)}}
+@keyframes yb-rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes yb-in{from{opacity:0;transform:translateY(8px)}}
