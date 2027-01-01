@@ -83,7 +83,7 @@ export default function Home() {
               <b>MSME founders</b> Team first. Then growth.
             </p>
             <h1>
-              <span className="hm-h1-lead">Are you sure that you are not risking crores?</span> Planning Growth Without a Capable Team and <ProfitWord word="System" tail="" end="?" />
+              <span className="hm-h1-lead">Planning Growth Without a Capable Team?</span> That’s Your Biggest Business <ProfitWord word="Risk" tail="" end="." />
             </h1>
             <p className="hm-sub">
               The companies that grow for decades build the same things: the right people, a strong culture, leaders grown from within, and a people-first system. Sparsh gives your business all four.
@@ -153,7 +153,9 @@ export default function Home() {
       {/* problem */}
       <section className="hm-sec" id="risk" aria-labelledby="risk-h">
         <div className="hm-wrap">
-          <h2 id="risk-h">Planning Growth Without a Capable Team? That’s Your Biggest Business Risk.</h2>
+          <h2 id="risk-h">
+            <span className="hm-h1-lead">Are you sure that you are not risking crores?</span> Planning Growth Without a Capable Team and System?
+          </h2>
           <p className="hm-lead">If the team isn’t built, the team’s capabilities aren’t developed, and leadership isn’t ready, thinking about growth is risky.</p>
           <p className="hm-lead">Most owners see growth as a sales problem. The bigger risk sits inside the company: people who leave, people who aren’t engaged, and leaders who aren’t ready.</p>
           <div className="hm-two">
