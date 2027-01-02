@@ -6,6 +6,7 @@ const LINKS: [string, string][] = [
   ['/admin/insights', 'Overview'],
   ['/admin/insights/journey', 'Journey'],
   ['/admin/insights/clarity', 'Website behaviour'],
+  ['/admin/insights/heatmaps', 'Heatmaps'],
   ['/admin/insights/reports', 'Reports'],
   ['/admin/leads', 'Leads'],
 ];

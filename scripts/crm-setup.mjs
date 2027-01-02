@@ -345,6 +345,7 @@ const at = (row, column, rowSpan, columnSpan) => ({ layoutMode: 'GRID', row, col
 // Twenty's frame widget refuses a host without a dot, so a local "localhost" address is written as 127.0.0.1.
 // The key opens that one page without the password, which a browser cannot ask for inside a frame. Never print this.
 const frameUrl = siteUrl && embedKey && `${siteUrl.replace(/\/\/localhost(?=[:/]|$)/, '//127.0.0.1')}/admin/insights/clarity?embed=1&key=${embedKey}`;
+const heatUrl = frameUrl && frameUrl.replace('/admin/insights/clarity?', '/admin/insights/heatmaps?');
 if (siteUrl && !embedKey) console.log('No CLARITY_EMBED_KEY: the Clarity frame is left as it is');
 
 const TABS = [
@@ -402,6 +403,12 @@ const TABS = [
     title: 'Website behaviour',
     widgets: frameUrl
       ? [{ title: 'Clarity', type: 'IFRAME', at: at(0, 0, 16, 12), configuration: { configurationType: 'IFRAME', url: frameUrl } }]
+      : [],
+  },
+  {
+    title: 'Heatmaps',
+    widgets: heatUrl
+      ? [{ title: 'Heatmaps', type: 'IFRAME', at: at(0, 0, 16, 12), configuration: { configurationType: 'IFRAME', url: heatUrl } }]
       : [],
   },
 ];
@@ -470,7 +477,7 @@ const NAV = [
   { type: 'VIEW', name: 'Leads by industry', viewId: viewNamed('Leads by industry') },
   { type: 'VIEW', name: 'Follow-up needed', viewId: viewNamed('Follow-up needed') },
   ...(siteUrl
-    ? [['Reports', 'reports'], ['Journey compliance', 'journey'], ['Website behaviour', 'clarity']]
+    ? [['Reports', 'reports'], ['Journey compliance', 'journey'], ['Website behaviour', 'clarity'], ['Heatmaps', 'heatmaps']]
         .map(([name, page]) => ({ type: 'LINK', name, link: `${siteUrl}/admin/insights/${page}` }))
     : []),
 ];

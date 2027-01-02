@@ -231,9 +231,12 @@ export default async function ClarityPage({ searchParams }: { searchParams: Reco
 
       <aside className="in-onward">
         <p>
-          <b>Heatmaps and session recordings are in Clarity.</b>
-          <span>Its data export does not include them.</span>
+          <b>Session recordings are in Clarity.</b>
+          <span>Heatmaps have their own page here, drawn from the files you download from Clarity.</span>
         </p>
+        <a className="in-btn" href={byKey ? `/admin/insights/heatmaps?embed=1&key=${encodeURIComponent(query.key!)}` : '/admin/insights/heatmaps'}>
+          View heatmaps
+        </a>
         <a className="in-btn" href={clarityId ? `https://clarity.microsoft.com/projects/view/${clarityId}/dashboard` : 'https://clarity.microsoft.com/projects'} target="_blank" rel="noreferrer">
           Open Clarity ↗
         </a>

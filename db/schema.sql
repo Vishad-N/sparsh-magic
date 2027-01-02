@@ -74,3 +74,10 @@ CREATE TABLE IF NOT EXISTS clarity_snapshots (
   day date NOT NULL, dimension text NOT NULL, fetched_at timestamptz NOT NULL, on_schedule boolean NOT NULL,
   raw jsonb NOT NULL, PRIMARY KEY (day, dimension)
 );
+
+-- Heatmap files downloaded from Clarity and uploaded on /admin/insights/heatmaps (lib/heatmap/store.ts).
+CREATE TABLE IF NOT EXISTS heatmap_files (
+  path text NOT NULL, device text NOT NULL, kind text NOT NULL, date_from date NOT NULL, date_to date NOT NULL,
+  uploaded_at timestamptz NOT NULL DEFAULT now(), data jsonb NOT NULL,
+  PRIMARY KEY (path, device, kind, date_from, date_to)
+);

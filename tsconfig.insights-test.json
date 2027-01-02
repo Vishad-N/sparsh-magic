@@ -19,6 +19,8 @@
     "lib/insights/clarity-parse.ts",
     "lib/insights/clarity-sample.ts",
     "lib/insights/clarity.ts",
+    "lib/heatmap/parse.ts",
+    "lib/heatmap/read.ts",
     "lib/admin-auth.ts",
     "lib/insights/sync.ts",
     "lib/insights/data.ts",

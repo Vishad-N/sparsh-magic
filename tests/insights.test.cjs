@@ -1046,3 +1046,16 @@ test('data: a lead whose first card was thrown away is in Act now as the card be
   const open = actNow({ leads: [root, again].map((l) => ({ lead: l, journey: journeys[l.id] })) });
   assert.deepEqual(open.map((x) => [x.lead.id, x.lead.stage, x.journey.leadId]), [['b', 'CONTACTED', 'a']]);
 });
+
+test('embed key: also opens the Heatmaps page for reading, never its upload address', () => {
+  const admin = require('../.test-build-insights/admin-auth.js');
+  const saved = process.env.CLARITY_EMBED_KEY;
+  const KEY = 'h'.repeat(32);
+  process.env.CLARITY_EMBED_KEY = KEY;
+  const q = new URLSearchParams(`embed=1&key=${KEY}`);
+  assert.equal(admin.embedKeyOf('GET', '/admin/insights/heatmaps', q), KEY);
+  assert.equal(admin.embedKeyOf('POST', '/admin/insights/heatmaps', q), null);
+  assert.equal(admin.embedKeyOf('DELETE', '/admin/insights/heatmaps', q), null);
+  assert.equal(admin.embedKeyOf('GET', '/admin/insights/heatmaps/upload', q), null);
+  process.env.CLARITY_EMBED_KEY = saved ?? '';
+});
