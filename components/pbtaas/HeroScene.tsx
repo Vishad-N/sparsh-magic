@@ -48,7 +48,7 @@ export default function HeroScene() {
       <svg
         viewBox="0 0 560 400"
         role="img"
-        aria-label={after ? 'With PBTaaS: the work is shared across the team and the owner is free' : 'Today: all the work is piled on the owner'}
+        aria-label={after ? 'With TeamXpert: the work is shared across the team and the owner is free' : 'Today: all the work is piled on the owner'}
       >
         {TEAM.map((m, i) => (
           <g key={i}>
@@ -91,12 +91,12 @@ export default function HeroScene() {
         })}
       </svg>
 
-      <div className="pbt-switch" role="group" aria-label="Compare today with PBTaaS">
+      <div className="pbt-switch" role="group" aria-label="Compare today with TeamXpert">
         <button type="button" aria-pressed={!after} onClick={() => choose(false)}>
           Today
         </button>
         <button type="button" aria-pressed={after} onClick={() => choose(true)}>
-          With PBTaaS
+          With TeamXpert
         </button>
       </div>
     </div>

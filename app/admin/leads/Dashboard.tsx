@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { applyFilter, KINDS, noFilter, SOLUTIONS, type Filter, type Lead } from '@/lib/lead-filter';
+import { applyFilter, KINDS, noFilter, SOLUTIONS, SOLUTION_LABELS, type Filter, type Lead } from '@/lib/lead-filter';
 
 const PAGE = 50;
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -36,9 +36,9 @@ export default function Dashboard({ leads, now }: { leads: Lead[]; now: number }
         </header>
 
         <div className="ld-tabs" role="group" aria-label="Filter by solution">
-          {['', ...SOLUTIONS].map((s) => (
+          {(['', ...SOLUTIONS] as const).map((s) => (
             <button key={s} type="button" aria-pressed={filter.solution === s} onClick={() => set({ solution: s })}>
-              {s || 'All solutions'}
+              {s ? SOLUTION_LABELS[s] : 'All solutions'}
               <b>{s ? beforeSolution.filter((l) => l.solution === s).length : beforeSolution.length}</b>
             </button>
           ))}
@@ -96,7 +96,7 @@ export default function Dashboard({ leads, now }: { leads: Lead[]; now: number }
                   {l.email && <a href={`mailto:${encodeURIComponent(l.email).replace('%40', '@')}`}>{l.email}</a>}
                 </div>
                 <div className="ld-from">
-                  <span data-solution={l.solution}>{l.solution}</span>
+                  <span data-solution={l.solution}>{SOLUTION_LABELS[l.solution]}</span>
                   <p>{KINDS[l.kind]}</p>
                 </div>
                 <time dateTime={new Date(l.at).toISOString()}>{l.when}</time>

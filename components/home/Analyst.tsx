@@ -71,7 +71,7 @@ export default function Analyst() {
             <i />
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/rupak-aich-cutout.webp" alt={founder.name} width={620} height={1050} decoding="async" />
+          <img src="/brand/rupak-aich-cutout.webp" alt={founder.name} width={620} height={1050} decoding="async" fetchPriority="high" />
           <figcaption>
             <b>{founder.name}</b>
             <span>{founder.title}</span>

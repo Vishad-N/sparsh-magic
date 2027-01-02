@@ -12,8 +12,8 @@ import Plans from '@/components/pbtaas/Plans';
 import { hiringBenefits, hiringDashboard, hiringPath, hiringPlans } from '@/lib/hiring';
 
 export const metadata: Metadata = {
-  title: 'E-Recruiter: PRO-fit hiring intelligence',
-  description: 'From CV screening to evidence-based hiring decisions. Hire the right candidate for the right role with E-Recruiter from Sparsh Magic.',
+  title: 'TalentXpert: PRO-fit hiring intelligence',
+  description: 'From CV screening to evidence-based hiring decisions. Hire the right candidate for the right role with TalentXpert from Sparsh Magic.',
   alternates: { canonical: hiringPath },
 };
 
@@ -24,7 +24,7 @@ export default function HiringPage() {
     <>
       <section className="hi-hero">
         <div className="wrap hi-hero-in">
-          <p className="hi-product">E-Recruiter: PRO-fit Hiring Intelligence</p>
+          <p className="hi-product">TalentXpert: PRO-fit Hiring Intelligence</p>
           <h1>
             Hire the right candidate for the right role, <span>with clarity and confidence</span>
           </h1>
@@ -108,7 +108,8 @@ export default function HiringPage() {
       </section>
 
       <TrialPopup
-        product="E-Recruiter"
+        product="TalentXpert"
+        leadProduct="E-Recruiter"
         logo="/brand/erecruiter/erecruiter-tile.svg"
         title="Hire the right candidate for the right role, with clarity and confidence"
         points={hiringBenefits.slice(0, 3).map((b) => b.title)}

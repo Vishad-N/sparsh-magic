@@ -74,3 +74,10 @@ CREATE TABLE IF NOT EXISTS clarity_snapshots (
   day date NOT NULL, dimension text NOT NULL, fetched_at timestamptz NOT NULL, on_schedule boolean NOT NULL,
   raw jsonb NOT NULL, PRIMARY KEY (day, dimension)
 );
+
+-- How often each visitor has used a public form lately (lib/rate-limit.ts). The key holds a hash, not the address.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key      text        PRIMARY KEY,
+  hits     integer     NOT NULL,
+  reset_at timestamptz NOT NULL
+);

@@ -11,9 +11,9 @@ export const PAID_PLANS = ['basic', 'pro', 'advanced'] as const;
 export type PaidPlanId = (typeof PAID_PLANS)[number];
 
 export const productNames: Record<ProductId, string> = {
-  pbtaas: 'PBTaaS',
-  'virtual-chro': 'CHROxpert',
-  'hiring-intelligence': 'Hiring Intelligence',
+  pbtaas: 'TeamXpert',
+  'virtual-chro': 'vCHROXpert',
+  'hiring-intelligence': 'TalentXpert',
   hrms: 'HROrbit',
 };
 

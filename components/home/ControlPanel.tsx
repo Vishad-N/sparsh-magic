@@ -68,9 +68,7 @@ export default function ControlPanel() {
 
   /* show the change once, then leave the control to the visitor */
   useEffect(() => {
-    /* the opening scan covers the hero on a first visit, so wait for it to lift (5.45s) */
-    const scan = document.querySelector('.boot') && !document.documentElement.classList.contains('boot-seen') ? 5450 : 0;
-    const t = setTimeout(() => !touched.current && setMode('system'), scan + 2400);
+    const t = setTimeout(() => !touched.current && setMode('system'), 2400);
     return () => clearTimeout(t);
   }, []);
 

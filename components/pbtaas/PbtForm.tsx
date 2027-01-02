@@ -7,6 +7,7 @@ import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
+import { reveal, sendLead } from '@/lib/send-lead';
 import type { Plan } from '@/lib/pbtaas';
 import { Face } from './art';
 
@@ -18,6 +19,8 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
+  const [height, setHeight] = useState<number>();
   const feedback = kind === 'feedback';
   const set = (k: Key, value: string) => setV((s) => ({ ...s, [k]: value }));
 
@@ -42,25 +45,20 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
     if (feedback && v.message.trim().length < 5) next.message = 'Tell us a little about your experience.';
     setErrors(next);
     if (Object.keys(next).length) return;
+    // say thank you at once; if the request fails, the form comes back as it was
+    setHeight((e.target as HTMLElement).offsetHeight);
     setStatus('sending');
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...v, type: kind, product, utm: attribution() }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
+    const failed = await sendLead({ ...v, type: kind, product, utm: attribution() });
+    setFailure(failed);
+    setStatus(failed ? 'error' : 'done');
   };
 
-  if (status === 'done') {
+  if (status === 'sending' || status === 'done') {
     return (
-      <div className="pbt-done" role="status">
+      <div className="pbt-done" role="status" style={{ minHeight: height }}>
         <h3>Thank you, {v.name.trim().split(' ')[0]}</h3>
         <p className="pbt-lead">{feedback ? 'Your feedback has reached our team.' : 'Our team will contact you to set up the next step.'}</p>
+        {status === 'sending' && <p className="sending-note">Sending your details…</p>}
       </div>
     );
   }
@@ -151,13 +149,13 @@ export default function PbtForm({ kind, product, plans }: { kind: 'trial' | 'fee
         <input id={`${kind}-website`} tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set('website', e.target.value)} />
       </div>
       {status === 'error' && (
-        <p role="alert">
-          That did not send. Try again, or <a href={waLink()}>message us on WhatsApp</a>.
+        <p role="alert" ref={reveal}>
+          {failure}, or <a href={waLink()}>message us on WhatsApp</a>.
         </p>
       )}
       <div>
-        <Button type="submit" variant="lime" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending' : feedback ? 'Send feedback' : 'Send request'}
+        <Button type="submit" variant="lime">
+          {feedback ? 'Send feedback' : 'Send request'}
         </Button>
       </div>
     </form>

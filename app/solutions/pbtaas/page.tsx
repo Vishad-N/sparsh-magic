@@ -14,9 +14,9 @@ import { industries } from '@/lib/data';
 import { pbtaasPath, pbtaasPillars, pbtaasPlans, pbtaasRoles, pbtaasShifts, type Plan } from '@/lib/pbtaas';
 
 export const metadata: Metadata = {
-  title: 'PBTaaS: run your business without being in the middle of it',
+  title: 'TeamXpert: run your business without being in the middle of it',
   description:
-    'PBTaaS from Sparsh Magic builds ownership, accountability, visibility, productivity and leadership into your business. Start with a free trial.',
+    'TeamXpert from Sparsh Magic builds ownership, accountability, visibility, productivity and leadership into your business. Start with a free trial.',
   alternates: { canonical: pbtaasPath },
   icons: { icon: '/brand/pbtaas/pbtaas-tile.png', apple: '/brand/pbtaas/pbtaas-tile.png' },
 };
@@ -52,7 +52,7 @@ export default function PbtaasPage() {
 
       <section className="pbt-sec">
         <div className="wrap">
-          <h2>Your problem, and how PBTaaS solves it</h2>
+          <h2>Your problem, and how TeamXpert solves it</h2>
           <p className="pbt-lead">Tap the one that sounds like you.</p>
           <ProblemSolver pillars={pbtaasPillars} />
           <CtaLinks line="Recognise yours? Let’s work on it together." />
@@ -65,7 +65,7 @@ export default function PbtaasPage() {
         <div className="wrap">
           <h2>See it in your line of work</h2>
           <FieldGuide industry={byIndustry} role={byRole} />
-          <CtaLinks line="Seen your problem? Try PBTaaS on it." />
+          <CtaLinks line="Seen your problem? Try TeamXpert on it." />
         </div>
       </section>
 
@@ -73,7 +73,7 @@ export default function PbtaasPage() {
         <div className="wrap">
           <h2>Six habits we help you swap</h2>
           <p className="pbt-lead">Tap a card to see the swap.</p>
-          <ShiftCards shifts={pbtaasShifts} product="PBTaaS" />
+          <ShiftCards shifts={pbtaasShifts} product="TeamXpert" />
         </div>
       </section>
 
@@ -84,7 +84,8 @@ export default function PbtaasPage() {
       <RequestSection logo="/brand/pbtaas/pbtaas-tile.png" product="PBTaaS" plans={formPlans} feedbackHref={`${pbtaasPath}/feedback`} />
 
       <TrialPopup
-        product="PBTaaS"
+        product="TeamXpert"
+        leadProduct="PBTaaS"
         logo="/brand/pbtaas/pbtaas-tile.png"
         title="Run your business without being in the middle of it"
         points={pbtaasPillars.slice(0, 3).map((p) => p.outcome)}

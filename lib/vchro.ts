@@ -72,7 +72,7 @@ export const vchroShifts = [
  * PBTaaS until the client confirms. Prices go in lib/payments/catalog.ts.
  */
 export const vchroPlans: Plan[] = [
-  { id: 'trial', name: 'Free trial', price: 'Free', note: 'Try CHROxpert in your business before choosing a plan.', features: [] },
+  { id: 'trial', name: 'Free trial', price: 'Free', note: 'Try vCHROXpert in your business before choosing a plan.', features: [] },
   { id: 'basic', name: 'Basic', price: 'On request', note: 'Ask us what Basic covers for your team.', features: [] },
   { id: 'pro', name: 'Pro', price: 'On request', note: 'Ask us what Pro covers for your team.', features: [] },
   { id: 'advanced', name: 'Advanced', price: 'On request', note: 'Ask us what Advanced covers for your team.', features: [] },
@@ -82,7 +82,7 @@ export const vchroPlans: Plan[] = [
  * CHROxpert page copy, from the client document "Sparsh Virtual CHRO Landing Page Structure".
  * ------------------------------------------------------------------------ */
 
-export const vchroName = "CHROxpert";
+export const vchroName = "vCHROXpert";
 
 /** Lead key, matches lib/lead-filter SOLUTIONS. The display name is vchroName. */
 export const vchroLeadProduct = "Virtual CHRO";
@@ -99,10 +99,10 @@ export const cxChoices = {
   columns: [
     { n: "Choice 1", name: "Hire a senior HR head" },
     { n: "Choice 2", name: "Stay with an HR executive only" },
-    { n: "Choice 3", name: "HR executive + CHROxpert" },
+    { n: "Choice 3", name: "HR executive + vCHROXpert" },
   ],
   rows: [
-    { label: "Yearly cost", cells: ["₹30 lakh to ₹73 lakh+", "₹2.5 lakh to ₹4.5 lakh", "HR executive + CHROxpert fee"] },
+    { label: "Yearly cost", cells: ["₹30 lakh to ₹73 lakh+", "₹2.5 lakh to ₹4.5 lakh", "HR executive + vCHROXpert fee"] },
     // Choice 3 cell is blank in the client doc; wording from the solution section. Confirm with the client.
     { label: "HR systems", cells: ["Yes, if you find the right person", "No", "Built into the system"] },
     { label: "Compliance", cells: ["Managed", "Depends on memory", "Auto-triggered reminders and checks"] },
@@ -122,7 +122,7 @@ export const vchroCards = [
 ];
 
 export const cxSteps = [
-  { name: "Set up", text: "We load your company’s structure, roles, policies and compliance needs into CHROxpert." },
+  { name: "Set up", text: "We load your company’s structure, roles, policies and compliance needs into vCHROXpert." },
   { name: "Train", text: "Your HR executive is trained to run the system: what to do, when, and how to report it." },
   { name: "Auto-trigger", text: "The system raises every HR task on time: hiring needs, reviews, compliance dates, retention alerts. Your executive acts; nothing waits on memory." },
   { name: "Review", text: "Every month you see one HR dashboard: headcount, cost, attrition and productivity. Decisions take minutes, not meetings." },
@@ -144,7 +144,7 @@ export const cxIndustries = ["Manufacturing", "Retail", "Distribution", "Service
 
 export const cxFaqs = [
   { q: "Can a junior HR executive really do a CHRO’s job?", a: "The judgement is built into the system. Your executive follows clear triggers and steps, so the outcome matches what a senior HR head would set up." },
-  { q: "Is this just HR software?", a: "No. Software stores data. CHROxpert tells your team what to do, when, and checks that it was done, with training and support." },
+  { q: "Is this just HR software?", a: "No. Software stores data. vCHROXpert tells your team what to do, when, and checks that it was done, with training and support." },
   { q: "What if my HR executive leaves?", a: "The system, data and processes stay with the company. A new executive is trained on the same system." },
   { q: "Is my company too small for this?", a: "It is built for SMEs that can’t justify a ₹30 lakh HR salary but need corporate-grade HR to grow." },
   { q: "How soon does it start working?", a: "Setup and training come first. Auto-triggers start once your HR executive is trained." },

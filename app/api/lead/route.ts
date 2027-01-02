@@ -1,9 +1,11 @@
 import { isPhone } from '@/lib/phone';
 import { NextResponse } from 'next/server';
+import { tooMany } from '@/lib/rate-limit';
 import { getDb } from '@/lib/payments/db';
 import { syncLead } from '@/lib/crm-sync';
 import { asIndustry } from '@/lib/industry';
 import { cleanUtm } from '@/lib/utm';
+import { SOLUTION_LABELS, type Solution } from '@/lib/lead-filter';
 
 /**
  * Receives AURA Scan, contact, career, product trial and trial-feedback submissions.
@@ -24,6 +26,8 @@ function extraFields(v: unknown): Record<string, string> | undefined {
 }
 
 export async function POST(req: Request) {
+  const limited = await tooMany(req, 'forms');
+  if (limited) return limited;
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -102,7 +106,7 @@ export async function POST(req: Request) {
       answers: lead.answers === undefined ? undefined : JSON.stringify(lead.answers),
       scores: lead.scores === undefined ? undefined : JSON.stringify(lead.scores),
       fields: lead.fields && JSON.stringify(lead.fields),
-      _subject: `New ${lead.product ? `${lead.product} ` : ''}${type.toUpperCase()} lead: ${name}${lead.business ? ` (${lead.business})` : ''}`,
+      _subject: `New ${lead.product ? `${SOLUTION_LABELS[lead.product as Solution] ?? lead.product} ` : ''}${type.toUpperCase()} lead: ${name}${lead.business ? ` (${lead.business})` : ''}`,
     };
     try {
       const res = await fetch(hook, {

@@ -49,7 +49,7 @@ export default function SelfCheck() {
                 </span>
               </button>
               <div className="cx-qa-answer" id={`cx-qa-${t.n}`} hidden={!on}>
-                <h4>What CHROxpert puts in place</h4>
+                <h4>What vCHROXpert puts in place</h4>
                 <p lang={l}>{t.get[lang]}</p>
                 <h4>CHRO responsibilities covered</h4>
                 <ul>
@@ -68,14 +68,14 @@ export default function SelfCheck() {
           <b>
             {k} of {vchroTriggers.length} apply to you
           </b>
-          {k > 0 && <span>You ticked {k}. Here is what CHROxpert puts in place for each.</span>}
+          {k > 0 && <span>You ticked {k}. Here is what vCHROXpert puts in place for each.</span>}
         </p>
         <div className="btn-row">
           <Button href="#start" variant="lime">
             See My ₹30 Lakh Savings Plan
           </Button>
           {k > 0 && (
-            <Button href={waLink(`CHROxpert: ${asks.join('; ')}`.slice(0, 1500))} variant="ghost">
+            <Button href={waLink(`vCHROXpert: ${asks.join('; ')}`.slice(0, 1500))} variant="ghost">
               Send these on WhatsApp
             </Button>
           )}

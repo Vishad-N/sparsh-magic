@@ -7,6 +7,7 @@ import PhoneField from '@/components/PhoneField';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import { isPhone, phoneError } from '@/lib/phone';
+import { reveal, sendLead } from '@/lib/send-lead';
 
 /** What can be asked for from the popup, and the one extra question each needs. */
 export const INTENTS = {
@@ -61,14 +62,17 @@ export default function TrialPopupForm({
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
+  const [height, setHeight] = useState<number>();
   const heading = useRef<HTMLHeadingElement>(null);
   const want = INTENTS[intent];
+  const sent = status === 'sending' || status === 'done';
   const set = (k: Key, value: string) => setV((s) => ({ ...s, [k]: value }));
 
   // the heading takes focus, not a field: a phone keyboard should not cover what was just opened
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-  }, [status === 'done']);
+  }, [sent]);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -82,35 +86,33 @@ export default function TrialPopupForm({
       requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
+    // say thank you at once; if the request fails, the form comes back as it was
+    const dialog = form.closest('dialog');
+    setHeight(form.offsetHeight);
     setStatus('sending');
     const { detail, ...person } = v;
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...person,
-          type: intent === 'trial' ? 'trial' : 'contact',
-          product,
-          plan: intent,
-          fields: { Request: want.title, [want.ask]: detail },
-          utm: attribution(),
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
+    const failed = await sendLead({
+      ...person,
+      type: intent === 'trial' ? 'trial' : 'contact',
+      product,
+      plan: intent,
+      fields: { Request: want.title, [want.ask]: detail },
+      utm: attribution(),
+    });
+    setFailure(failed);
+    setStatus(failed ? 'error' : 'done');
+    // closed while it was still sending: open it again so the failure is not lost
+    if (failed && dialog?.isConnected && !dialog.open) dialog.showModal();
   };
 
-  if (status === 'done') {
+  if (sent) {
     return (
-      <div className="trial-pop-body" role="status">
+      <div className="trial-pop-body" role="status" style={{ minHeight: height }}>
         <h2 ref={heading} tabIndex={-1}>
           Thank you, {v.name.trim().split(' ')[0]}
         </h2>
         <p>{want.done}</p>
+        {status === 'sending' && <p className="sending-note">Sending your details…</p>}
         <button type="button" className="btn btn-lime" onClick={onClose}>
           Done
         </button>
@@ -189,12 +191,12 @@ export default function TrialPopupForm({
         <input id="tp-website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set('website', e.target.value)} />
       </div>
       {status === 'error' && (
-        <p role="alert">
-          That did not send. Try again, or <a href={waLink()}>message us on WhatsApp</a>.
+        <p role="alert" ref={reveal}>
+          {failure}, or <a href={waLink()}>message us on WhatsApp</a>.
         </p>
       )}
-      <button type="submit" className="btn btn-lime" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending' : want.send}
+      <button type="submit" className="btn btn-lime">
+        {want.send}
       </button>
       <p className="trial-pop-note">
         We use these details only to contact you. <Link href="/privacy">Privacy policy</Link>

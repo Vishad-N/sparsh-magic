@@ -9,6 +9,7 @@ import IndustrySelect from '@/components/IndustrySelect';
 import { attribution } from '@/lib/attribution';
 import { waLink } from '@/lib/data';
 import { quiz, toolIds, toolLogos, tools } from '@/lib/group';
+import { reveal, sendLead } from '@/lib/send-lead';
 import './quiz.css';
 
 const questions = [
@@ -28,6 +29,10 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
   const [v, setV] = useState(emptyFields);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
+  const [height, setHeight] = useState<number>();
+
+  const sent = status === 'sending' || status === 'done';
 
   const root = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
@@ -40,7 +45,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
   useEffect(() => {
     if (!moved.current) return;
     root.current?.querySelector<HTMLElement>('[data-focus]')?.focus();
-  }, [step, status === 'done']);
+  }, [step, sent]);
 
   const go = (to: number) => {
     clearTimeout(timer.current);
@@ -75,7 +80,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === 'sending') return;
+    if (sent) return;
     const next: typeof errors = {};
     if (v.name.trim().length < 2) next.name = 'Enter your name.';
     if (!isPhone(v.phone)) next.phone = phoneError(v.phone);
@@ -86,29 +91,23 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
       root.current?.querySelector<HTMLElement>(`#sg-quiz-${first}`)?.focus();
       return;
     }
+    // say thank you at once; if the request fails, the form comes back as it was
+    setHeight(root.current?.offsetHeight);
+    moved.current = true;
     setStatus('sending');
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          name: v.name,
-          phone: v.phone,
-          email: v.email.trim(),
-          website: v.website,
-          industry: v.industry,
-          utm: attribution(),
-          product: tool.leadKey,
-          message: `Home quiz. Team size: ${quiz.sizes[answers[0] ?? 0]}. Hurts most: ${pain.label}. Next 12 months: ${quiz.goals[answers[2] ?? 0]}. Suggested tool: ${tool.name}.`,
-        }),
+    const failed = await sendLead({
+        type: 'contact',
+        name: v.name,
+        phone: v.phone,
+        email: v.email.trim(),
+        website: v.website,
+        industry: v.industry,
+        utm: attribution(),
+        product: tool.leadKey,
+        message: `Home quiz. Team size: ${quiz.sizes[answers[0] ?? 0]}. Hurts most: ${pain.label}. Next 12 months: ${quiz.goals[answers[2] ?? 0]}. Suggested tool: ${tool.name}.`,
       });
-      if (!res.ok) throw new Error(String(res.status));
-      moved.current = true;
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
+    setFailure(failed);
+    setStatus(failed ? 'error' : 'done');
   };
 
   const field = (k: Field, label: string, type: string, auto: string, required: boolean) => (
@@ -135,7 +134,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
 
   const match = answers[1] === null ? null : pain.tool;
   const shell = (className: string, body: ReactNode) => (
-    <div className="sg-qbox" ref={root}>
+    <div className="sg-qbox" ref={root} style={{ minHeight: sent ? height : undefined }}>
       <aside className="sg-qside">
         {intro}
         <ol className="sg-qsteps">
@@ -157,7 +156,7 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
           <ul>
             {toolIds.map((id) => (
               <li key={id} data-on={id === match ? '' : undefined}>
-                <img src={toolLogos[id]} width={48} height={48} alt="" />
+                <img src={toolLogos[id]} width={48} height={48} alt="" loading="lazy" decoding="async" />
                 <span>{tools[id].name}</span>
               </li>
             ))}
@@ -168,18 +167,19 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
     </div>
   );
 
-  if (status === 'done') {
+  if (sent) {
     return shell(
       'sg-quiz sg-quiz-done',
       <>
         <h3 data-focus tabIndex={-1}>
           Thank you, {v.name.trim().split(/\s+/)[0]}. Our team will reach you on WhatsApp.
         </h3>
+        {status === 'sending' && <p className="sending-note">Sending your details…</p>}
         <div className="sg-quiz-actions">
           <Button href={`${tool.href}#start`} variant="lime">
             Start your {tool.name} free trial
           </Button>
-          <button type="button" className="sg-quiz-quiet" onClick={reset}>
+          <button type="button" className="sg-quiz-quiet" onClick={reset} disabled={status === 'sending'}>
             Start over
           </button>
         </div>
@@ -268,15 +268,15 @@ export default function Quiz({ intro }: { intro: ReactNode }) {
               <input id="sg-quiz-website" tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set('website', e.target.value)} />
             </div>
             {status === 'error' && (
-              <p className="form-status err" role="alert">
-                That did not send. Try again, or{' '}
+              <p className="form-status err" role="alert" ref={reveal}>
+                {failure}, or{' '}
                 <a href={waLink()} target="_blank" rel="noopener noreferrer">
                   message us on WhatsApp
                 </a>
               </p>
             )}
-            <Button type="submit" variant="lime" block disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending' : 'Start Free'}
+            <Button type="submit" variant="lime" block>
+              Start Free
             </Button>
             <div className="sg-quiz-nav">
               <button type="button" className="sg-quiz-quiet" onClick={() => go(2)}>

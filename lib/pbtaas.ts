@@ -111,7 +111,7 @@ export type PlanId = 'trial' | 'basic' | 'pro' | 'advanced' | 'session';
 export type Plan = { id: PlanId; name: string; price: string; note: string; features: string[] };
 
 export const pbtaasPlans: Plan[] = [
-  { id: 'trial', name: 'Free trial', price: 'Free', note: 'Try PBTaaS in your business before choosing a plan.', features: [] },
+  { id: 'trial', name: 'Free trial', price: 'Free', note: 'Try TeamXpert in your business before choosing a plan.', features: [] },
   { id: 'basic', name: 'Basic', price: 'On request', note: 'Ask us what Basic covers for your team.', features: [] },
   { id: 'pro', name: 'Pro', price: 'On request', note: 'Ask us what Pro covers for your team.', features: [] },
   { id: 'advanced', name: 'Advanced', price: 'On request', note: 'Ask us what Advanced covers for your team.', features: [] },

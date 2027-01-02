@@ -24,7 +24,7 @@ export default function VideoCard({ id, title, length }: { id: string; title: st
             ) : (
               <button type="button" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(id)} alt="" decoding="async" />
+                <img src={thumb(id)} alt="" loading="lazy" decoding="async" />
                 <span className="vc-video-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
                     <path d="M8 5.500v13l11-6.500z" />

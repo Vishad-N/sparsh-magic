@@ -89,7 +89,7 @@ const FIELDS = [
   },
   {
     name: 'product', label: 'Product', type: 'SELECT', icon: 'IconPackage',
-    options: options([['PBTAAS', 'PBTaaS', 'green'], ['VIRTUAL_CHRO', 'Virtual CHRO', 'blue'], ['E_RECRUITER', 'E-Recruiter', 'purple'], ['AHRMS', 'AHRMS', 'orange'], ['GENERAL', 'General website', 'gray']]),
+    options: options([['PBTAAS', 'TeamXpert', 'green'], ['VIRTUAL_CHRO', 'vCHROXpert', 'blue'], ['E_RECRUITER', 'TalentXpert', 'purple'], ['AHRMS', 'HROrbit', 'orange'], ['GENERAL', 'General website', 'gray']]),
   },
   { name: 'phone', label: 'Phone', type: 'TEXT', icon: 'IconPhone' },
   { name: 'email', label: 'Email', type: 'TEXT', icon: 'IconMail' },

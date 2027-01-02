@@ -7,6 +7,7 @@ import Button from './Button';
 import PhoneField from '@/components/PhoneField';
 import { isPhone, phoneError } from '@/lib/phone';
 import IndustrySelect from './IndustrySelect';
+import { reveal, sendLead } from '@/lib/send-lead';
 
 type Kind = 'contact' | 'career';
 
@@ -17,6 +18,8 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof typeof empty, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
+  const [height, setHeight] = useState<number>();
   const id = (k: string) => `${kind}-${k}`;
 
   const validate = () => {
@@ -32,20 +35,18 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!validate()) return;
+    // say thank you at once; if the request fails, the form comes back as it was
+    setHeight((ev.currentTarget as HTMLElement).offsetHeight);
     setStatus('sending');
-    try {
-      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: kind, ...v, utm: attribution() }) });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
+    const failed = await sendLead({ type: kind, ...v, utm: attribution() });
+    setFailure(failed);
+    setStatus(failed ? 'error' : 'done');
   };
 
-  if (status === 'done') {
+  if (status === 'sending' || status === 'done') {
     return (
-      <div className="form-done" role="status">
-        <span className="state ok">RECEIVED</span>
+      <div className="form-done" role="status" style={{ minHeight: height }}>
+        <span className="state ok">{status === 'done' ? 'RECEIVED' : 'SENDING'}</span>
         <h3>Thank you, {v.name.split(' ')[0]}.</h3>
         <p>{kind === 'career' ? 'We read every application and reply within a week.' : 'We’ll get back to you within one working day.'}</p>
       </div>
@@ -129,8 +130,8 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
         <input id={id('website')} tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => setV((s) => ({ ...s, website: e.target.value }))} />
       </div>
       {status === 'error' && (
-        <p className="form-status err" role="alert">
-          We couldn’t send that just now. Please try again, or{' '}
+        <p className="form-status err" role="alert" ref={reveal}>
+          {failure}, or{' '}
           <a className="text-link" href={waLink()}>
             message us on WhatsApp
           </a>
@@ -138,8 +139,8 @@ export default function ContactForm({ kind = 'contact', roles = [] }: { kind?: K
         </p>
       )}
       <div>
-        <Button type="submit" variant="lime" arrow disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : kind === 'career' ? 'Send application' : 'Send message'}
+        <Button type="submit" variant="lime" arrow>
+          {kind === 'career' ? 'Send application' : 'Send message'}
         </Button>
       </div>
     </form>

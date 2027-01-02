@@ -40,9 +40,9 @@ const contrast = [
 ];
 
 const doubts = [
-  ['My team is already overloaded.', 'That’s why PBTaaS lives inside their existing work. No new classes, no extra reports.'],
+  ['My team is already overloaded.', 'That’s why TeamXpert lives inside their existing work. No new classes, no extra reports.'],
   ['Support departments can’t contribute to revenue.', 'Every function either earns, saves or protects money. The diagnostic shows each department its exact share.'],
-  ['We tried KPIs. They didn’t work.', 'KPIs list tasks. PBTaaS links each function to profit, customer, people and process, then handholds until it sticks.'],
+  ['We tried KPIs. They didn’t work.', 'KPIs list tasks. TeamXpert links each function to profit, customer, people and process, then handholds until it sticks.'],
   ['Will I have to sit in every meeting?', 'No. The aim is to take you out of the follow-up loop, not add you to a new one.'],
   ['Is this only for big companies?', 'It’s built for owner-run businesses, where one weak department hurts the most.'],
 ];
@@ -90,7 +90,7 @@ export function ProfitProof() {
           <div className="pc-split-copy">
           <h2>When Every Function Owns Its Numbers, Profit Stops Depending on You.</h2>
           <p className="pbt-lead">
-            PBTaaS is not a course your team attends. It’s a journey your team walks while doing its regular work. We do the heavy lifting; they do what they
+            TeamXpert is not a course your team attends. It’s a journey your team walks while doing its regular work. We do the heavy lifting; they do what they
             already do, with a clear number attached.
           </p>
           <div className="btn-row cc-cta">
@@ -156,7 +156,7 @@ export function ProfitShift() {
           <h2>Meet the Profitable Function.</h2>
           <p className="pbt-lead">
             A profitable function is a department that adds to the company’s profit, not just to its expenses. It knows its number, it owns its number, and it
-            hits its number without the owner chasing it. That’s the idea behind PBTaaS: a formula and a guided journey that turns every function in your company
+            hits its number without the owner chasing it. That’s the idea behind TeamXpert: a formula and a guided journey that turns every function in your company
             into a profitable function.
           </p>
           </div>
@@ -214,7 +214,7 @@ export function Doubts() {
         <div className="pc-final">
           <div className="cc-final">
             <h3>Every Department Contributing Profit. Every Person Owning Results. Every Single Month.</h3>
-            <p>Start with one honest picture of your business. In the PBTaaS diagnostic, you’ll see:</p>
+            <p>Start with one honest picture of your business. In the TeamXpert diagnostic, you’ll see:</p>
             <ul>
               <li>Which departments are earning and which are only spending</li>
               <li>Where profit is leaking between functions</li>

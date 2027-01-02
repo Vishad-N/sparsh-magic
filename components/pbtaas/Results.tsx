@@ -18,7 +18,7 @@ type Props = { chosen: Problem[]; lang: Lang; startWith: string };
 
 const post = async (body: unknown) => {
   const res = await fetch('/api/diagnostic', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (!res.ok) throw new Error(String(res.status));
+  if (!res.ok) throw new Error(res.status === 429 ? 'Too many tries from your connection. Please wait a few minutes' : '');
   return ((await res.json()) as { solutions: Solution[] }).solutions;
 };
 
@@ -28,6 +28,7 @@ export default function Results({ chosen, lang, startWith }: Props) {
   const [preview, setPreview] = useState<Solution[]>([]);
   const [all, setAll] = useState<Solution[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
   const wanted = chosen.slice(0, openCount).map((p) => p.n).join(',');
 
   useEffect(() => {
@@ -64,12 +65,13 @@ export default function Results({ chosen, lang, startWith }: Props) {
           return (
             <li key={p.n}>
               <h4 lang={lang}>{p[lang].problem}</h4>
+              {!s && !failed && <Skeleton />}
               {s && (
                 <div>
                     <p>
                       <strong>What it costs you:</strong> {s.impact}
                     </p>
-                    <ul aria-label="PBTaaS modules that solve this">
+                    <ul aria-label="TeamXpert modules that solve this">
                       {s.modules.map((m) => (
                         <li key={m}>{m}</li>
                       ))}
@@ -87,16 +89,17 @@ export default function Results({ chosen, lang, startWith }: Props) {
             <li key={p.n}>
               <Lock />
               <span lang={lang}>{p[lang].problem}</span>
-              <small>Locked</small>
+              <small>{unlocking ? 'Opening' : 'Locked'}</small>
+              {unlocking && <span className="skel" style={{ gridColumn: '1 / -1', flexBasis: '100%' }} />}
             </li>
           ))}
         </ol>
       )}
 
-      {!all && <UnlockForm yes={chosen.map((p) => p.n)} more={locked.length} onUnlock={setAll} />}
+      {!all && <UnlockForm yes={chosen.map((p) => p.n)} more={locked.length} onUnlock={setAll} onBusy={setUnlocking} />}
       {all && (
         <p className="rs-done" role="status">
-          Thank you. Our team will contact you to explain each problem and how PBTaaS solves it.
+          Thank you. Our team will contact you to explain each problem and how TeamXpert solves it.
         </p>
       )}
 
@@ -105,6 +108,17 @@ export default function Results({ chosen, lang, startWith }: Props) {
         note={`Quiz: ${chosen.length} profit leak(s), start with ${startWith}`}
       />
     </>
+  );
+}
+
+/** Holds the place of one solution (a cost line and its modules) while it is fetched. */
+function Skeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading the solution">
+      <span className="skel" />
+      <span className="skel" style={{ width: '70%' }} />
+      <span className="skel" style={{ width: '45%', height: 28 }} />
+    </div>
   );
 }
 
@@ -120,10 +134,11 @@ function Lock() {
 const empty = { name: '', phone: '', email: '', business: '', industry: '', website: '' };
 type Key = keyof typeof empty;
 
-function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUnlock: (s: Solution[]) => void }) {
+function UnlockForm({ yes, more, onUnlock, onBusy }: { yes: number[]; more: number; onUnlock: (s: Solution[]) => void; onBusy: (busy: boolean) => void }) {
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -134,11 +149,14 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
     setErrors(next);
     if (Object.keys(next).length) return;
     setStatus('sending');
+    onBusy(true);
     try {
       onUnlock(await post({ ...v, yes, utm: attribution() }));
-    } catch {
+    } catch (err) {
+      setFailure((err instanceof Error && err.message) || 'That did not send. Try again');
       setStatus('error');
     }
+    onBusy(false);
   };
 
   const field = (k: Key, label: string, type: string, auto: string) => (
@@ -179,12 +197,15 @@ function UnlockForm({ yes, more, onUnlock }: { yes: number[]; more: number; onUn
       </div>
       {status === 'error' && (
         <p role="alert">
-          That did not send. Try again, or <a href={waLink()}>message us on WhatsApp</a>.
+          {failure}, or <a href={waLink()}>message us on WhatsApp</a>.
         </p>
       )}
       <div>
         <Button type="submit" variant="lime" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending' : more ? 'Unlock my solutions' : 'Send my details'}
+          <span className="swap">
+            <span aria-hidden={status === 'sending'}>{more ? 'Unlock my solutions' : 'Send my details'}</span>
+            <span aria-hidden={status !== 'sending'}>Sending</span>
+          </span>
         </Button>
       </div>
     </form>

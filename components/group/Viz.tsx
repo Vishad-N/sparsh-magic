@@ -159,7 +159,7 @@ const icon = (path: string) => (
 
 const tools: Record<ToolId, { label: string; art: ReactNode }> = {
   recruiter: {
-    label: 'Time to hire: 35 to 45 days the usual way, 4 to 5 hours with E-Recruiter',
+    label: 'Time to hire: 35 to 45 days the usual way, 4 to 5 hours with TalentXpert',
     art: (
       <>
         <p className="vz-title">Time to hire</p>
@@ -189,7 +189,7 @@ const tools: Record<ToolId, { label: string; art: ReactNode }> = {
               <circle className="dot" cx="80" cy="66" r="6" />
             </svg>
             <b>4–5 hours</b>
-            <span>With E-Recruiter</span>
+            <span>With TalentXpert</span>
           </div>
         </div>
         <ol className="vz-flow">

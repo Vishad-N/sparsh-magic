@@ -51,10 +51,10 @@ const spark = (t: number[]) => 'M' + t.map((v, i) => `${i * 16},${36 - v * 0.34}
 export default function HeroDashboard() {
   let offset = 0;
   return (
-    <figure className="hd" aria-label="Sample E-Recruiter dashboard">
+    <figure className="hd" aria-label="Sample TalentXpert dashboard">
       <div className="hd-window">
         <aside className="hd-side" aria-hidden="true">
-          <b>E-Recruiter</b>
+          <b>TalentXpert</b>
           <ul>
             {NAV.map(([name, d], i) => (
               <li key={name} data-on={i === 0}>

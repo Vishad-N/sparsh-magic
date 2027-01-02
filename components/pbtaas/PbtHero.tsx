@@ -10,7 +10,7 @@ export default function PbtHero() {
         <div className="pb-say">
           <span className="pb-mark">
             <Image src="/brand/pbtaas/pbtaas-tile.png" alt="" width={40} height={40} priority />
-            <b>PBTaaS</b>
+            <b>TeamXpert</b>
           </span>
           <h1>
             Turn Every Department Into a{' '}

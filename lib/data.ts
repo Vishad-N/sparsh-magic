@@ -57,9 +57,9 @@ export const navLinks: NavLink[] = [
     href: '/solutions/pbtaas',
     label: 'Solutions',
     children: [
-      { href: '/solutions/pbtaas', label: 'PBTaaS' },
-      { href: '/solutions/virtual-chro', label: 'CHROxpert' },
-      { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
+      { href: '/solutions/pbtaas', label: 'TeamXpert' },
+      { href: '/solutions/virtual-chro', label: 'vCHROXpert' },
+      { href: '/solutions/hiring-intelligence', label: 'TalentXpert' },
       { href: '/solutions/hrms', label: 'HROrbit' },
     ],
   },
@@ -85,9 +85,9 @@ export const footerGroups = [
   {
     title: 'Tools',
     links: [
-      { href: '/solutions/hiring-intelligence', label: 'E-Recruiter' },
-      { href: '/solutions/virtual-chro', label: 'CHROxpert' },
-      { href: '/solutions/pbtaas', label: 'PBTaaS' },
+      { href: '/solutions/hiring-intelligence', label: 'TalentXpert' },
+      { href: '/solutions/virtual-chro', label: 'vCHROXpert' },
+      { href: '/solutions/pbtaas', label: 'TeamXpert' },
       { href: '/solutions/hrms', label: 'HROrbit' },
     ],
   },

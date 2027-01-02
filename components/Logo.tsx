@@ -49,7 +49,7 @@ export function LogoStacked({ tone = 'light' }: { tone?: Tone }) {
   return (
     <Link className="logo-stacked" href="/" aria-label="Sparsh Magic. Growth. Yours forever. Home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/brand/sparsh-logo${suffix(tone)}.svg`} width={240} height={125} alt="" aria-hidden="true" decoding="async" />
+      <img src={`/brand/sparsh-logo${suffix(tone)}.svg`} width={240} height={125} alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </Link>
   );
 }

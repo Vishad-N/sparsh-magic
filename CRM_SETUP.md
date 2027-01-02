@@ -32,7 +32,7 @@ Clarity ──(once a day)──> website Postgres ──> /admin/insights/clari
 | Trial feedback, 4 pages | `/api/lead`, `feedback` | Trial feedback |
 | AURA Scan | `/api/lead`, `aura` | AURA Scan |
 | Career application | `/api/lead`, `career` | Career application |
-| PBTaaS diagnostic | `/api/diagnostic` | Profit diagnostic |
+| TeamXpert diagnostic | `/api/diagnostic` | Profit diagnostic |
 | Buy a plan (Razorpay) | `/api/payments/order` | Payment checkout, with payment status |
 
 The free-trial pop-up has no form of its own: it leads to the trial request form.

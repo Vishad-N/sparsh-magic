@@ -5,6 +5,7 @@ import { isPhone, phoneError } from '@/lib/phone';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { attribution } from '@/lib/attribution';
 import { levels, pillars, waLink } from '@/lib/data';
+import { reveal, sendLead } from '@/lib/send-lead';
 import { allQuestions, healthBand, profileOptions, scorePillars, steps, systemHealth, weakest, type Answers } from '@/lib/aura';
 import Button from './Button';
 
@@ -21,6 +22,9 @@ export default function AuraScan() {
   const [contact, setContact] = useState<Contact>({ name: '', phone: '', email: '', business: '', city: '', website: '' });
   const [errors, setErrors] = useState<Partial<Record<keyof Contact, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
+  const [height, setHeight] = useState<number>();
+  const sent = status === 'sending' || status === 'done';
   const headRef = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
@@ -29,13 +33,15 @@ export default function AuraScan() {
       first.current = false;
       return;
     }
+    // after a failed send the error message takes the screen, not the heading
+    if (status === 'error') return;
     headRef.current?.focus({ preventScroll: true });
     const top = headRef.current?.closest('.aura')?.getBoundingClientRect().top ?? 0;
     if (top < 80) window.scrollBy({ top: top - 100, behavior: 'smooth' });
-  }, [step, status]);
+  }, [step, sent]);
 
   const answered = (profile.industry ? 1 : 0) + (profile.teamSize ? 1 : 0) + Object.keys(answers).length;
-  const progress = status === 'done' ? 1 : step === STEP_LABELS.length - 1 ? 1 : answered / TOTAL_INPUTS;
+  const progress = sent ? 1 : step === STEP_LABELS.length - 1 ? 1 : answered / TOTAL_INPUTS;
 
   const scores = useMemo(() => scorePillars(answers), [answers]);
   const health = systemHealth(scores);
@@ -58,26 +64,20 @@ export default function AuraScan() {
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!validate()) return;
+    // show the report screen at once; if the request fails, the form comes back as it was
+    setHeight((ev.target as HTMLElement).closest<HTMLElement>('.aura')?.offsetHeight);
     setStatus('sending');
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'aura',
-          ...contact,
-          profile,
-          answers,
-          scores: scores.map((s) => ({ pillar: s.name, level: s.level })),
-          health,
-          utm: attribution(),
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus('done');
-    } catch {
-      setStatus('error');
-    }
+    const failed = await sendLead({
+      type: 'aura',
+      ...contact,
+      profile,
+      answers,
+      scores: scores.map((s) => ({ pillar: s.name, level: s.level })),
+      health,
+      utm: attribution(),
+    });
+    setFailure(failed);
+    setStatus(failed ? 'error' : 'done');
   };
 
   const field = (k: keyof Contact, label: string, opts: { type?: string; optional?: boolean; auto?: string } = {}) => (
@@ -104,7 +104,7 @@ export default function AuraScan() {
   );
 
   return (
-    <div className={`aura${status === 'done' ? ' ordered' : ''}`}>
+    <div className={`aura${sent ? ' ordered' : ''}`} style={{ minHeight: sent ? height : undefined }}>
       {/* ---------- progress matrix ---------- */}
       <div className="aura-prog" aria-label={`Scan progress ${Math.round(progress * 100)} percent`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
         <svg className="ap-ring" viewBox="0 0 84 84" aria-hidden="true">
@@ -114,7 +114,7 @@ export default function AuraScan() {
             return (
               <g key={i} transform={turn}>
                 <circle className="trk" cx="42" cy="42" r="34" pathLength="100" strokeDasharray="12.4 87.6" />
-                <circle className={`fil${part > 0 && part < 1 && status !== 'done' ? ' hot' : ''}`} cx="42" cy="42" r="34" pathLength="100" strokeDasharray={`${(12.4 * part).toFixed(2)} 100`} />
+                <circle className={`fil${part > 0 && part < 1 && !sent ? ' hot' : ''}`} cx="42" cy="42" r="34" pathLength="100" strokeDasharray={`${(12.4 * part).toFixed(2)} 100`} />
               </g>
             );
           })}
@@ -123,7 +123,7 @@ export default function AuraScan() {
           <span className="ap-pct">{Math.round(progress * 100)}%</span>
           <ol className="ap-steps">
             {STEP_LABELS.map((l, i) => (
-              <li key={l} className={i < step || status === 'done' ? 'done' : i === step ? 'cur' : ''}>
+              <li key={l} className={i < step || sent ? 'done' : i === step ? 'cur' : ''}>
                 <span>{String(i + 1).padStart(2, '0')}</span> {l}
               </li>
             ))}
@@ -133,7 +133,7 @@ export default function AuraScan() {
 
       {/* ---------- body ---------- */}
       <div className="aura-card">
-        {status === 'done' ? (
+        {sent ? (
           <div className="aura-done">
             <div className="p-head">
               <div className="p-title">
@@ -144,6 +144,11 @@ export default function AuraScan() {
             <h2 ref={headRef} tabIndex={-1} className="aura-h">
               Scan received. Your system health report is on its way.
             </h2>
+            {status === 'sending' && (
+              <p className="sending-note" role="status">
+                Sending your details…
+              </p>
+            )}
             <p className="aura-sub">
               Thank you, <span data-clarity-mask="True">{contact.name.split(' ')[0]}</span>. The Sparsh Magic team will review your answers and call you within one working day to book your
               debrief.
@@ -297,8 +302,8 @@ export default function AuraScan() {
                 <input id="aura-website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact((c) => ({ ...c, website: e.target.value }))} />
               </div>
               {status === 'error' && (
-                <p className="form-status err" role="alert">
-                  We couldn’t send that just now. Please try again, or{' '}
+                <p className="form-status err" role="alert" ref={reveal}>
+                  {failure}, or{' '}
                   <a className="text-link" href={waLink(`Hi Sparsh Magic, I'd like my AURA Scan report. Score: ${health}/100.`)}>
                     send it on WhatsApp
                   </a>
@@ -306,8 +311,8 @@ export default function AuraScan() {
                 </p>
               )}
               <div className="aura-submit">
-                <Button type="submit" variant="lime" arrow disabled={status === 'sending'}>
-                  {status === 'sending' ? 'Sending…' : 'Get my full report'}
+                <Button type="submit" variant="lime" arrow>
+                  Get my full report
                 </Button>
                 <small className="muted">We only use these details to contact you about your scan.</small>
               </div>
@@ -315,7 +320,7 @@ export default function AuraScan() {
           </div>
         )}
 
-        {status !== 'done' && (
+        {!sent && (
           <div className="aura-nav">
             <button type="button" className="back" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
               ← Back

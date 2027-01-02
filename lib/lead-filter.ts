@@ -3,6 +3,15 @@
 export const SOLUTIONS = ['PBTaaS', 'Virtual CHRO', 'E-Recruiter', 'AHRMS', 'General website'] as const;
 export type Solution = (typeof SOLUTIONS)[number];
 
+/** SOLUTIONS are the values stored with each lead. These are the product names people see. */
+export const SOLUTION_LABELS: Record<Solution, string> = {
+  PBTaaS: 'TeamXpert',
+  'Virtual CHRO': 'vCHROXpert',
+  'E-Recruiter': 'TalentXpert',
+  AHRMS: 'HROrbit',
+  'General website': 'General website',
+};
+
 export const KINDS = {
   diagnostic: 'Profit diagnostic',
   trial: 'Trial or plan request',

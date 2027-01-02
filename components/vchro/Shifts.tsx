@@ -66,7 +66,7 @@ export default function Shifts() {
       </div>
       <div className="sh-cols" aria-hidden="true">
         <span>Your company today</span>
-        <span>Your company with CHROxpert</span>
+        <span>Your company with vCHROXpert</span>
       </div>
       <ul>
         {vchroShifts.map((s, i) => (
@@ -81,7 +81,7 @@ export default function Shifts() {
               </svg>
             </button>
             <p className="sh-new">
-              <span>With CHROxpert: </span>
+              <span>With vCHROXpert: </span>
               {s.after}
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10.5l4 4 8-9" pathLength={1} />

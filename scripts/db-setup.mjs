@@ -17,4 +17,4 @@ const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 await client.query(readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
 await client.end();
-console.log('payment_orders and leads are ready.');
+console.log('payment_orders, leads and rate_limits are ready.');

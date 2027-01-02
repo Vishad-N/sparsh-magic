@@ -114,7 +114,10 @@ export default function PlanCheckout({ product, plan, label }: { product: Produc
             <IndustrySelect />
             {error && <p role="alert">{error}</p>}
             <button type="submit" className="btn btn-lime" disabled={state === 'busy'}>
-              {state === 'busy' ? 'Opening payment' : 'Continue to payment'}
+              <span className="swap">
+                <span aria-hidden={state === 'busy'}>Continue to payment</span>
+                <span aria-hidden={state !== 'busy'}>Opening payment</span>
+              </span>
             </button>
           </form>
         )}

@@ -44,12 +44,12 @@ export default function PbtDashboard() {
   ];
 
   return (
-    <figure className="pd" data-after={after} aria-label="Sample PBTaaS owner dashboard">
+    <figure className="pd" data-after={after} aria-label="Sample TeamXpert owner dashboard">
       <div className="pd-window">
         <aside className="pd-side">
           <b>
             <Image src="/brand/pbtaas/pbtaas-mark-white.png" alt="" width={26} height={24} />
-            PBTaaS
+            TeamXpert
           </b>
           <ul>
             {pbtaasPillars.map((p) => (
@@ -73,7 +73,7 @@ export default function PbtDashboard() {
                 Today
               </button>
               <button type="button" aria-pressed={after} onClick={() => choose(true)}>
-                With PBTaaS
+                With TeamXpert
               </button>
             </div>
           </div>

@@ -240,3 +240,16 @@ section{position:relative}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* skeletons: a grey block that holds the space of what is still coming */
+.skel{display:block;height:1em;margin:10px 0;border-radius:8px;background:linear-gradient(90deg,rgba(127,140,150,.16) 30%,rgba(127,140,150,.34) 50%,rgba(127,140,150,.16) 70%) 0 0/300% 100%;animation:skel 1.4s linear infinite}
+.skel-block{height:96px;border-radius:16px}
+@keyframes skel{from{background-position:100% 0}to{background-position:0 0}}
+/* under a video still: shimmers until the image covers it, and stops by itself */
+body :is(.vg-thumb,.sh-card,.vg-player,.vc-video-screen){background-image:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);background-size:300% 100%;animation:skel 1.4s linear 6}
+@media (prefers-reduced-motion:reduce){.skel,body :is(.vg-thumb,.sh-card,.vg-player,.vc-video-screen){animation:none}}
+/* both labels of a busy button take the same cell, so the button keeps its width */
+.swap{display:inline-grid;justify-items:center}
+.swap>*{grid-area:1/1}
+.swap>[aria-hidden="true"]{visibility:hidden}
+.sending-note{font-size:14px;opacity:.75}

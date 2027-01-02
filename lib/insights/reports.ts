@@ -26,7 +26,7 @@ export const FORM_LABELS: Record<string, string> = {
   DIAGNOSTIC: 'Profit diagnostic', TRIAL: 'Trial or plan request', CONTACT: 'Contact form', AURA: 'AURA Scan',
   CHECKOUT: 'Payment checkout', FEEDBACK: 'Trial feedback', CAREER: 'Career application', OTHER: 'Other',
 };
-export const PRODUCT_LABELS: Record<string, string> = { PBTAAS: 'PBTaaS', VIRTUAL_CHRO: 'Virtual CHRO', E_RECRUITER: 'E-Recruiter', AHRMS: 'AHRMS', GENERAL: 'General website' };
+export const PRODUCT_LABELS: Record<string, string> = { PBTAAS: 'TeamXpert', VIRTUAL_CHRO: 'vCHROXpert', E_RECRUITER: 'TalentXpert', AHRMS: 'HROrbit', GENERAL: 'General website' };
 const PAYMENT_LABELS: Record<string, string> = { CREATED: 'Not completed', AUTHORIZED: 'Authorized', PAID: 'Paid', FAILED: 'Failed', REFUNDED: 'Refunded' };
 const STATUS_LABELS: Record<string, string> = { IN_PROGRESS: 'In progress', FOLLOWED: 'Followed', BREACHED: 'Not followed', NOT_MEASURED: 'Not measured' };
 const CONTACT_SOURCE_LABELS: Record<string, string> = { STAGE_MOVE: 'Card moved', BY_HAND: 'Entered by hand', ESTIMATED: 'Estimated' };

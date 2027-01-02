@@ -1,7 +1,7 @@
 import { isAdmin } from '@/lib/admin-auth';
 import { cell } from '@/lib/insights/export';
 import { getLeads } from '@/lib/leads';
-import { applyFilter, KINDS } from '@/lib/lead-filter';
+import { applyFilter, KINDS, SOLUTION_LABELS } from '@/lib/lead-filter';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
 
   const rows = [
     ['Date (IST)', 'Name', 'Phone', 'Email', 'Business', 'Solution', 'Form', 'Details'],
-    ...leads.map((l) => [l.when, l.name, l.phone, l.email, l.business, l.solution, KINDS[l.kind], l.details.map(([k, v]) => `${k}: ${v}`).join('\n')]),
+    ...leads.map((l) => [l.when, l.name, l.phone, l.email, l.business, SOLUTION_LABELS[l.solution], KINDS[l.kind], l.details.map(([k, v]) => `${k}: ${v}`).join('\n')]),
   ];
   // the leading BOM tells Excel the file is UTF-8
   const csv = '﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n');

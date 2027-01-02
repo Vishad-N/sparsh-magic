@@ -21,7 +21,7 @@ export const tools: Record<
   }
 > = {
   recruiter: {
-    name: 'E-Recruiter',
+    name: 'TalentXpert',
     href: '/solutions/hiring-intelligence',
     icon: 'search',
     pain: 'Hiring takes forever',
@@ -30,11 +30,11 @@ export const tools: Record<
     headline: 'Right Talent, Right Time, Zero Effort: Your Next Hire in 5 Hours.',
     does: 'Sources candidates from digital platforms, shortlists, interviews, selects and sends the offer, all in one flow.',
     keyNumber: '35–45 days cut to 4–5 hours',
-    tryLabel: 'Try E-Recruiter Free',
+    tryLabel: 'Try TalentXpert Free',
     leadKey: 'E-Recruiter',
   },
   chro: {
-    name: 'CHROxpert',
+    name: 'vCHROXpert',
     descriptor: 'Virtual CHRO',
     href: '/solutions/virtual-chro',
     icon: 'shield',
@@ -44,20 +44,20 @@ export const tools: Record<
     headline: 'Save ₹30 Lakh Yearly. Add It to Profit. Run Like an MNC.',
     does: 'Gives your HR executive auto-triggered systems for manpower planning, compliance and productivity, so you get CHRO-level results without the salary.',
     keyNumber: 'Up to ₹30 lakh saved every year',
-    tryLabel: 'Try CHROxpert Free',
+    tryLabel: 'Try vCHROXpert Free',
     leadKey: 'Virtual CHRO',
   },
   pbtaas: {
-    name: 'PBTaaS',
+    name: 'TeamXpert',
     href: '/solutions/pbtaas',
     icon: 'bars',
     pain: 'My departments cost money but don’t earn',
     hook: 'Make every department a profit centre',
     secret: 'Values and accountability before profit',
-    headline: 'Your Departments Spend Money. PBTaaS Makes Every One of Them Earn It.',
+    headline: 'Your Departments Spend Money. TeamXpert Makes Every One of Them Earn It.',
     does: 'Sets each department’s benchmark on revenue contribution, customer satisfaction, team engagement and process adherence, and builds them into daily work.',
     keyNumber: '4 contributions measured for every function',
-    tryLabel: 'Try PBTaaS Free',
+    tryLabel: 'Try TeamXpert Free',
     leadKey: 'PBTaaS',
   },
   hrms: {

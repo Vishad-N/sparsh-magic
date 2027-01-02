@@ -111,14 +111,14 @@ export default function BeforeAfter() {
             <ShiftArt id={s.id} />
           </div>
           <span className="cmp-tag left" data-show={x > 22}>Before</span>
-          <span className="cmp-tag right" data-show={x < 70}>With E-Recruiter</span>
+          <span className="cmp-tag right" data-show={x < 70}>With TalentXpert</span>
           <input
             type="range"
             min={0}
             max={100}
             value={Math.round(x)}
-            aria-label={`${s.topic}: drag to compare before and with E-Recruiter`}
-            aria-valuetext={after ? 'Showing mostly E-Recruiter' : 'Showing mostly before'}
+            aria-label={`${s.topic}: drag to compare before and with TalentXpert`}
+            aria-valuetext={after ? 'Showing mostly TalentXpert' : 'Showing mostly before'}
             onPointerDown={stop}
             onKeyDown={stop}
             onChange={(e) => setX(+e.target.value)}
@@ -138,7 +138,7 @@ export default function BeforeAfter() {
             {s.before}
           </button>
           <button type="button" data-on={after} onClick={() => glide(x, 8)}>
-            <b>With E-Recruiter</b>
+            <b>With TalentXpert</b>
             {s.after}
           </button>
         </div>

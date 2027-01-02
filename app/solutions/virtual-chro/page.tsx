@@ -29,8 +29,8 @@ import {
 import type { Plan } from '@/lib/pbtaas';
 
 export const metadata: Metadata = {
-  title: 'CHROxpert: Virtual CHRO. Save ₹30 lakh yearly',
-  description: 'CHROxpert gives your HR executive auto-triggered systems for manpower planning, compliance and productivity.',
+  title: 'vCHROXpert: Virtual CHRO. Save ₹30 lakh yearly',
+  description: 'vCHROXpert gives your HR executive auto-triggered systems for manpower planning, compliance and productivity.',
   alternates: { canonical: vchroPath },
   icons: { icon: '/brand/vchro/vchro-tile.png', apple: '/brand/vchro/vchro-tile.png' },
 };
@@ -49,7 +49,7 @@ export default function VirtualChroPage() {
             Save ₹30 Lakh Yearly. Add It to Profit. Run Like an MNC.
           </h1>
           <p className="pbt-sub">
-            An experienced HR head costs around ₹2.5 lakh every month. CHROxpert gives your HR executive auto-triggered systems for manpower planning,
+            An experienced HR head costs around ₹2.5 lakh every month. vCHROXpert gives your HR executive auto-triggered systems for manpower planning,
             compliance and productivity. You get corporate-grade HR, and that salary goes to your bottom line.
           </p>
           <div className="btn-row">
@@ -148,15 +148,15 @@ export default function VirtualChroPage() {
           </div>
           <p className="cx-pull">Choice 1 eats your profit. Choice 2 eats your growth. Choice 3 is why this page exists.</p>
           <p className="cx-bridge">What if you could get Choice 1’s results at Choice 2’s cost?</p>
-          <CtaLinks line="Want Choice 3? Put CHROxpert to work." note="Interested in HR executive + CHROxpert" />
+          <CtaLinks line="Want Choice 3? Put vCHROXpert to work." note="Interested in HR executive + vCHROXpert" />
         </div>
       </section>
 
       <section className="pbt-sec" id="solution">
         <div className="wrap">
-          <h2>Meet Your CHROxpert.</h2>
+          <h2>Meet Your vCHROXpert.</h2>
           <p className="cx-intro">
-            CHROxpert does the job of a Chief Human Resources Officer without being a person on your payroll. It is a complete HR system with every input
+            vCHROXpert does the job of a Chief Human Resources Officer without being a person on your payroll. It is a complete HR system with every input
             already built in. It runs on auto-triggers, and your own HR executive operates it after training.
           </p>
           <Pillars />
@@ -247,7 +247,7 @@ export default function VirtualChroPage() {
 
       <RequestSection logo="/brand/vchro/vchro-tile.png" product={vchroLeadProduct} plans={formPlans} feedbackHref={`${vchroPath}/feedback`} />
       <TrialPopup
-        product="CHROxpert"
+        product="vCHROXpert"
         leadProduct={vchroLeadProduct}
         logo="/brand/vchro/vchro-tile.png"
         title="Still the one whose phone rings? Give HR a system."

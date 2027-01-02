@@ -12,7 +12,6 @@ import { HabitViz, ToolViz } from '@/components/group/Viz';
 import LossCalc from '@/components/group/LossCalc';
 import Quiz from '@/components/group/Quiz';
 import Analyst from '@/components/home/Analyst';
-import Boot from '@/components/home/Boot';
 import HomeCta from '@/components/home/HomeCta';
 import PainNudge from '@/components/pbtaas/PainNudge';
 import Floors from '@/components/home/Floors';
@@ -71,8 +70,6 @@ export default function Home() {
   return (
     // one typeface across the whole page, see home-order.css
     <div className={`home-type ${inter.variable}`}>
-      {/* the opening scan, then the hero it opens onto */}
-      <Boot industries={industries} />
       <div className={`hm hm-top ${inter.variable}`}>
       {/* hero */}
       <section className="hm-hero">
@@ -137,7 +134,7 @@ export default function Home() {
             const t = tools[id];
             return (
               <li className="hm-glass" key={id}>
-                <img className="sg-tile-logo" src={toolLogos[id]} width={52} height={52} alt="" />
+                <img className="sg-tile-logo" src={toolLogos[id]} width={52} height={52} alt="" loading="lazy" decoding="async" />
                 <p className="sg-tile-pain">“{t.pain}”</p>
                 <h3>{t.hook}</h3>
                 <p className="sg-tile-name">{t.name}</p>

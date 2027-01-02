@@ -1,5 +1,6 @@
 import { isPhone } from '@/lib/phone';
 import { NextResponse } from 'next/server';
+import { tooMany } from '@/lib/rate-limit';
 import { getDb } from '@/lib/payments/db';
 import { syncLead } from '@/lib/crm-sync';
 import { asIndustry } from '@/lib/industry';
@@ -29,6 +30,10 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: 'Invalid JSON' }, { status: 400 });
   }
+
+  // a preview stores nothing and the quiz asks for one often, so it has its own, wider limit
+  const limited = await tooMany(req, body.preview !== undefined ? 'preview' : 'forms');
+  if (limited) return limited;
 
   if (body.preview !== undefined) {
     const wanted = numbers(body.preview).slice(0, PREVIEW);
@@ -85,7 +90,7 @@ export async function POST(req: Request) {
           email,
           business,
           message: `Start with: ${startArea}\n${answered.map((a) => `${a.n}. ${a.area}: ${a.problem}`).join('\n')}`,
-          _subject: `New PBTaaS diagnostic lead: ${name}${business ? ` (${business})` : ''}`,
+          _subject: `New TeamXpert diagnostic lead: ${name}${business ? ` (${business})` : ''}`,
         }),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
