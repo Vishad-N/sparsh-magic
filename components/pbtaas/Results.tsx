@@ -202,7 +202,7 @@ function UnlockForm({ yes, more, onUnlock, onBusy }: { yes: number[]; more: numb
       )}
       <div>
         <Button type="submit" variant="lime" disabled={status === 'sending'}>
-          <span className="swap">
+          <span className="btn-swap">
             <span aria-hidden={status === 'sending'}>{more ? 'Unlock my solutions' : 'Send my details'}</span>
             <span aria-hidden={status !== 'sending'}>Sending</span>
           </span>

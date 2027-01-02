@@ -249,7 +249,7 @@ section{position:relative}
 body :is(.vg-thumb,.sh-card,.vg-player,.vc-video-screen){background-image:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);background-size:300% 100%;animation:skel 1.4s linear 6}
 @media (prefers-reduced-motion:reduce){.skel,body :is(.vg-thumb,.sh-card,.vg-player,.vc-video-screen){animation:none}}
 /* both labels of a busy button take the same cell, so the button keeps its width */
-.swap{display:inline-grid;justify-items:center}
-.swap>*{grid-area:1/1}
-.swap>[aria-hidden="true"]{visibility:hidden}
+.btn-swap{display:inline-grid;justify-items:center}
+.btn-swap>*{grid-area:1/1}
+.btn-swap>[aria-hidden="true"]{visibility:hidden}
 .sending-note{font-size:14px;opacity:.75}

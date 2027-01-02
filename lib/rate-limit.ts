@@ -18,6 +18,12 @@ const RULES = {
   verify: [30, 600],
 } as const;
 
+// made on first use, so a deploy needs no separate database step (db/schema.sql has the same table)
+const TABLE = `CREATE TABLE IF NOT EXISTS rate_limits (
+  key text PRIMARY KEY, hits integer NOT NULL, reset_at timestamptz NOT NULL
+)`;
+let made: Promise<unknown> | undefined;
+
 const memory = new Map<string, { hits: number; resetAt: number }>();
 
 function countInMemory(key: string, seconds: number) {
@@ -36,14 +42,18 @@ async function count(key: string, seconds: number) {
       // a database that hangs must not hang the form with it
       let timer: ReturnType<typeof setTimeout> | undefined;
       const slow = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new Error('timed out')), 3000)));
-      const query = db.query(
+      made ??= db.query(TABLE).catch((err) => {
+        made = undefined;
+        throw err;
+      });
+      const query = made.then(() => db.query(
         `INSERT INTO rate_limits AS r (key, hits, reset_at) VALUES ($1, 1, now() + make_interval(secs => $2))
          ON CONFLICT (key) DO UPDATE SET
            hits = CASE WHEN r.reset_at <= now() THEN 1 ELSE r.hits + 1 END,
            reset_at = CASE WHEN r.reset_at <= now() THEN excluded.reset_at ELSE r.reset_at END
          RETURNING hits, ceil(extract(epoch FROM reset_at - now()))::int AS wait`,
         [key, seconds],
-      );
+      ));
       const { rows } = await Promise.race([query, slow]).finally(() => clearTimeout(timer));
       // now and then, drop finished windows so the table stays small
       if (Math.random() < 0.01) await db.query('DELETE FROM rate_limits WHERE reset_at <= now()');
