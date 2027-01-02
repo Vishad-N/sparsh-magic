@@ -23,6 +23,7 @@
     "lib/heatmap/read.ts",
     "lib/heatmap/live.ts",
     "lib/admin-auth.ts",
+    "lib/blog.ts",
     "lib/insights/sync.ts",
     "lib/insights/data.ts",
     "lib/crm-sync.ts"

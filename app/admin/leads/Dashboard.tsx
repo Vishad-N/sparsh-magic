@@ -27,7 +27,8 @@ export default function Dashboard({ leads, now }: { leads: Lead[]; now: number }
           <div>
             <h1>Leads</h1>
             <p>
-              {leads.length} in total, {thisWeek} in the last 7 days
+              {leads.length} in total, {thisWeek} in the last 7 days.{' '}
+              <a href="/admin/blog">Edit the blog</a>
             </p>
           </div>
           <a className="ld-download" href={`/admin/leads/export?${new URLSearchParams(filter)}`} download>

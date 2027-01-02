@@ -37,7 +37,7 @@ styles/              base.css (tokens, buttons, dividers, forms),
 - **Social links:** `site.social` (taken from the original sparshmagic.com footer).
 - **WhatsApp number:** `site.whatsapp` (digits only).
 - **New industry page:** add an entry to `industries` in `lib/data.ts`; the route `/industries/<slug>` is generated automatically.
-- **New blog post:** add an entry to `posts` in `lib/blog.ts`.
+- **Blog posts:** write, edit and publish on `/admin/blog` (needs `DATABASE_URL` and `ADMIN_PASSWORD`). The first four posts are in `lib/blog.ts`.
 
 ## Section dividers
 

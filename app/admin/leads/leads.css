@@ -8,6 +8,7 @@ body:has(.ld) :is(.nav,.foot){display:none}
 .ld-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .ld-head p{margin-top:4px;color:var(--ink-2);font-size:15px}
 .ld-download,.ld-more,.ld-clear{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer}
+.ld-head p a{color:var(--teal-deep);font-weight:600}
 .ld-download{background:var(--teal-deep);color:var(--paper)}
 .ld :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
 

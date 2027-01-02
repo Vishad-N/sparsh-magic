@@ -9,6 +9,7 @@ const LINKS: [string, string][] = [
   ['/admin/insights/heatmaps', 'Heatmaps'],
   ['/admin/insights/reports', 'Reports'],
   ['/admin/leads', 'Leads'],
+  ['/admin/blog', 'Blog'],
 ];
 
 /** A layout cannot read the query, so `?embed=1` (inside the CRM) is handled here. */

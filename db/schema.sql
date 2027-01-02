@@ -95,3 +95,9 @@ CREATE TABLE IF NOT EXISTS heatmap_views (
   depth smallint NOT NULL, seconds int NOT NULL, bands jsonb NOT NULL, clicks jsonb NOT NULL
 );
 CREATE INDEX IF NOT EXISTS heatmap_views_day ON heatmap_views (day);
+
+-- Blog posts written or edited on /admin/blog (lib/blog-store.ts). A row replaces the built-in post with the same slug.
+CREATE TABLE IF NOT EXISTS blog_posts (
+  slug text PRIMARY KEY, title text NOT NULL, date date NOT NULL, category text NOT NULL,
+  excerpt text NOT NULL, body text NOT NULL, published boolean NOT NULL, updated_at timestamptz NOT NULL DEFAULT now()
+);

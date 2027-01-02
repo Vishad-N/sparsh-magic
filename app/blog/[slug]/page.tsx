@@ -3,19 +3,22 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Divider from '@/components/Divider';
 import { CtaBand, JsonLd } from '@/components/Blocks';
-import { formatDate, getPost, posts, readMinutes, sortedPosts } from '@/lib/blog';
+import PostBody from '@/components/PostBody';
+import { formatDate, readMinutes } from '@/lib/blog';
+import { publishedPosts } from '@/lib/blog-store';
 import { founder, site } from '@/lib/data';
 import Backdrop from '@/components/Backdrop';
 import { bd } from '@/lib/backdrops';
 
-export const dynamicParams = false;
+// built ahead, and rebuilt when a post is saved on /admin/blog (or within a minute on other servers)
+export const revalidate = 60;
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await publishedPosts()).map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getPost(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const post = (await publishedPosts()).find((p) => p.slug === params.slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -25,10 +28,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function PostPage({ params }: { params: { slug: string } }) {
-  const post = getPost(params.slug);
+export default async function PostPage({ params }: { params: { slug: string } }) {
+  const posts = await publishedPosts();
+  const post = posts.find((p) => p.slug === params.slug);
   if (!post) notFound();
-  const related = sortedPosts()
+  const related = posts
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
@@ -71,19 +75,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         </header>
         <Divider variant="trail" />
         <div className="prose wrap wrap-narrow">
-          {post.body.map((b, i) => {
-            if (b.type === 'h2') return <h2 key={i}>{b.text}</h2>;
-            if (b.type === 'quote') return <blockquote key={i}>{b.text}</blockquote>;
-            if (b.type === 'ul')
-              return (
-                <ul key={i}>
-                  {b.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
-              );
-            return <p key={i}>{b.text}</p>;
-          })}
+          <PostBody body={post.body} />
           <p className="byline">
             Written by the Sparsh Magic team, drawing on {founder.name}’s work with 342+ MSMEs.
           </p>
@@ -92,25 +84,27 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
       <Divider variant="scan" />
 
-      <section className="sec-tight">
-        <div className="wrap">
-          <h2 className="h3">Keep reading</h2>
-          <div className="post-grid related">
-            {related.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
-                <span className="post-meta">
-                  <span className="tag">{p.category}</span>
-                  <time dateTime={p.date}>{formatDate(p.date)}</time>
-                </span>
-                <h3>
-                  <span className="ul">{p.title}</span>
-                </h3>
-                <p>{p.excerpt}</p>
-              </Link>
-            ))}
+      {related.length > 0 && (
+        <section className="sec-tight">
+          <div className="wrap">
+            <h2 className="h3">Keep reading</h2>
+            <div className="post-grid related">
+              {related.map((p) => (
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card">
+                  <span className="post-meta">
+                    <span className="tag">{p.category}</span>
+                    <time dateTime={p.date}>{formatDate(p.date)}</time>
+                  </span>
+                  <h3>
+                    <span className="ul">{p.title}</span>
+                  </h3>
+                  <p>{p.excerpt}</p>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <CtaBand
         title={

@@ -1,6 +1,7 @@
 /**
- * Blog content as typed content files. Titles and dates come from the
- * original Sparsh Magic blog; body copy is written fresh for the new site.
+ * The blog's shape and its first four posts (titles and dates from the original Sparsh Magic blog).
+ * New posts and edits are made on /admin/blog and kept in the database (lib/blog-store.ts);
+ * a saved post with the same slug replaces the one here. No imports: the editor uses this in the browser.
  */
 
 export type Block =
@@ -91,8 +92,6 @@ export const posts: Post[] = [
   },
 ];
 
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
-
 export const readMinutes = (post: Post) => {
   const words = post.body
     .map((b) => (b.type === 'ul' ? b.items.join(' ') : b.text))
@@ -104,4 +103,40 @@ export const readMinutes = (post: Post) => {
 export const formatDate = (iso: string) =>
   new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-export const sortedPosts = () => [...posts].sort((a, b) => b.date.localeCompare(a.date));
+export const slugify = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, 80)
+    .replace(/^-+|-+$/g, '');
+
+/** The editor's plain text: `## ` heading, `> ` quote, `- ` list item; a blank line starts a new paragraph. */
+export function toBlocks(text: string): Block[] {
+  const blocks: Block[] = [];
+  let open = false; // whether the next plain line continues the last paragraph
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    const last = blocks[blocks.length - 1];
+    const mark = /^(##|>|-)\s+(.*)$/.exec(line);
+    if (!line) open = false;
+    else if (mark?.[1] === '-') {
+      if (open && last?.type === 'ul') last.items.push(mark[2]);
+      else blocks.push({ type: 'ul', items: [mark[2]] });
+      open = true;
+    } else if (mark) {
+      blocks.push({ type: mark[1] === '>' ? 'quote' : 'h2', text: mark[2] });
+      open = false;
+    } else if (open && last?.type === 'p') last.text += ` ${line}`;
+    else {
+      blocks.push({ type: 'p', text: line });
+      open = true;
+    }
+  }
+  return blocks;
+}
+
+export const toText = (body: Block[]) =>
+  body
+    .map((b) => (b.type === 'ul' ? b.items.map((i) => `- ${i}`).join('\n') : b.type === 'h2' ? `## ${b.text}` : b.type === 'quote' ? `> ${b.text}` : b.text))
+    .join('\n\n');
