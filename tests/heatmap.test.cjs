@@ -95,3 +95,39 @@ test('files that are not what they should be are refused in words', () => {
 test('csv: quotes, commas, line breaks and the byte order mark', () => {
   assert.deepEqual(csv('\uFEFF"a","b, ""c""\nd"\r\n"1",""\r\n'), [['a', 'b, "c"\nd'], ['1', '']]);
 });
+
+const live = require('../.test-build-insights/heatmap/live.js');
+const ID = 'a'.repeat(32);
+const sent = { id: ID, path: '/about', device: 'pc', depth: 60, seconds: 20, bands: Array(20).fill(1), clicks: { '#go': 2, 'body>main:nth-of-type(1)>p:nth-of-type(3)': 1 } };
+
+test('a recorded view keeps positions only', () => {
+  assert.deepEqual(live.parseView(sent), sent);
+  assert.equal(live.parseView({ ...sent, path: '/admin/leads' }), null);
+  assert.equal(live.parseView({ ...sent, path: 'https://evil.example' }), null);
+  assert.equal(live.parseView({ ...sent, id: 'me' }), null);
+  assert.equal(live.parseView({ ...sent, bands: [1] }), null);
+  assert.equal(live.parseView(null), null);
+  // text cannot be smuggled in as a selector, and counts have a ceiling
+  assert.deepEqual(live.parseView({ ...sent, clicks: { 'p[title="Asha 98765"]': 1, 'a b': 1, '#ok': 9999 } }).clicks, { '#ok': 500 });
+  assert.equal(live.parseView({ ...sent, depth: 400 }).depth, 100);
+});
+
+test('views add up into the same maps as a Clarity file, by period', () => {
+  const views = [
+    { ...sent, day: '2027-01-02', depth: 100 },
+    { ...sent, id: 'b'.repeat(32), day: '2026-12-10', depth: 30, seconds: 10, bands: Array(20).fill(0), clicks: { '#go': 1 } },
+    { ...sent, id: 'c'.repeat(32), day: '2026-11-01', clicks: {} },
+  ];
+  const maps = live.liveMaps(views, '2027-01-02');
+  const of = (days, kind) => maps.find((m) => m.live === days && m.kind === kind);
+  assert.deepEqual([of(30, 'scroll').pageViews, of(7, 'scroll').pageViews, of(90, 'scroll').pageViews], [2, 1, 3]);
+  assert.equal(of(30, 'scroll').rows[0].visitors, 2);
+  assert.equal(of(30, 'scroll').rows[6].visitors, 1); // 35% down
+  assert.equal(of(30, 'click').totalClicks, 4);
+  assert.deepEqual(of(30, 'click').rows[0], { rank: 1, selector: '#go', clicks: 3, label: 'DIV[1]' });
+  assert.equal(read.plainLabel(of(30, 'click').rows[1].label), 'an unnamed part of the page');
+  assert.equal(of(7, 'attention').rows[0].seconds, 1);
+  assert.deepEqual(read.mapSets(maps).map((s) => read.rangeKey(s)), ['live30', 'live7', 'live90']);
+  // a longer period with nothing more in it is not offered
+  assert.deepEqual(read.mapSets(live.liveMaps(views.slice(0, 1), '2027-01-02')).map((s) => s.live), [30]);
+});

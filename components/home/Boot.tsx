@@ -117,7 +117,7 @@ export default function Boot({ industries }: { industries: string[] }) {
       {/* runs while the page is parsed, so a repeat visit never flashes the scan */}
       <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('${KEY}'))document.documentElement.classList.add('boot-seen')}catch(e){}` }} />
       {!gone && (
-        <div className="boot" role="dialog" aria-label="Scanning the business for problems" onAnimationEnd={(e) => e.animationName === 'boot-out' && done()}>
+        <div className="boot" data-transient role="dialog" aria-label="Scanning the business for problems" onAnimationEnd={(e) => e.animationName === 'boot-out' && done()}>
           <div className="boot-half top" aria-hidden="true" />
           <div className="boot-half bottom" aria-hidden="true" />
           <BootSky />

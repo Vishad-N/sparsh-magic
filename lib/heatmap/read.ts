@@ -37,25 +37,30 @@ export const duration = (s: number) => (s < 60 ? `${s} sec` : `${Math.floor(s / 
 
 export const plural = (n: number, word: string) => `${n.toLocaleString('en-IN')} ${word}${n === 1 ? '' : 's'}`;
 
-export type StoredFile = HeatmapFile & { uploadedAt: string };
+/** `live` is the number of days, for maps from our own recording; uploaded Clarity files have none. */
+export type StoredFile = HeatmapFile & { uploadedAt: string; live?: number };
 export type Of<K extends HeatmapFile['kind']> = Extract<StoredFile, { kind: K }>;
 
 /** One set of maps: a page, on one kind of device, for one date range. */
-export type MapSet = { path: string; device: Device; from: string; to: string; click?: Of<'click'>; scroll?: Of<'scroll'>; attention?: Of<'attention'> };
+export type MapSet = { path: string; device: Device; from: string; to: string; live?: number; click?: Of<'click'>; scroll?: Of<'scroll'>; attention?: Of<'attention'> };
 
-export const rangeKey = (s: { from: string; to: string }) => `${s.from}_${s.to}`;
+export const rangeKey = (s: { from: string; to: string; live?: number }) => (s.live ? `live${s.live}` : `${s.from}_${s.to}`);
+
+// our own recording first (30 days, then 7, then 90), then Clarity's files
+const LIVE_ORDER = [30, 7, 90];
+const liveRank = (s: MapSet) => (s.live ? LIVE_ORDER.indexOf(s.live) : LIVE_ORDER.length);
 
 /** Newest dates first; within a page, desktop before tablet before phone. */
 export function mapSets(files: StoredFile[]): MapSet[] {
   const sets = new Map<string, MapSet>();
   for (const f of files) {
     const key = `${f.path}|${f.device}|${rangeKey(f)}`;
-    const set = sets.get(key) ?? { path: f.path, device: f.device, from: f.from, to: f.to };
+    const set = sets.get(key) ?? { path: f.path, device: f.device, from: f.from, to: f.to, live: f.live };
     Object.assign(set, { [f.kind]: f });
     sets.set(key, set);
   }
   const order: Device[] = ['pc', 'tablet', 'mobile'];
-  return [...sets.values()].sort((a, b) => b.to.localeCompare(a.to) || b.from.localeCompare(a.from) || order.indexOf(a.device) - order.indexOf(b.device));
+  return [...sets.values()].sort((a, b) => liveRank(a) - liveRank(b) || b.to.localeCompare(a.to) || b.from.localeCompare(a.from) || order.indexOf(a.device) - order.indexOf(b.device));
 }
 
 export const viewsOf = (set: MapSet) => (set.click ?? set.scroll ?? set.attention)!.pageViews;

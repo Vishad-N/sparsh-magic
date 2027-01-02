@@ -21,6 +21,7 @@
     "lib/insights/clarity.ts",
     "lib/heatmap/parse.ts",
     "lib/heatmap/read.ts",
+    "lib/heatmap/live.ts",
     "lib/admin-auth.ts",
     "lib/insights/sync.ts",
     "lib/insights/data.ts",

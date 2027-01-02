@@ -86,16 +86,16 @@ export default function Viewer({ set }: { set: MapSet }) {
     const most = Math.max(1, ...rows.map((r) => r.clicks));
     return rows.map((row, i) => {
       const place = page?.places[i] ?? null;
-      return { ...row, i, place, heat: heat(row.clicks / most), part: row.clicks / most, name: place?.name ?? plainLabel(row.label).replace(/^./, (c) => c.toUpperCase()) };
+      return { ...row, i, place, heat: heat(row.clicks / most), part: row.clicks / most, name: place?.name ?? (set.live ? 'Something no longer shown' : plainLabel(row.label).replace(/^./, (c) => c.toUpperCase())) };
     });
-  }, [set.click, page]);
+  }, [set.click, set.live, page]);
 
   const bands = useMemo((): Band[] => {
     if (layer === 'scroll' && set.scroll) {
       const rows = set.scroll.rows;
       return rows.map((r, i) => {
         const share = reachShare(rows, r.depth);
-        return { from: rows[i - 1]?.depth ?? 0, to: r.depth, heat: heat(share / 100), part: share / 100, value: `${share}%`, detail: plural(r.visitors, 'visitor') };
+        return { from: rows[i - 1]?.depth ?? 0, to: r.depth, heat: heat(share / 100), part: share / 100, value: `${share}%`, detail: plural(r.visitors, set.live ? 'view' : 'visitor') };
       });
     }
     if (layer === 'attention' && set.attention) {
@@ -227,7 +227,7 @@ export default function Viewer({ set }: { set: MapSet }) {
             <>
               <h2>Where people click</h2>
               <p className="hm-note">
-                {plural(set.click.totalClicks, 'click')} in all{listedClicks < set.click.totalClicks ? `, ${listedClicks} of them on the items Clarity lists below` : ''}. Pick a row to find it on the page. Each spot sits at the centre of what was clicked.
+                {plural(set.click.totalClicks, 'click')} in all{listedClicks < set.click.totalClicks ? `, ${listedClicks} of them on the items ${set.live ? 'listed' : 'Clarity lists'} below` : ''}. Pick a row to find it on the page. Each spot sits at the centre of what was clicked.
               </p>
               {deadClicks > 0 && (
                 <p className="hm-callout">

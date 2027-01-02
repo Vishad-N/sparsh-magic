@@ -12,7 +12,9 @@ import { splitRows } from '@/lib/insights/clarity-parse';
 import { readClarity } from '@/lib/insights/data';
 import { cleanPath, type Device } from '@/lib/heatmap/parse';
 import { biggestDrop, DEVICE_NAMES, duration, FEW_VIEWS, halfDepth, headline, longestLook, mapSets, pageName, plainLabel, plural, rangeKey, reachShare, topClick, viewsOf, type MapSet, type StoredFile } from '@/lib/heatmap/read';
+import { liveMaps } from '@/lib/heatmap/live';
 import { listHeatmaps } from '@/lib/heatmap/store';
+import { listViews, today } from '@/lib/heatmap/views';
 import { getDb } from '@/lib/payments/db';
 import './heatmaps.css';
 
@@ -26,7 +28,8 @@ async function load(): Promise<{ files: StoredFile[]; problem: 'nodb' | 'failed'
   const db = getDb();
   if (!db) return { files: [], problem: 'nodb' };
   try {
-    return { files: await listHeatmaps(db), problem: null };
+    const [uploads, views] = await Promise.all([listHeatmaps(db), listViews(db)]);
+    return { files: [...liveMaps(views, today()), ...uploads], problem: null };
   } catch (err) {
     console.error('[heatmaps] could not read the maps', err);
     return { files: [], problem: 'failed' };
@@ -70,9 +73,10 @@ function Profile({ set }: { set: MapSet | undefined }) {
 }
 
 function Card({ path, sets, visits, link }: { path: string; sets: MapSet[]; visits: number | undefined; link: (q: Query) => string }) {
-  const latest = sets[0];
+  // the last 30 days on the busiest device; a Clarity file when nothing is recorded yet
+  const latest = [...sets].sort((a, b) => Number(b.live === 30) - Number(a.live === 30) || (a.live && b.live ? viewsOf(b) - viewsOf(a) : 0))[0];
   const top = latest.click && topClick(latest.click.rows);
-  const devices = [...new Set(sets.map((s) => s.device))];
+  const devices = (['pc', 'tablet', 'mobile'] as const).filter((d) => sets.some((s) => s.device === d));
   return (
     <li className="hm-card">
       <Profile set={latest} />
@@ -105,7 +109,8 @@ function Card({ path, sets, visits, link }: { path: string; sets: MapSet[]; visi
             </div>
           )}
         </dl>
-        {top && <p className="hm-card-top">Most clicked: {plainLabel(top.label)}</p>}
+        {/* our own recording stores no page text, so only a Clarity file can name the item here */}
+        {top && !latest.live && <p className="hm-card-top">Most clicked: {plainLabel(top.label)}</p>}
         <ul className="hm-card-devices" aria-label={`Devices for ${pageName(path)}`}>
           {devices.map((d) => {
             const Icon = DEVICE_ICONS[d];
@@ -132,7 +137,7 @@ function Facts({ set }: { set: MapSet }) {
     <dl className="hm-facts">
       {set.scroll && (
         <div className="is-scroll">
-          <dt>Half of your visitors get at least</dt>
+          <dt>{set.live ? 'Half of page views get at least' : 'Half of your visitors get at least'}</dt>
           <dd>{halfDepth(set.scroll.rows)}%</dd>
           <dd className="hm-fact-more">of the way down. {drop ? `The biggest drop is between ${drop.from}% and ${drop.to}%.` : 'Nobody drops off.'}</dd>
         </div>
@@ -146,7 +151,7 @@ function Facts({ set }: { set: MapSet }) {
       )}
       {look && (
         <div className="is-look">
-          <dt>People stay longest</dt>
+          <dt>{set.live ? 'On screen longest' : 'People stay longest'}</dt>
           <dd>{look.depth - 5}% to {look.depth}%</dd>
           <dd className="hm-fact-more">down the page, about {duration(look.seconds)}.</dd>
         </div>
@@ -181,8 +186,10 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
   );
 
   if (path && forPage.length) {
-    const devices = [...new Set(forPage.map((s) => s.device))];
-    const device = devices.find((d) => d === query.device) ?? devices[0];
+    const devices = (['pc', 'tablet', 'mobile'] as const).filter((d) => forPage.some((s) => s.device === d));
+    // open on the device with the most recorded views
+    const busiest = forPage.filter((s) => s.live === 30).sort((a, b) => viewsOf(b) - viewsOf(a))[0]?.device;
+    const device = devices.find((d) => d === query.device) ?? busiest ?? devices[0];
     const ranges = forPage.filter((s) => s.device === device);
     const set = ranges.find((s) => rangeKey(s) === query.range) ?? ranges[0];
     const views = viewsOf(set);
@@ -195,7 +202,7 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
           <div>
             <h1>{pageName(path)}</h1>
             <p>
-              {headline(set)}. {plural(views, 'page view')}, {period(set.from, set.to)}.
+              {headline(set)}. {plural(views, 'page view')}, {set.live ? `last ${set.live} days, updating as people visit` : `${period(set.from, set.to)}, from Clarity`}.
             </p>
           </div>
           <nav className="hm-seg" aria-label="Device">
@@ -214,7 +221,7 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
           <nav className="hm-ranges" aria-label="Dates">
             {ranges.map((r) => (
               <a key={rangeKey(r)} href={link({ page: path, device, range: rangeKey(r) })} aria-current={r === set ? 'true' : undefined}>
-                {period(r.from, r.to)}
+                {r.live ? `Last ${r.live} days` : `Clarity file, ${period(r.from, r.to)}`}
               </a>
             ))}
           </nav>
@@ -227,8 +234,10 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
         <Facts set={set} />
         <Viewer key={`${set.path}|${set.device}|${rangeKey(set)}`} set={set} />
         <footer className="hm-foot">
-          <span>The page shown is today&rsquo;s. If it changed after {period(set.from, set.to).split(' to ')[1]}, some spots may sit differently.</span>
-          {!byKey && <Remove query={new URLSearchParams({ path: set.path, device: set.device, from: set.from, to: set.to }).toString()} />}
+          <span>
+            The page shown is today&rsquo;s. If it changed {set.live ? 'during this period' : `after ${period(set.from, set.to).split(' to ')[1]}`}, some spots may sit differently.
+          </span>
+          {!byKey && !set.live && <Remove query={new URLSearchParams({ path: set.path, device: set.device, from: set.from, to: set.to }).toString()} />}
         </footer>
       </div>
     );
@@ -241,10 +250,10 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
       <header className="hm-band">
         <div>
           <h1>Heatmaps</h1>
-          <p>See where visitors click, how far they scroll and what holds their eye.</p>
+          <p>See where visitors click, how far they scroll and what holds their eye. Updates as people visit.</p>
           {!byKey && (
             <a className="hm-cta" href="#add">
-              Add maps
+              Add a Clarity file
             </a>
           )}
         </div>
@@ -253,7 +262,7 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
       {notice}
       {path && !problem && (
         <p className="in-notice" role="status">
-          <b>No map for {path} yet.</b> Add one below.
+          <b>No map for {path} yet.</b> One appears after its next visit.
         </p>
       )}
       {pages.length > 0 ? (
@@ -271,7 +280,7 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Rec
             <Profile set={undefined} />
             <div>
               <h2>No maps yet</h2>
-              <p>{byKey ? 'Open the full Heatmaps page from the CRM sidebar to add the first one.' : 'Add a file from Clarity and this page will draw it for you.'}</p>
+              <p>Maps appear here by themselves, within a minute of someone visiting the website.</p>
             </div>
           </div>
         )

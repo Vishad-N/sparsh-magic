@@ -15,6 +15,8 @@ export async function stillCopy(path: string, signal: AbortSignal): Promise<stri
   if (!res.ok) throw new Error(`The page answered ${res.status}.`);
   const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
   doc.querySelectorAll('script, noscript, iframe, object, embed, meta[http-equiv], link[rel="preload"][as="script"], link[rel="modulepreload"]').forEach((el) => el.remove());
+  // things that go away by themselves (the opening animation): the recorder does not count them either
+  doc.querySelectorAll('[data-transient]').forEach((el) => el.remove());
   const base = doc.createElement('base');
   base.href = new URL(path, location.origin).href;
   doc.head.prepend(base);

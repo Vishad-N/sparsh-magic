@@ -48,7 +48,7 @@ export default function Uploader({ clarityUrl }: { clarityUrl: string }) {
   return (
     <section className="hm-upload" id="add" aria-labelledby="hm-add">
       <div className="hm-steps">
-        <h2 id="hm-add">Add maps from Clarity</h2>
+        <h2 id="hm-add">Add a file from Clarity</h2>
         <ol>
           <li>
             Open <a href={clarityUrl} target="_blank" rel="noreferrer">Clarity heatmaps</a> and pick a page.

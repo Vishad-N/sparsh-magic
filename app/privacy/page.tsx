@@ -35,6 +35,12 @@ export default function PrivacyPage() {
           <p>
             You can ask us to see, correct or delete your information at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
+          <h2>Heatmaps</h2>
+          <p>
+            To improve our pages, we record which parts of a page are clicked or tapped, how far it is scrolled, how long each part stays on screen, the kind of device (computer,
+            tablet or phone) and the date. This uses no cookies, and we do not save your name, your IP address or anything you type with it. We delete these records after 180 days.
+            Turn on &ldquo;Do Not Track&rdquo; or Global Privacy Control in your browser to switch it off.
+          </p>
           {clarityId ? (
             <>
               <h2>Website analytics</h2>

@@ -81,3 +81,10 @@ CREATE TABLE IF NOT EXISTS heatmap_files (
   uploaded_at timestamptz NOT NULL DEFAULT now(), data jsonb NOT NULL,
   PRIMARY KEY (path, device, kind, date_from, date_to)
 );
+
+-- Page views recorded for the heatmaps (lib/heatmap/views.ts): positions and counts only, kept 180 days.
+CREATE TABLE IF NOT EXISTS heatmap_views (
+  id text PRIMARY KEY, day date NOT NULL, path text NOT NULL, device text NOT NULL,
+  depth smallint NOT NULL, seconds int NOT NULL, bands jsonb NOT NULL, clicks jsonb NOT NULL
+);
+CREATE INDEX IF NOT EXISTS heatmap_views_day ON heatmap_views (day);
