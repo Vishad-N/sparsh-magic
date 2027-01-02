@@ -11,11 +11,10 @@ const TOOLS = [
   ['> ', 'Quote'],
 ] as const;
 
-export default function Editor({ initial, isNew: startsNew, canDelete: startsDeletable, categories }: { initial: Draft; isNew: boolean; canDelete: boolean; categories: string[] }) {
+export default function Editor({ initial, isNew: startsNew, categories }: { initial: Draft; isNew: boolean; categories: string[] }) {
   const [post, setPost] = useState(initial);
   const [saved, setSaved] = useState(initial);
   const [isNew, setNew] = useState(startsNew);
-  const [canDelete, setCanDelete] = useState(startsDeletable);
   const [ownSlug, setOwnSlug] = useState(false);
   const [tab, setTab] = useState<'write' | 'preview'>('write');
   const [busy, setBusy] = useState(false);
@@ -52,7 +51,6 @@ export default function Editor({ initial, isNew: startsNew, canDelete: startsDel
         setSaved(next);
         if (isNew) {
           setNew(false);
-          setCanDelete(true);
           window.history.replaceState(null, '', `/admin/blog/edit?slug=${post.slug}`);
         }
         setNote({ text: published ? 'Published. It is on the site now.' : saved.published ? 'Unpublished. It is off the site and kept as a draft.' : 'Draft saved. Visitors cannot see it.' });
@@ -194,7 +192,7 @@ export default function Editor({ initial, isNew: startsNew, canDelete: startsDel
               <textarea id="bl-text" ref={area} className="bl-text" rows={20} value={post.text} maxLength={50000} onChange={(e) => set({ text: e.target.value })} />
               <small>Leave an empty line between paragraphs. To format a line, put the cursor on it and press a button above.</small>
             </div>
-            {canDelete && (
+            {!isNew && (
               <div className="bl-delete">
                 {asking ? (
                   <>

@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { isAdmin } from '@/lib/admin-auth';
-import { allPosts, deletePost, isBuiltIn, savePost, type Draft } from '@/lib/blog-store';
+import { allPosts, deletePost, savePost, type Draft } from '@/lib/blog-store';
 import { toBlocks } from '@/lib/blog';
 import { getDb } from '@/lib/payments/db';
 
@@ -82,7 +82,6 @@ export async function DELETE(req: Request) {
   if (no) return no;
   const slug = new URL(req.url).searchParams.get('slug') ?? '';
   if (!SLUG.test(slug)) return reply(400, { error: 'Unknown post.' });
-  if (isBuiltIn(slug)) return reply(400, { error: 'This is one of the first four posts. Unpublish it to take it off the site.' });
   try {
     await deletePost(getDb()!, slug);
   } catch (err) {

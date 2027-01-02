@@ -5,6 +5,7 @@ import { isAdmin } from '@/lib/admin-auth';
 import { formatDate } from '@/lib/blog';
 import { allPosts, type Draft } from '@/lib/blog-store';
 import { getDb } from '@/lib/payments/db';
+import DeleteButton from './DeleteButton';
 import './blog-admin.css';
 
 export const dynamic = 'force-dynamic';
@@ -58,6 +59,7 @@ export default async function BlogAdminPage() {
             The posts could not be read from the database. Try again in a minute.
           </p>
         )}
+        {posts?.length === 0 && <p className="bl-note">There are no posts yet. Write the first one.</p>}
         {posts && (
           <ul className="bl-list">
             {posts.map((p) => (
@@ -81,6 +83,7 @@ export default async function BlogAdminPage() {
                   <a className="bl-btn" href={`/admin/blog/edit?slug=${p.slug}`}>
                     Edit<span className="sr-only"> {p.title}</span>
                   </a>
+                  <DeleteButton slug={p.slug} title={p.title} />
                 </div>
               </li>
             ))}

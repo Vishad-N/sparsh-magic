@@ -19,6 +19,9 @@ body:has(.bl) :is(.nav,.foot){display:none}
 .bl-btn:disabled{opacity:.6;cursor:default}
 .bl-btn.is-main{background:var(--teal-deep);box-shadow:none;color:var(--paper)}
 .bl-btn.is-danger{background:#a3241c;box-shadow:none;color:#fff}
+.bl-btn.is-quiet-danger{color:#a3241c}
+.bl-confirm{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.bl .bl-confirm p{margin:0;font-size:13.5px;font-weight:600;color:#a3241c}
 
 .bl-note{margin-top:16px;padding:16px 20px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
 .bl-list{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
@@ -70,7 +73,8 @@ body:has(.bl) :is(.nav,.foot){display:none}
 }
 @media (max-width:640px){
   .bl-list li{grid-template-columns:minmax(0,1fr)}
-  .bl-acts{justify-content:flex-start}
+  .bl-acts,.bl-confirm{justify-content:flex-start}
+  .bl .bl-confirm p{width:100%}
   .bl-bar .bl-acts{margin-left:0;width:100%}
   .bl-bar .bl-acts .bl-btn{flex:1}
   .bl-two{grid-template-columns:minmax(0,1fr)}

@@ -11,8 +11,6 @@ const TABLE = `CREATE TABLE IF NOT EXISTS blog_posts (
   excerpt text NOT NULL, body text NOT NULL, published boolean NOT NULL, updated_at timestamptz NOT NULL DEFAULT now()
 )`;
 
-export const isBuiltIn = (slug: string) => builtIn.some((p) => p.slug === slug);
-
 async function savedPosts(): Promise<Draft[]> {
   const db = getDb();
   if (!db) return [];
@@ -35,7 +33,11 @@ async function savedPosts(): Promise<Draft[]> {
 /** Every post, drafts included, newest first. */
 export async function allPosts(): Promise<Draft[]> {
   const bySlug = new Map<string, Draft>(builtIn.map(({ body, ...p }) => [p.slug, { ...p, text: toText(body), published: true }]));
-  for (const p of await savedPosts()) bySlug.set(p.slug, p);
+  for (const p of await savedPosts()) {
+    // a row with no title marks a built-in post as deleted; a saved post always has one
+    if (p.title) bySlug.set(p.slug, p);
+    else bySlug.delete(p.slug);
+  }
   return [...bySlug.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -54,6 +56,11 @@ export async function savePost(db: Db, p: Draft) {
 }
 
 export async function deletePost(db: Db, slug: string) {
-  await db.query(TABLE);
-  await db.query('DELETE FROM blog_posts WHERE slug = $1', [slug]);
+  // a built-in post lives in the code, so removing its row would bring it back: mark it deleted instead
+  if (builtIn.some((p) => p.slug === slug)) {
+    await savePost(db, { slug, title: '', date: '2000-01-01', category: '', excerpt: '', text: '', published: false });
+  } else {
+    await db.query(TABLE);
+    await db.query('DELETE FROM blog_posts WHERE slug = $1', [slug]);
+  }
 }
