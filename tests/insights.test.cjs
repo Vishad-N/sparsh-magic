@@ -197,6 +197,21 @@ test('journey: a merged timeline row NEW to QUALIFIED is only a notice by defaul
   assert.deepEqual([j.issues, j.notices, j.status], [[], ['SKIPPED_STEP'], 'IN_PROGRESS']);
 });
 
+test('journey: a move made by the company-size rule is not a contact', () => {
+  const rule = { ...move('a', '2026-12-07 11:00', 'NEW', 'QUALIFIED'), kind: 'rule_move' };
+  const waiting = one({ stage: 'QUALIFIED' }, [rule], '2026-12-09 10:00');
+  assert.deepEqual([waiting.firstContactAt, waiting.responseHours, waiting.lastFollowUpAt], [null, null, null]);
+  assert.deepEqual([waiting.issues, waiting.notices], [['NO_CONTACT'], []]);
+  assert.equal(waiting.qualifiedAt, iso('2026-12-07 11:00'));
+
+  // called later, and the card marked Contacted: that is the contact, not a step back
+  const called = one({ stage: 'CONTACTED' }, [rule, move('a', '2026-12-07 15:00', 'QUALIFIED', 'CONTACTED')], '2026-12-07 16:00');
+  assert.deepEqual([called.firstContactAt, called.contactSource, called.notices], [iso('2026-12-07 15:00'), 'STAGE_MOVE', []]);
+
+  const won = one({ stage: 'WON' }, [rule, move('a', '2026-12-07 15:00', 'QUALIFIED', 'WON')], '2026-12-07 16:00');
+  assert.deepEqual([won.firstContactAt, won.contactSource], [iso('2026-12-07 15:00'), 'STAGE_MOVE']);
+});
+
 test('journey: MOVED_BACK counts rank drops, not moves to or from LOST', () => {
   const back = [move('a', '2026-12-07 11:00', 'NEW', 'CONTACTED'), move('a', '2026-12-07 12:00', 'CONTACTED', 'NEW')];
   assert.deepEqual(one({}, back, '2026-12-07 13:00').notices, ['MOVED_BACK']);

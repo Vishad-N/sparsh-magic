@@ -34,6 +34,9 @@ export const SEED_PLAN: CampaignPlan = {
   strictOrder: false,
 };
 
+/** The kind of a stage move the CRM's company-size rule made. Nobody spoke to the lead: it is no contact and no follow-up. */
+export const RULE_MOVE = 'rule_move';
+
 export const NOT_SALES_FORMS = ['CAREER', 'FEEDBACK'];
 const RANK: Record<string, number> = { NEW: 0, CONTACTED: 1, QUALIFIED: 2, WON: 3 };
 const CONTACTED_STAGES = ['CONTACTED', 'QUALIFIED', 'WON'];
@@ -45,7 +48,9 @@ const rule = (value: number | null | undefined) => (typeof value === 'number' &&
 const iso = (ms: number | null) => (ms === null ? null : new Date(ms).toISOString());
 
 const isMove = (t: Touch) => Boolean(t.stage_from && t.stage_to && t.stage_from !== t.stage_to);
-const isFollowUp = (t: Touch) => Boolean(t.member_id) && (isMove(t) || t.kind === 'linked');
+const isRuleMove = (t: Touch) => t.kind === RULE_MOVE;
+// the CRM records a rule's move under whoever typed the numbers, so member_id alone does not tell
+const isFollowUp = (t: Touch) => Boolean(t.member_id) && !isRuleMove(t) && (isMove(t) || t.kind === 'linked');
 const stageOf = (lead: MirrorLead) => lead.stage || 'NEW';
 
 type Prepared = { lead: MirrorLead; start: number; plan: CampaignPlan; source: Journey['planSource'] };
@@ -192,7 +197,11 @@ function judgeOne(
   let contactSource: ContactSource | null = null;
   const prevContact = toMs(prev?.firstContactAt);
   const isContactMove = (t: Touch) => isMove(t) && t.stage_from === 'NEW' && CONTACTED_STAGES.includes(t.stage_to!);
-  const contactMove = moves.find(isContactMove);
+  const ruled = moves.findIndex(isRuleMove);
+  // after the rule took a lead out of New, the first move a person makes to a contacted stage is the contact
+  const contactMove = moves.find((t, i) => !isRuleMove(t) && (isContactMove(t) || (ruled >= 0 && i > ruled && CONTACTED_STAGES.includes(t.stage_to!))));
+  /** Qualified only because the rule put it there */
+  const untouched = stage === 'QUALIFIED' && Boolean(lastMove && isRuleMove(lastMove));
   /** our own estimate, found again after the mirror was rebuilt */
   const orphanEstimate = (card: MirrorLead) =>
     !prevOf(card.id) && toMs(previous[card.id]?.pushedContact) === null && card.firstContactSource === 'ESTIMATED';
@@ -211,7 +220,7 @@ function judgeOne(
   const hands = [lead, ...repeats.map((r) => r.lead)].map(typed).filter((ms): ms is number => ms !== null);
   if (hands.length) [contact, contactSource] = [Math.max(Math.min(...hands), start), 'BY_HAND'];
   else if (contactMove) [contact, contactSource] = [contactMove.ms, 'STAGE_MOVE'];
-  else if (CONTACTED_STAGES.includes(stage)) {
+  else if (CONTACTED_STAGES.includes(stage) && !untouched) {
     const kept = prev?.contactSource === 'ESTIMATED' ? prevContact : orphanEstimate(lead) ? toMs(lead.firstContactedAt) : null;
     [contact, contactSource] = [kept ?? seenAt, 'ESTIMATED'];
   }
@@ -270,8 +279,11 @@ function judgeOne(
     }
 
     const order: IssueCode[] = [];
-    if (['QUALIFIED', 'WON'].includes(moves.find((t) => t.stage_from === 'NEW')?.stage_to ?? '')) order.push('SKIPPED_STEP');
-    if (moves.some((t) => RANK[t.stage_to!] < RANK[t.stage_from!])) order.push('MOVED_BACK');
+    const first = moves.find((t) => t.stage_from === 'NEW');
+    if (first && !isRuleMove(first) && ['QUALIFIED', 'WON'].includes(first.stage_to!)) order.push('SKIPPED_STEP');
+    // marking a rule-qualified lead Contacted after calling it is not a step back
+    const afterRule = (t: At, i: number) => t.stage_to === 'CONTACTED' && i > 0 && isRuleMove(moves[i - 1]);
+    if (moves.some((t, i) => RANK[t.stage_to!] < RANK[t.stage_from!] && !afterRule(t, i))) order.push('MOVED_BACK');
     (plan.strictOrder ? issues : notices).push(...order);
   }
 

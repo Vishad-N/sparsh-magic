@@ -6,7 +6,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from '../payments/store';
 import { toMs } from './clock';
-import { judgeLeads } from './journey';
+import { judgeLeads, RULE_MOVE } from './journey';
 import type { CampaignPlan, Journey, MirrorLead, Touch } from './types';
 
 /** Twenty allows 100 requests a minute and crm-sync can use about 80. */
@@ -114,7 +114,12 @@ const toTouch = (r: any): Touch => ({
   lead_id: r.targetWebsiteLeadId,
   at: r.happensAt ?? r.createdAt,
   member_id: r.workspaceMemberId || null,
-  kind: r.linkedRecordId ? 'linked' : (r.timelineActivityTypeSnapshot?.name ?? r.name ?? 'other'),
+  // the rule stamps ruleQualifiedAt only when it takes a lead from New to Qualified
+  kind: r.linkedRecordId
+    ? 'linked'
+    : r.properties?.diff?.ruleQualifiedAt?.after && r.properties.diff.stage?.after === 'QUALIFIED'
+      ? RULE_MOVE
+      : (r.timelineActivityTypeSnapshot?.name ?? r.name ?? 'other'),
   stage_from: r.properties?.diff?.stage?.before || null,
   stage_to: r.properties?.diff?.stage?.after || null,
 });
