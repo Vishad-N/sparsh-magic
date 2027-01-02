@@ -81,3 +81,17 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits     integer     NOT NULL,
   reset_at timestamptz NOT NULL
 );
+
+-- Heatmap files downloaded from Clarity and uploaded on /admin/insights/heatmaps (lib/heatmap/store.ts).
+CREATE TABLE IF NOT EXISTS heatmap_files (
+  path text NOT NULL, device text NOT NULL, kind text NOT NULL, date_from date NOT NULL, date_to date NOT NULL,
+  uploaded_at timestamptz NOT NULL DEFAULT now(), data jsonb NOT NULL,
+  PRIMARY KEY (path, device, kind, date_from, date_to)
+);
+
+-- Page views recorded for the heatmaps (lib/heatmap/views.ts): positions and counts only, kept 180 days.
+CREATE TABLE IF NOT EXISTS heatmap_views (
+  id text PRIMARY KEY, day date NOT NULL, path text NOT NULL, device text NOT NULL,
+  depth smallint NOT NULL, seconds int NOT NULL, bands jsonb NOT NULL, clicks jsonb NOT NULL
+);
+CREATE INDEX IF NOT EXISTS heatmap_views_day ON heatmap_views (day);

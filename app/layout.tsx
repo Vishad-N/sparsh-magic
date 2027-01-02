@@ -10,6 +10,7 @@ import SiteEffects from '@/components/SiteEffects';
 import Clarity from '@/components/Clarity';
 import MetaPixel from '@/components/MetaPixel';
 import Attribution from '@/components/Attribution';
+import Track from '@/components/Track';
 import { JsonLd } from '@/components/Blocks';
 import { founder, site } from '@/lib/data';
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <Track />
         <WhatsAppButton />
         <SiteEffects />
         <Clarity />

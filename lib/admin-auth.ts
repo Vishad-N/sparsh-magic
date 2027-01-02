@@ -25,7 +25,7 @@ function same(given: string, secret: string): boolean {
 
 /**
  * The one exception to the password: a browser cannot ask for it inside the CRM's frame, so the Website behaviour
- * page alone also opens with CLARITY_EMBED_KEY in its address. That view holds only Clarity's totals, never leads.
+ * and Heatmaps pages also open with CLARITY_EMBED_KEY in their address. They hold only Clarity's totals, never leads.
  * The exception is off unless the key is at least 32 characters.
  */
 export function isEmbedKey(given: string | null | undefined): boolean {
@@ -34,13 +34,15 @@ export function isEmbedKey(given: string | null | undefined): boolean {
 }
 
 export const EMBED_PATH = '/admin/insights/clarity';
+/** The only two pages the CRM may frame without the password. Neither holds anything about a lead. */
+const EMBED_PATHS = [EMBED_PATH, '/admin/insights/heatmaps'];
 /** Set by middleware so that the layout, which cannot read the address, knows. It holds the key and is checked again. */
 export const EMBED_HEADER = 'x-clarity-embed';
 
-/** The key of a request the exception covers (that one page, reading only), otherwise null. */
+/** The key of a request the exception covers (those pages, reading only), otherwise null. */
 export function embedKeyOf(method: string, pathname: string, query: URLSearchParams): string | null {
   if (method !== 'GET' && method !== 'HEAD') return null;
-  if (pathname !== EMBED_PATH || query.get('embed') !== '1') return null;
+  if (!EMBED_PATHS.includes(pathname) || query.get('embed') !== '1') return null;
   const key = query.get('key');
   return isEmbedKey(key) ? key : null;
 }
